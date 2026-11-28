@@ -47,9 +47,7 @@ function desenharBannerAlvo() {
 }
 async function sincronizarRadar() {
   try {
-    const r = await fetch('/api/maquinas/sincronizar-radar', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-LI': '1' }, body: JSON.stringify({ id: LI.alvo }) });
-    const d = await r.json();
-    if (!r.ok) throw new Error(d.erro || 'falhou');
+    const d = await api('/api/maquinas/sincronizar-radar', { id: LI.alvo });
     toast(`Radar enviado: ${d.total} modelos. O encaixe é recalculado com o hardware de lá.`);
     await carregarMesa(); desenharBannerAlvo(); desenhar();
   } catch (e) { toast(e.message, 9000); }

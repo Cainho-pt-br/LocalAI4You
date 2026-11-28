@@ -44,6 +44,10 @@ PADRAO = {
     # Ollama: OLLAMA_HOST do sistema pode ser 0.0.0.0 (escuta) — para CONECTAR usamos loopback.
     "ollama_url": None,
     "painel_porta": 8765,
+    # Interface híbrida: se houver internet, abre a UI em produção (atualiza sem novo .msix) conectada ao servidor local.
+    # Sem internet, ou com ui_remota=False / LI_UI_LOCAL=1, cai automaticamente para a interface embutida em 127.0.0.1.
+    "ui_remota": True,
+    "ui_remota_url": "https://localai4you.com.br/app.html",
     # Painel acessível pelo tailnet (publicado com `tailscale serve`): nomes de host aceitos além de 127.0.0.1 e quem pode entrar.
     # Acesso por esses hosts exige o token (X-LI-Token) OU um login do Tailscale desta lista. Vazio = só loopback (padrão).
     "maquina_id": "",              # id desta máquina em parque/parque.json (o instalador grava; vazio = detectar pelo hostname)
