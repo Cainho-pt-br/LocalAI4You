@@ -51,8 +51,10 @@ jobs:
           $v = $env:PYTHON_EMBUTIDO
           Invoke-WebRequest "https://www.python.org/ftp/python/$v/python-$v-embed-amd64.zip" -OutFile py.zip
           Expand-Archive py.zip -DestinationPath "$raiz/python"
+          python -m pip install --no-warn-script-location --target "$raiz/python/Lib/site-packages" pywebview
           $pth = Get-ChildItem "$raiz/python" -Filter "python*._pth" | Select-Object -First 1
-          Add-Content $pth.FullName ".."
+          $pthTxt = (Get-Content $pth.FullName -Raw) -replace '#import site', 'import site'
+          Set-Content -Path $pth.FullName -Value ($pthTxt.TrimEnd() + "`r`nLib\site-packages`r`n..`r`n") -NoNewline
           Copy-Item -Recurse empacotar/store/Assets "$raiz/Assets"
           $versao = "1.$env:GITHUB_RUN_NUMBER.0.0"
           (Get-Content empacotar/store/AppxManifest.xml -Raw) `
@@ -60,9 +62,14 @@ jobs:
             -replace 'IDENTIDADE_PUBLISHER', [Security.SecurityElement]::Escape($env:STORE_PUBLISHER) `
             -replace 'NOME_PUBLICADOR', [Security.SecurityElement]::Escape($env:STORE_PUBLISHER_NAME) `
             -replace 'VERSAO', $versao | Set-Content -Encoding utf8 "$raiz/AppxManifest.xml"
-          # teste de fumaça: o Python embutido acha o app como módulo (é assim que o atalho da Store o abre)
-          Push-Location "$raiz/python"; & ./python.exe -m cli --help | Select-Object -First 2; $ok = $LASTEXITCODE; Pop-Location
-          if ($ok -ne 0) { throw "python -m cli falhou dentro do pacote" }
+          # teste de fumaça: o Python embutido acha o app e o pywebview (janela nativa WebView2)
+          Push-Location "$raiz/python"
+          & ./python.exe -c "import webview, cli; print('webview ok:', webview.__name__)"
+          $ok1 = $LASTEXITCODE
+          & ./python.exe -m cli --help | Select-Object -First 2
+          $ok2 = $LASTEXITCODE
+          Pop-Location
+          if ($ok1 -ne 0 -or $ok2 -ne 0) { throw "python -m cli ou import webview falhou dentro do pacote" }
           Get-ChildItem "$raiz/python" -Recurse -Filter "__pycache__" | Remove-Item -Recurse -Force
           Get-ChildItem $raiz -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
       - name: Gerar o .msix

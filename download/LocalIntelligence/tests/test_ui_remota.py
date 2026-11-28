@@ -148,5 +148,36 @@ class TestCorsETokenSessao(unittest.TestCase):
         self.assertIn("jobs", json.loads(corpo.decode("utf-8")))
 
 
+class TestJanelaNativa(unittest.TestCase):
+    def test_nativa_usa_pywebview_no_windows(self):
+        from li import janela
+        chamadas = []
+
+        class FakeWebview:
+            @staticmethod
+            def create_window(titulo, url, **kw):
+                chamadas.append(("create", titulo, url, kw))
+
+            @staticmethod
+            def start(**kw):
+                chamadas.append(("start", kw))
+
+        with mock.patch.object(sys, "platform", "win32"), \
+             mock.patch.dict(sys.modules, {"webview": FakeWebview}), \
+             mock.patch.dict(os.environ, {"LI_JANELA": "1"}):
+            self.assertTrue(janela.nativa_disponivel())
+            self.assertTrue(janela.executar_nativa("https://localai4you.com.br/app.html#local=8765&token=abc"))
+        self.assertEqual(chamadas[0][0], "create")
+        self.assertEqual(chamadas[0][1], "Local AI 4 You")
+        self.assertEqual(chamadas[1][0], "start")
+        self.assertFalse(chamadas[1][1]["private_mode"])
+
+    def test_nativa_respeita_li_janela_zero(self):
+        from li import janela
+        with mock.patch.object(sys, "platform", "win32"), \
+             mock.patch.dict(os.environ, {"LI_JANELA": "0"}):
+            self.assertFalse(janela.nativa_disponivel())
+
+
 if __name__ == "__main__":
     unittest.main()

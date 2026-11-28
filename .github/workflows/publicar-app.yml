@@ -44,28 +44,55 @@ jobs:
       - name: Testes do app
         working-directory: download/LocalIntelligence
         run: python -m unittest discover -s tests
-      - name: Montar os ZIPs
+      - name: Montar o ZIP (macOS / Linux)
         run: |
           python empacotar/montar.py
           (cd dist/zip && zip -qr -X ../LocalAI4You.zip LocalAI4You)
-          # Windows: Python embutido OFICIAL (pythonw.exe assinado pela PSF) dentro de app/python
-          v="$PYTHON_EMBUTIDO"
-          curl -fsSL -o py.zip "https://www.python.org/ftp/python/$v/python-$v-embed-amd64.zip"
-          unzip -q py.zip -d dist/windows/LocalAI4You/app/python
-          pth=$(ls dist/windows/LocalAI4You/app/python/python*._pth | head -1)
-          printf '..\r\n' >> "$pth"          # a pasta app (cli.py e li/) no sys.path do Python embutido
-          cat "$pth"
-          test -f dist/windows/LocalAI4You/app/python/pythonw.exe
-          file "dist/windows/LocalAI4You/Instalar Local AI 4 You.bat"   # precisa ser CRLF
-          (cd dist/windows && zip -qr -X ../LocalAI4You-Windows.zip LocalAI4You)
           ls -l dist/*.zip
       - uses: actions/upload-artifact@v6
         with:
-          name: zips
-          path: dist/*.zip
+          name: zip-unix
+          path: dist/LocalAI4You.zip
+
+  montar-windows:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Montar o ZIP do Windows (com Python embutido + pywebview)
+        shell: pwsh
+        run: |
+          python empacotar/montar.py
+          $app = "dist/windows/LocalAI4You/app"
+          $v = $env:PYTHON_EMBUTIDO
+          Invoke-WebRequest "https://www.python.org/ftp/python/$v/python-$v-embed-amd64.zip" -OutFile py.zip
+          Expand-Archive py.zip -DestinationPath "$app/python"
+          python -m pip install --no-warn-script-location --target "$app/python/Lib/site-packages" pywebview
+          $pth = Get-ChildItem "$app/python" -Filter "python*._pth" | Select-Object -First 1
+          $pthTxt = (Get-Content $pth.FullName -Raw) -replace '#import site', 'import site'
+          Set-Content -Path $pth.FullName -Value ($pthTxt.TrimEnd() + "`r`nLib\site-packages`r`n..`r`n") -NoNewline
+          # teste de fumaça: Python embutido carrega pywebview (janela nativa) e cli
+          Push-Location "$app/python"
+          & ./python.exe -c "import webview, cli; print('webview ok:', webview.__name__)"
+          $ok = $LASTEXITCODE
+          Pop-Location
+          if ($ok -ne 0) { throw "import webview/cli falhou no ZIP do Windows" }
+          Get-ChildItem "$app" -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
+          Compress-Archive -Path "dist/windows/LocalAI4You" -DestinationPath "dist/LocalAI4You-Windows.zip" -Force
+          Get-Item dist/LocalAI4You-Windows.zip
+      - uses: actions/upload-artifact@v6
+        with:
+          name: zip-windows
+          path: dist/LocalAI4You-Windows.zip
 
   publicar:
-    needs: montar
+    needs: [montar, montar-windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write

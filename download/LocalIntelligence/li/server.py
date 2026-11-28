@@ -910,6 +910,25 @@ def servir(porta: Optional[int] = None, abrir: bool = True, iniciar_ollama: bool
         return
     _SERVIDOR["srv"] = srv
     print(f"Painel em {url}  (Ctrl+C para encerrar)")
+    from . import janela
+    if abrir and janela.nativa_disponivel():
+        url_ui = _url_interface(porta, token_sessao)
+        t_srv = threading.Thread(target=srv.serve_forever, daemon=True)
+        t_srv.start()
+        try:
+            if janela.executar_nativa(url_ui):
+                while GERENTE.bloqueio():
+                    time.sleep(0.5)
+                srv.shutdown()
+            else:
+                _abrir_tela(url_ui)
+                t_srv.join()
+        except KeyboardInterrupt:
+            print("\nPainel encerrado.")
+            srv.shutdown()
+        finally:
+            srv.server_close()      # libera a porta na hora (uma versão nova pode estar esperando por ela)
+        return
     if abrir:
         threading.Timer(0.8, lambda: _abrir_tela(_url_interface(porta, token_sessao))).start()
     try:

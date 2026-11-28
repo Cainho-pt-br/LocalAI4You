@@ -45,6 +45,6 @@ if not defined TEM_OLLAMA (
 echo.
 echo  Pronto! O atalho "Local AI 4 You" esta na Area de Trabalho e no menu Iniciar.
 echo  Abrindo agora... ^(esta pasta baixada pode ser apagada^)
-start "" "%DESTINO%\app\python\pythonw.exe" cli.py painel
+start "" /D "%DESTINO%\app" "%DESTINO%\app\python\pythonw.exe" cli.py painel
 timeout /t 4 >nul
 exit /b 0

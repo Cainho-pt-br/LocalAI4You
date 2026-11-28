@@ -29,16 +29,54 @@ def _navegadores() -> List[str]:
     return [p for p in achar if p and os.path.isfile(p)]
 
 
+def _ativo() -> bool:
+    return os.environ.get("LI_JANELA") != "0" and bool(config.carregar().get("janela_app", True))
+
+
+def nativa_disponivel() -> bool:
+    """Janela nativa WebView2 (pywebview) disponível neste ambiente (Windows)."""
+    if sys.platform != "win32" or not _ativo():
+        return False
+    try:
+        import webview  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+def executar_nativa(url: str, titulo: str = "Local AI 4 You") -> bool:
+    """Abre a interface em uma janela nativa própria (WebView2, sem barra de navegador). Bloqueia até fechar."""
+    if not nativa_disponivel():
+        return False
+    try:
+        import webview
+        pasta_sessao = Path(config.GRAVAVEL) / "webview"
+        pasta_sessao.mkdir(parents=True, exist_ok=True)
+        icone = config.WEB / "icone.ico"
+        webview.create_window(titulo, url, width=1360, height=880, min_size=(900, 620))
+        kwargs = {"private_mode": False, "storage_path": str(pasta_sessao)}
+        if icone.is_file():
+            kwargs["icon"] = str(icone)
+        try:
+            webview.start(**kwargs)
+        except TypeError:
+            kwargs.pop("icon", None)
+            webview.start(**kwargs)
+        return True
+    except Exception:
+        return False
+
+
 def disponivel() -> Optional[str]:
-    if os.environ.get("LI_JANELA") == "0" or not config.carregar().get("janela_app", True):
+    if not _ativo():
         return None
     achados = _navegadores()
     return achados[0] if achados else None
 
 
 def abrir(url: str, ao_fechar: Optional[Callable[[], None]] = None) -> bool:
-    """Abre a janela do app. `ao_fechar` roda quando a janela é fechada (se o navegador ficou aberto por mais de alguns
-    segundos: se ele só repassa o pedido a uma janela já existente e sai na hora, não encerramos nada)."""
+    """Abre a janela do app via Edge/Chrome (--app). `ao_fechar` roda quando a janela é fechada (se o navegador ficou
+    aberto por mais de alguns segundos: se ele só repassa o pedido a uma janela já existente e sai na hora, não encerramos nada)."""
     exe = disponivel()
     if not exe:
         return False
