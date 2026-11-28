@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Best local LLMs for the Apple M2 with 8 GB: what actually runs | Local AI 4 You</title>
-<meta name="description" content="More than 20 local AI models fit on the Apple M2 with 8 GB. The top pick is WeVisOne-VL-4B (~37 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
+<meta name="description" content="19 local AI models fit on the Apple M2 with 8 GB. The top pick is WeVisOne-VL-4B (~37 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
 <link rel="canonical" href="https://localai4you.com.br/en/gpu/m2-8gb.html">
 <link rel="alternate" hreflang="pt-BR" href="https://localai4you.com.br/placa/m2-8gb.html">
 <link rel="alternate" hreflang="en" href="https://localai4you.com.br/en/gpu/m2-8gb.html">
 <link rel="alternate" hreflang="es" href="https://localai4you.com.br/es/gpu/m2-8gb.html">
 <link rel="alternate" hreflang="x-default" href="https://localai4you.com.br/en/gpu/m2-8gb.html">
 <meta property="og:title" content="Best local LLMs for the Apple M2 with 8 GB: what actually runs">
-<meta property="og:description" content="More than 20 local AI models fit on the Apple M2 with 8 GB. The top pick is WeVisOne-VL-4B (~37 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
+<meta property="og:description" content="19 local AI models fit on the Apple M2 with 8 GB. The top pick is WeVisOne-VL-4B (~37 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://localai4you.com.br/en/gpu/m2-8gb.html">
 <meta property="og:image" content="https://localai4you.com.br/og-en.png">
@@ -44,7 +44,7 @@
   <section class="pg-cab">
     <span class="l-kicker-s">LOCAL AI · ESTIMATED FOR THIS HARDWARE</span>
     <h1>Which AI models run on the Apple M2 with 8 GB?</h1>
-    <p class="l-lead"><b>More than 20 AI models</b> (LLMs) fit on the Apple M2 with 8 GB and run on your own computer, free and offline. The top pick today is <b>WeVisOne-VL-4B</b> (Q3_K_S, 2.1 GB), which should generate about <b>37 tokens per second</b>.</p>
+    <p class="l-lead"><b>19 AI models</b> (LLMs) fit on the Apple M2 with 8 GB and run on your own computer, free and offline. The top pick today is <b>WeVisOne-VL-4B</b> (Q3_K_S, 2.1 GB), which should generate about <b>37 tokens per second</b>.</p>
     <ul class="pg-fatos"><li>8 GB of unified memory</li><li>3.7 GB free for the model</li><li>100 GB/s memory bandwidth</li></ul>
     <div class="l-ctas">
       <a class="btn primario l-btn-grande" href="/app.html?chip=m2&ram=8#radar" data-ev="radar">See the full list for my computer →</a>
@@ -112,15 +112,6 @@
     <li class="pg-item">
       <span class="pg-pos">7</span>
       <div class="pg-info">
-        <h3>gemma-4-E2B</h3>
-        <p class="pg-meta"><b>Q2_K</b> · 3.0 GB · ~20–31 tok/s · fits comfortably</p>
-        <p class="pg-usos">Good for: chat, data extraction and json.</p>
-        <div class="cmd"><code>ollama run hf.co/mradermacher/gemma-4-E2B-i1-GGUF:Q2_K</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/mradermacher/gemma-4-E2B-i1-GGUF:Q2_K">Copy</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
-      <span class="pg-pos">8</span>
-      <div class="pg-info">
         <h3>LFM2.5-2.6B</h3>
         <p class="pg-meta"><b>Q6_K</b> · 2.2 GB · ~26–42 tok/s · fits comfortably</p>
         <p class="pg-usos">Good for: chat, data extraction and json, fast and light.</p>
@@ -128,7 +119,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">9</span>
+      <span class="pg-pos">8</span>
       <div class="pg-info">
         <h3>MiniCPM-OCR-Jev</h3>
         <p class="pg-meta"><b>Q6_K</b> · 1.6 GB · ~38–60 tok/s · fits comfortably</p>
@@ -137,12 +128,21 @@
       </div>
     </li>
     <li class="pg-item">
+      <span class="pg-pos">9</span>
+      <div class="pg-info">
+        <h3>bonsai-2 2B</h3>
+        <p class="pg-meta"><b>Q2_0</b> · 0.9 GB · ~64–103 tok/s · fits comfortably</p>
+        <p class="pg-usos">Good for: chat, agents, data extraction and json, reasoning, fast and light, images and documents.</p>
+        <div class="cmd"><code>ollama run bonsai-2:2b</code><button class="btn mini" type="button" data-copiar="ollama run bonsai-2:2b">Copy</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
       <span class="pg-pos">10</span>
       <div class="pg-info">
-        <h3>gemma-4-E2B-it</h3>
-        <p class="pg-meta"><b>Q3_K_S</b> · 2.4 GB · ~24–38 tok/s · barely fits: use a smaller context</p>
-        <p class="pg-usos">Good for: chat, data extraction and json, images and documents.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/gemma-4-E2B-it-GGUF:Q3_K_S</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/gemma-4-E2B-it-GGUF:Q3_K_S">Copy</button></div>
+        <h3>lfm3 1.7B</h3>
+        <p class="pg-meta"><b>Q4_K_M</b> · 1.1 GB · ~53–85 tok/s · fits comfortably</p>
+        <p class="pg-usos">Good for: chat, agents, data extraction and json, reasoning, fast and light, long documents.</p>
+        <div class="cmd"><code>ollama run lfm3:1.7b-q4_K_M</code><button class="btn mini" type="button" data-copiar="ollama run lfm3:1.7b-q4_K_M">Copy</button></div>
       </div>
     </li>
     </ol>
