@@ -27,3 +27,23 @@ jobs:
       - name: Testes do app (inclui paridade JS × Python)
         working-directory: download/LocalIntelligence
         run: python -m unittest discover -s tests
+
+  janela-windows:
+    # A janela nativa do app (pywebview + WebView2) só existe no Windows: confere que os requisitos com hash
+    # instalam e que o motor carrega, antes de chegar ao build da Store ou do ZIP.
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instalar a janela nativa (versões e hashes fixos)
+        shell: pwsh
+        run: python -m pip install --no-warn-script-location --require-hashes --target "$env:RUNNER_TEMP/janela" -r empacotar/windows/requisitos-janela.txt
+      - name: Carregar o motor (pythonnet + WebView2)
+        shell: pwsh
+        working-directory: download/LocalIntelligence
+        run: |
+          $env:PYTHONPATH = "$env:RUNNER_TEMP/janela"
+          python -c "import webview; from webview.platforms import winforms; print('motor:', winforms.renderer); from li import janela; print('webview2:', janela._motor_webview2())"

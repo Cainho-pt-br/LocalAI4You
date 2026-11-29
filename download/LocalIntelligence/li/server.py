@@ -7,16 +7,13 @@ Endurecimento (o painel antigo servia a pasta inteira com CORS aberto):
 """
 from __future__ import annotations
 
-import hmac
 import json
 import mimetypes
 import os
 import re
-import secrets
 import threading
 import time
 import traceback
-import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable, Dict, Optional
@@ -26,7 +23,7 @@ from . import PROTOCOLO, __version__, aposentados, calc, config, decide, desafio
 from .bench import amostras, custo, runner, sonda, stats
 from .jobs import Gerente
 from .ollama import ErroOllama, Ollama, instalado as ollama_instalado, pasta_modelos
-from .util import ERROS_PARALELO, UA, ler_json, slug
+from .util import ERROS_PARALELO, ler_json, slug
 
 GERENTE = Gerente()
 _CACHE: Dict[str, tuple] = {}
@@ -643,69 +640,22 @@ POST_ROTAS = {"/api/encerrar": p_encerrar, "/api/instalacao-antiga/remover": p_r
 
 # ------------------------------------------------------------------ HTTP
 
-ORIGENS_UI_REMOTA = ("https://localai4you.com.br",)
-
-
-def _origem_de_url(url: str) -> Optional[str]:
-    try:
-        u = urlparse(url or "")
-        return f"{u.scheme}://{u.netloc}" if u.scheme == "https" and u.netloc else None
-    except Exception:
-        return None
-
-
-def _origens_ui_permitidas(url_config: Optional[str] = None) -> tuple:
-    o = _origem_de_url(url_config or "")
-    if o and o not in ORIGENS_UI_REMOTA:
-        return ORIGENS_UI_REMOTA + (o,)
-    return ORIGENS_UI_REMOTA
-
-
-def _ui_remota_alcancavel(url: str, timeout: float = 1.5) -> bool:
-    """Teste rápido (HEAD) para saber se a interface em produção responde. Sem internet ou erro → cai no local."""
-    try:
-        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return 200 <= getattr(r, "status", 200) < 400
-    except Exception:
-        return False
-
-
-def _url_interface(porta: int, token: Optional[str]) -> str:
-    """Escolhe a URL da interface ao abrir o app: produção (atualiza sem novo .msix) ou local embutida (offline)."""
-    local = f"http://127.0.0.1:{porta}/"
-    if not token or os.environ.get("LI_UI_LOCAL") == "1":
-        return local
-    cfg = config.carregar()
-    if not cfg.get("ui_remota", True):
-        return local
-    remota = str(cfg.get("ui_remota_url") or "https://localai4you.com.br/app.html").strip()
-    if not _origem_de_url(remota):
-        return local
-    if _ui_remota_alcancavel(remota):
-        return f"{remota}#local={porta}&token={token}"
-    return local
+def _url_interface(porta: int) -> str:
+    """A interface é sempre a embutida, servida pelo próprio painel em 127.0.0.1 (funciona sem internet).
+    A 1.20 abria a página do site e falava com o 127.0.0.1 por fetch; o Chrome, o Edge e o WebView2 atuais bloqueiam
+    isso sem permissão do usuário ("Local Network Access"), então a interface voltou a ser só a local."""
+    return f"http://127.0.0.1:{porta}/"
 
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "LocalIntelligence"
     porta = 8765
-    token_sessao: Optional[str] = None
-    origens_ui_remota: tuple = ORIGENS_UI_REMOTA
 
     def log_message(self, *a):
         pass
 
     def _acesso(self) -> str:
         return remoto.acesso(self.headers.get("Host") or "", self.headers.get("X-LI-Token"), self.headers.get("Tailscale-User-Login"), self.porta)
-
-    def _origem_ui_remota(self) -> Optional[str]:
-        origem = self.headers.get("Origin")
-        return origem if origem and origem in self.origens_ui_remota else None
-
-    def _token_sessao_ok(self) -> bool:
-        tok = self.token_sessao
-        return bool(tok and hmac.compare_digest(self.headers.get("X-LI-Token") or "", tok))
 
     def _repassar(self, ac: str, metodo: str, u, corpo: Optional[bytes]):
         """/api/m/<id>/<rota> → painel da outra máquina (só quem entra pelo loopback controla outras máquinas)."""
@@ -725,11 +675,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", tipo)
         for k, v in (extras or {}).items():
             self.send_header(k, v)
-        origem_ui = self._origem_ui_remota()
-        if origem_ui:
-            self.send_header("Access-Control-Allow-Origin", origem_ui)
-            self.send_header("Vary", "Origin")
-            self.send_header("Access-Control-Allow-Private-Network", "true")
         self.send_header("Content-Length", str(len(corpo)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
@@ -741,23 +686,6 @@ class Handler(BaseHTTPRequestHandler):
     def _json(self, dado: Any, status: int = 200):
         self._enviar(status, json.dumps(dado, ensure_ascii=False, default=str).encode("utf-8"))
 
-    def do_OPTIONS(self):
-        ac = self._acesso()
-        if ac == "negado":
-            return self._enviar(421, b"host nao permitido", "text/plain")
-        origem = self._origem_ui_remota()
-        if ac != "local" or not origem:
-            return self._json({"erro": "origem não permitida"}, 403)
-        self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", origem)
-        self.send_header("Vary", "Origin")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type, X-LI, X-LI-Token")
-        self.send_header("Access-Control-Allow-Private-Network", "true")
-        self.send_header("Access-Control-Max-Age", "600")
-        self.send_header("Content-Length", "0")
-        self.end_headers()
-
     def do_GET(self):
         ac = self._acesso()
         if ac == "negado":
@@ -766,9 +694,8 @@ class Handler(BaseHTTPRequestHandler):
         if ac == "local":
             origem = self.headers.get("Origin")
             locais = (f"http://127.0.0.1:{self.porta}", f"http://localhost:{self.porta}")
-            if origem and origem not in locais:
-                if not (self._origem_ui_remota() and self._token_sessao_ok() and u.path.startswith("/api/")):
-                    return self._json({"erro": "origem ou token não permitido"}, 403)
+            if origem and origem not in locais:      # outra página do navegador lendo o painel: recusa
+                return self._json({"erro": "origem não permitida"}, 403)
         q = parse_qs(u.query)
         try:
             if u.path.startswith("/api/m/"):
@@ -811,8 +738,7 @@ class Handler(BaseHTTPRequestHandler):
         origem = self.headers.get("Origin")
         permitidas = (f"http://127.0.0.1:{self.porta}", f"http://localhost:{self.porta}") if ac == "local" else (f"https://{self.headers.get('Host')}",)
         if origem and origem not in permitidas:
-            if not (ac == "local" and self._origem_ui_remota() and self._token_sessao_ok()):
-                return self._json({"erro": "origem não permitida"}, 403)
+            return self._json({"erro": "origem não permitida"}, 403)
         if self.headers.get("X-LI") != "1":
             return self._json({"erro": "cabeçalho X-LI ausente"}, 403)
         u = urlparse(self.path)
@@ -889,10 +815,7 @@ def servir(porta: Optional[int] = None, abrir: bool = True, iniciar_ollama: bool
         print(f"Uma versão antiga do painel estava aberta na porta {porta} e foi fechada.")
     elif inst["acao"] == "outra_porta":
         print(f"A porta {inst['porta_ocupada']} está ocupada por outro programa ou por uma versão antiga que não fechou; usando a {porta}.")
-    token_sessao = secrets.token_urlsafe(24)
     Handler.porta = porta
-    Handler.token_sessao = token_sessao
-    Handler.origens_ui_remota = _origens_ui_permitidas(cfg.get("ui_remota_url"))
     if iniciar_ollama:
         o = _oll()
         if not o.no_ar():
@@ -912,7 +835,7 @@ def servir(porta: Optional[int] = None, abrir: bool = True, iniciar_ollama: bool
     print(f"Painel em {url}  (Ctrl+C para encerrar)")
     from . import janela
     if abrir and janela.nativa_disponivel():
-        url_ui = _url_interface(porta, token_sessao)
+        url_ui = _url_interface(porta)
         t_srv = threading.Thread(target=srv.serve_forever, daemon=True)
         t_srv.start()
         try:
@@ -930,7 +853,7 @@ def servir(porta: Optional[int] = None, abrir: bool = True, iniciar_ollama: bool
             srv.server_close()      # libera a porta na hora (uma versão nova pode estar esperando por ela)
         return
     if abrir:
-        threading.Timer(0.8, lambda: _abrir_tela(_url_interface(porta, token_sessao))).start()
+        threading.Timer(0.8, lambda: _abrir_tela(_url_interface(porta))).start()
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
