@@ -1,7 +1,5 @@
-/* Modo público × Ponte híbrida do app local.
- * - Navegador comum em localai4you.com.br/app.html: modo público (catálogo estático, chamadas locais bloqueadas).
- * - Aberto pelo app desktop com #local=<porta>&token=<TOKEN>: conecta ao servidor local em 127.0.0.1:<porta>
- *   enviando X-LI-Token (e guarda em sessionStorage para sobreviver a F5 dentro da janela do app). */
+/* Modo público do site (catálogo estático; recursos que precisam do PC/Ollama ficam bloqueados).
+ * Se a página foi aberta pelo app 1.20 (#local=<porta>&token=...), redireciona para a interface embutida do app. */
 (function () {
   const CHAVE_PONTE = 'li_local_ponte';
 
@@ -29,20 +27,18 @@
     return null;
   }
 
+  // A interface do site falando direto com o app (fetch para 127.0.0.1) foi desligada: o Chrome, o Edge e o WebView2
+  // atuais exigem permissão do usuário para um site público acessar o computador local ("Local Network Access"),
+  // então a ponte mostraria um pedido de permissão estranho ou seria bloqueada. Quem chega pelo app (versão 1.20,
+  // que ainda abre esta página com #local=<porta>) vai direto para a interface embutida, que é a mesma e roda offline.
+  // Navegação de página inteira para 127.0.0.1 não precisa dessa permissão.
   const ponte = lerPonte();
-  if (ponte && typeof LI === 'object') {
-    window.LI_PUBLIC_MODE = false;
-    window.LI_UI_REMOTA = true;
-    LI.base = 'http://127.0.0.1:' + ponte.porta;
-    LI.token = ponte.token;
-    document.title = 'Local AI 4 You — app local';
-    const marca = document.querySelector('.marca');
-    if (marca) {
-      marca.removeAttribute('href');
-      marca.removeAttribute('title');
-      const sub = marca.querySelector('small');
-      if (sub) sub.textContent = 'app local · seus modelos, seu PC';
-    }
+  if (ponte) {
+    window.LI_PUBLIC_MODE = false;              // sem métricas de visita: é o app abrindo, não um visitante
+    window.LI_PONTE_OK = true;                  // o vigia do app.html não precisa agir
+    window.api = () => new Promise(() => {});   // nada chama a rede enquanto a página troca
+    try { sessionStorage.removeItem(CHAVE_PONTE); } catch (e) { /* ok */ }
+    location.replace('http://127.0.0.1:' + ponte.porta + '/');
     return;
   }
 

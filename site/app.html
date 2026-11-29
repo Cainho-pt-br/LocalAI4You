@@ -16,6 +16,17 @@
 <meta name="twitter:image" content="https://localai4you.com.br/og.png">
 <link rel="icon" href="web/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="web/style.css">
+<script>
+/* Vigia para o app 1.20, que abre esta página com #local=<porta>: o public-mode.js leva para a interface embutida
+   do app na hora. Se ele não rodar em 8 s (site com erro, script que não carregou), este vigia faz o mesmo.
+   Roda antes de tudo e não depende de nenhum outro arquivo. */
+(function () {
+  var m = /[#&]local=(\d{4,5})(?:&|$)/.exec(location.hash), porta = m && m[1];
+  if (!porta) { try { var s = JSON.parse(sessionStorage.getItem('li_local_ponte') || 'null'); porta = s && s.porta; } catch (e) {} }
+  if (!porta) return;
+  setTimeout(function () { if (!window.LI_PONTE_OK) location.replace('http://127.0.0.1:' + porta + '/'); }, 8000);
+})();
+</script>
 
 </head>
 <body>
