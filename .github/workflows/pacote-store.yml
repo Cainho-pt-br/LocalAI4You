@@ -51,7 +51,7 @@ jobs:
           $v = $env:PYTHON_EMBUTIDO
           Invoke-WebRequest "https://www.python.org/ftp/python/$v/python-$v-embed-amd64.zip" -OutFile py.zip
           Expand-Archive py.zip -DestinationPath "$raiz/python"
-          python -m pip install --no-warn-script-location --target "$raiz/python/Lib/site-packages" pywebview
+          python -m pip install --no-warn-script-location --require-hashes --target "$raiz/python/Lib/site-packages" -r empacotar/windows/requisitos-janela.txt
           $pth = Get-ChildItem "$raiz/python" -Filter "python*._pth" | Select-Object -First 1
           $pthTxt = (Get-Content $pth.FullName -Raw) -replace '#import site', 'import site'
           Set-Content -Path $pth.FullName -Value ($pthTxt.TrimEnd() + "`r`nLib\site-packages`r`n..`r`n") -NoNewline
@@ -64,7 +64,7 @@ jobs:
             -replace 'VERSAO', $versao | Set-Content -Encoding utf8 "$raiz/AppxManifest.xml"
           # teste de fumaça: o Python embutido acha o app e o pywebview (janela nativa WebView2)
           Push-Location "$raiz/python"
-          & ./python.exe -c "import webview, cli; print('webview ok:', webview.__name__)"
+          & ./python.exe -c "import cli, webview; from webview.platforms import winforms; print('janela nativa ok, motor:', winforms.renderer)"
           $ok1 = $LASTEXITCODE
           & ./python.exe -m cli --help | Select-Object -First 2
           $ok2 = $LASTEXITCODE

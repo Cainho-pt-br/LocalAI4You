@@ -73,13 +73,13 @@ jobs:
           $v = $env:PYTHON_EMBUTIDO
           Invoke-WebRequest "https://www.python.org/ftp/python/$v/python-$v-embed-amd64.zip" -OutFile py.zip
           Expand-Archive py.zip -DestinationPath "$app/python"
-          python -m pip install --no-warn-script-location --target "$app/python/Lib/site-packages" pywebview
+          python -m pip install --no-warn-script-location --require-hashes --target "$app/python/Lib/site-packages" -r empacotar/windows/requisitos-janela.txt
           $pth = Get-ChildItem "$app/python" -Filter "python*._pth" | Select-Object -First 1
           $pthTxt = (Get-Content $pth.FullName -Raw) -replace '#import site', 'import site'
           Set-Content -Path $pth.FullName -Value ($pthTxt.TrimEnd() + "`r`nLib\site-packages`r`n..`r`n") -NoNewline
           # teste de fumaça: Python embutido carrega pywebview (janela nativa) e cli
           Push-Location "$app/python"
-          & ./python.exe -c "import webview, cli; print('webview ok:', webview.__name__)"
+          & ./python.exe -c "import cli, webview; from webview.platforms import winforms; print('janela nativa ok, motor:', winforms.renderer)"
           $ok = $LASTEXITCODE
           Pop-Location
           if ($ok -ne 0) { throw "import webview/cli falhou no ZIP do Windows" }

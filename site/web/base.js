@@ -25,7 +25,7 @@ function h(tag, attrs, ...kids) {
 }
 /* Máquina que o painel está controlando ('' = esta). Com uma máquina remota escolhida, toda chamada /api/... vai para o painel dela
    (o servidor local repassa em /api/m/<id>/...), exceto o que é sempre local: calculadora, parque, quantizações e a própria lista de máquinas. */
-const LI = { alvo: '', base: '', token: '' };
+const LI = { alvo: '' };
 // Endereços do projeto (um lugar só para trocar). O ZIP vem do GitHub Releases: só o app, sem o site.
 const LINK_REPO = 'https://github.com/Cainho-pt-br/LocalAI4You';
 // Windows baixa o pacote com o Python oficial embutido e o "Instalar"; macOS e Linux, o ZIP com o atalho de abrir.
@@ -46,19 +46,9 @@ const ROTAS_LOCAIS = ['/api/calc/', '/api/maquinas', '/api/parque', '/api/m/', '
 const caminhoAlvo = c => (!LI.alvo || !c.startsWith('/api/') || ROTAS_LOCAIS.some(p => c.startsWith(p))) ? c : '/api/m/' + encodeURIComponent(LI.alvo) + c.slice(4);
 async function api(caminho, corpo) {
   caminho = caminhoAlvo(caminho);
-  const url = (LI.base || '') + caminho;
-  const headers = {};
-  if (LI.token) headers['X-LI-Token'] = LI.token;
-  let opts;
-  if (corpo === undefined) {
-    opts = Object.keys(headers).length ? { headers } : {};
-  } else {
-    headers['Content-Type'] = 'application/json';
-    headers['X-LI'] = '1';
-    opts = { method: 'POST', headers, body: JSON.stringify(corpo) };
-  }
+  const opts = corpo === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-LI': '1' }, body: JSON.stringify(corpo) };
   let r;
-  try { r = await fetch(url, opts); }
+  try { r = await fetch(caminho, opts); }
   catch (e) { throw new Error(window.LI_PUBLIC_MODE ? 'Sem conexão. Confira a internet e tente de novo.' : 'O painel não respondeu. Confira se a janela do Local AI 4 You continua aberta.'); }
   let d = {};
   try { d = await r.json(); } catch (e) { /* corpo vazio */ }

@@ -44,9 +44,20 @@ def nativa_disponivel() -> bool:
         return False
 
 
+def _motor_webview2() -> bool:
+    """O pywebview no Windows usa o WebView2 (Edge) e, sem ele, cai no motor do Internet Explorer (mshtml), onde a
+    interface não funciona. Só abrimos a janela nativa com o WebView2; sem ele, vale o Edge/Chrome --app ou o navegador."""
+    try:
+        from webview.platforms import winforms   # carrega o .NET e detecta o WebView2 instalado
+        return getattr(winforms, "renderer", "") == "edgechromium"
+    except Exception:
+        return False
+
+
 def executar_nativa(url: str, titulo: str = "Local AI 4 You") -> bool:
-    """Abre a interface em uma janela nativa própria (WebView2, sem barra de navegador). Bloqueia até fechar."""
-    if not nativa_disponivel():
+    """Abre a interface em uma janela nativa própria (WebView2, sem barra de navegador). Bloqueia até fechar.
+    Devolve False (sem abrir nada) se não der: quem chama abre pelo Edge/Chrome --app ou pelo navegador."""
+    if not nativa_disponivel() or not _motor_webview2():
         return False
     try:
         import webview
