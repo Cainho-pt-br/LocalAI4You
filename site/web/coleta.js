@@ -35,7 +35,9 @@ const _CHAVE_IGNORAR = 'li-ignorar-visitas';
   } catch (e) {}
 })();
 const _ignorarProprio = () => { try { return localStorage.getItem(_CHAVE_IGNORAR) === '1'; } catch (e) { return false; } };
-const _naoRastrear = () => navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true || _ignorarProprio();
+// navigator.webdriver: navegador controlado por automação (Playwright, Puppeteer, Selenium). Testes, varreduras e
+// prints nossos não podem virar "visitas" no painel (em 25/11 uma varredura das páginas por placa gerou 409 eventos).
+const _naoRastrear = () => navigator.webdriver === true || navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true || _ignorarProprio();
 function _sessao() {
   try {
     let s = sessionStorage.getItem('li-sessao');
