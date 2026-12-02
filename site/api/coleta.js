@@ -15,6 +15,11 @@ function origemDoCliente(req, segredo) {
   return ip ? crypto.createHmac('sha256', segredo).update(ip).digest('hex').slice(0, 32) : '?';
 }
 const FUNCOES_PAINEL = new Set(['painel_resumo', 'painel_acao']);
+// Robôs e navegadores automatizados não são visitas: user-agent de headless/robô ou locale "@posix" (padrão de
+// navegador headless em servidor Linux). O coleta.js já não envia quando navigator.webdriver está ligado; isto
+// cobre o que escapar disso. Descartado em silêncio, como as pré-visualizações do Vercel.
+const UA_AUTOMACAO = /headless|bot\b|crawler|spider|slurp|playwright|puppeteer|selenium|lighthouse|pagespeed|chrome-lighthouse|ptst|phantomjs/i;
+const ehAutomacao = (req, dados) => UA_AUTOMACAO.test(String(req.headers['user-agent'] || '')) || /@posix/i.test(String(dados.p_idioma || ''));
 
 module.exports = async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');          // o app local roda em http://127.0.0.1
@@ -31,7 +36,7 @@ module.exports = async (req, res) => {
   if (typeof corpo === 'string') { try { corpo = JSON.parse(corpo); } catch (e) { corpo = null; } }
   const fn = corpo && corpo.fn, dados = corpo && corpo.dados;
   if (!PERMITIDAS.has(fn) || !dados || typeof dados !== 'object') return res.status(400).json({ message: 'pedido inválido' });
-  if (fn === 'registrar_evento' && ehTeste(dados.p_host)) return res.status(200).setHeader('Content-Type', 'application/json').end('null');   // descartado de propósito
+  if (fn === 'registrar_evento' && (ehTeste(dados.p_host) || ehAutomacao(req, dados))) return res.status(200).setHeader('Content-Type', 'application/json').end('null');   // descartado de propósito
   const texto = JSON.stringify(dados);
   if (texto.length > LIMITE_BYTES) return res.status(413).json({ message: 'grande demais' });
 
