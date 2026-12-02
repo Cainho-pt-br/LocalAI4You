@@ -1,6 +1,6 @@
 {
   "_nota": "Catálogo de hardware da calculadora. vram_gb em GiB (o que o nvidia-smi mostra); bw_gbs = banda de memória em GB/s (especificação do fabricante) — é ela, e não os TFLOPS, que limita os tokens/s na geração. Conferido com as fichas públicas dos fabricantes; se algum número estiver errado ou faltar uma placa, edite aqui (a calculadora também aceita valores digitados à mão). Memória: banda teórica = MT/s × 8 bytes × canais de 64 bits; a calculadora usa 78% a 100% disso. Processadores: o que importa para tokens/s é o conjunto de instruções (AVX2/AVX-512/NEON) e a banda de memória — por isso a lista é por geração, com exemplos de modelos.",
-  "atualizado_em": "2026-11-16",
+  "atualizado_em": "2026-12-02",
   "gpus": [
     {"id": "rtx-5090", "nome": "GeForce RTX 5090", "fab": "NVIDIA", "vram_gb": 32, "bw_gbs": 1792},
     {"id": "rtx-5080", "nome": "GeForce RTX 5080", "fab": "NVIDIA", "vram_gb": 16, "bw_gbs": 960},
@@ -96,6 +96,14 @@
     {"id": "gtx-1060-6", "nome": "GeForce GTX 1060 6 GB", "fab": "NVIDIA", "vram_gb": 6, "bw_gbs": 192},
     {"id": "gtx-1060-3", "nome": "GeForce GTX 1060 3 GB", "fab": "NVIDIA", "vram_gb": 3, "bw_gbs": 192},
     {"id": "gtx-1050-ti", "nome": "GeForce GTX 1050 Ti", "fab": "NVIDIA", "vram_gb": 4, "bw_gbs": 112},
+    {"id": "gtx-1050", "nome": "GeForce GTX 1050", "fab": "NVIDIA", "vram_gb": 2, "bw_gbs": 112},
+    {"id": "mx-570", "nome": "GeForce MX570", "fab": "NVIDIA", "vram_gb": 2, "bw_gbs": 96},
+    {"id": "mx-550", "nome": "GeForce MX550", "fab": "NVIDIA", "vram_gb": 2, "bw_gbs": 96},
+    {"id": "mx-450", "nome": "GeForce MX450", "fab": "NVIDIA", "vram_gb": 2, "bw_gbs": 80},
+    {"id": "mx-350", "nome": "GeForce MX350", "fab": "NVIDIA", "vram_gb": 2, "bw_gbs": 56},
+    {"id": "mx-330", "nome": "GeForce MX330", "fab": "NVIDIA", "vram_gb": 2, "bw_gbs": 56},
+    {"id": "mx-250", "nome": "GeForce MX250", "fab": "NVIDIA", "vram_gb": 2, "bw_gbs": 56},
+    {"id": "mx-150", "nome": "GeForce MX150", "fab": "NVIDIA", "vram_gb": 2, "bw_gbs": 48},
     {"id": "gtx-1660-ti", "nome": "GeForce GTX 1660 Ti", "fab": "NVIDIA", "vram_gb": 6, "bw_gbs": 288},
     {"id": "gtx-1660", "nome": "GeForce GTX 1660", "fab": "NVIDIA", "vram_gb": 6, "bw_gbs": 192},
     {"id": "tesla-t4", "nome": "NVIDIA Tesla T4", "fab": "NVIDIA", "vram_gb": 16, "bw_gbs": 320},
