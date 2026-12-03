@@ -130,7 +130,8 @@ class TestDadosEHtml(unittest.TestCase):
         ids = [g["id"] for g in hw["gpus"]] + [u["id"] for u in hw["unificadas"]]
         self.assertEqual(len(ids), len(set(ids)), "ids repetidos no catálogo")
         for g in hw["gpus"]:
-            self.assertTrue(1 <= g["vram_gb"] <= 192 and 50 <= g["bw_gbs"] <= 5000, g)
+            # piso de 30 GB/s: placas de entrada de notebook ficam abaixo de 50 (MX150: 48 GB/s); pega erro de digitação (ex.: 4.8)
+            self.assertTrue(1 <= g["vram_gb"] <= 192 and 30 <= g["bw_gbs"] <= 5000, g)
         mem_ids = {m["id"] for m in hw["memorias_ram"]}
         self.assertEqual(len(mem_ids), len(hw["memorias_ram"]))
         for m in hw["memorias_ram"]:

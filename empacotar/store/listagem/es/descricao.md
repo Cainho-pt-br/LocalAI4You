@@ -36,7 +36,7 @@ Descubre qué modelos de IA local funcionan bien en tu PC, del más inteligente 
 
 ## Novedades de esta versión
 
-Recorrido de inicio más sencillo y un botón Calcular en la calculadora que muestra el resultado de una vez. Las pruebas de rendimiento ahora tienen 3 niveles, del rápido al completo. En el Radar, el comando de Ollama está dentro de "Más sobre este modelo", y la sección "¿Vale cambiar de tarjeta?" muestra enlaces de tienda actualizados. Las pantallas nuevas ahora están totalmente traducidas al inglés y al español. Efecto de fondo original restaurado. En Windows, la app abre en su propia ventana, más rápido y sin depender de internet. Tus resultados se mantienen al actualizar.
+Más tarjetas gráficas de portátil (GeForce MX y GTX 1050 de 2 GB) con la velocidad estimada correcta, y la lista de tarjetas ahora se actualiza sola por internet; sin internet, la app usa la lista que ya tiene. Recorrido de inicio más sencillo y un botón Calcular en la calculadora que muestra el resultado de una vez. Las pruebas de rendimiento ahora tienen 3 niveles, del rápido al completo. En el Radar, el comando de Ollama está dentro de "Más sobre este modelo", y la sección "¿Vale cambiar de tarjeta?" muestra enlaces de tienda actualizados. Las pantallas nuevas ahora están totalmente traducidas al inglés y al español. Efecto de fondo original restaurado. En Windows, la app abre en su propia ventana, más rápido y sin depender de internet. Tus resultados se mantienen al actualizar.
 
 ## Características del producto
 

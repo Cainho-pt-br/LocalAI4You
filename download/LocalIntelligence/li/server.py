@@ -73,7 +73,16 @@ def r_saude(q):
             "gpu": g, "disco_modelos_livre_gb": parque.espaco_livre_gb(pasta_modelos()), "pasta_modelos": str(pasta_modelos()),
             "tarefa_pesada": GERENTE.bloqueio(),
             "avisos_internos": ERROS_PARALELO[-3:],
-            "pasta_app": str(config.RAIZ), "instancia": _SERVIDOR.get("instancia"), "antigas": _antigas()}
+            "pasta_app": str(config.RAIZ), "instancia": _SERVIDOR.get("instancia"), "antigas": _antigas(),
+            "catalogo_hardware": _estado_hardware()}
+
+
+def _estado_hardware() -> dict:
+    try:
+        from . import hardware
+        return hardware.estado()
+    except Exception:
+        return {"fonte": "embutido"}
 
 
 def _antigas() -> list:
@@ -816,6 +825,11 @@ def servir(porta: Optional[int] = None, abrir: bool = True, iniciar_ollama: bool
     elif inst["acao"] == "outra_porta":
         print(f"A porta {inst['porta_ocupada']} está ocupada por outro programa ou por uma versão antiga que não fechou; usando a {porta}.")
     Handler.porta = porta
+    try:   # lista de placas mais nova do site, em segundo plano (sem internet: segue com a embutida)
+        from . import hardware
+        hardware.atualizar_em_segundo_plano()
+    except Exception:
+        pass
     if iniciar_ollama:
         o = _oll()
         if not o.no_ar():

@@ -46,6 +46,8 @@ O painel usa a porta 8765. Ao abrir, ele olha quem já está nela (`li/instancia
 
 ## Links com o hardware e páginas por placa
 
+- **Placa nova sem nova versão do app**: edite `download/LocalIntelligence/data/hardware.json` (suba `atualizado_em` para a data de hoje) e rode `python scripts/sincronizar-web.py`, que publica o mesmo arquivo em `site/hardware.json`. O app (a partir da 1.22) baixa `https://localai4you.com.br/hardware.json` ao abrir, no máximo a cada 12 h, valida tudo e guarda a cópia; sem internet, usa a cópia já baixada ou a lista embutida. Uma cópia com `atualizado_em` mais antigo que a embutida é ignorada. Depois rode `node scripts/gerar-paginas.js` para as páginas por placa (o catálogo diário também refaz).
+
 - `app.html?gpu=rtx-4060` (ou `?chip=m2&ram=16`, `?ram=16` para PC sem placa) abre o Radar já nesse computador. O botão **Compartilhar** do Radar gera esse link.
 - `node scripts/gerar-paginas.js` refaz as páginas por placa e o `sitemap.xml` com o mesmo motor do Radar (`web/calc.js`). Roda sozinho todo dia, junto com o catálogo. O molde está no próprio script; o visual, em `site/placa.css`.
 - Canais do projeto (YouTube, Discord…): preencha `CANAIS` em `download/LocalIntelligence/web/base.js`; os vazios não aparecem.
