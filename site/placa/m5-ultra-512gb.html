@@ -85,15 +85,6 @@
     <li class="pg-item">
       <span class="pg-pos">4</span>
       <div class="pg-info">
-        <h3>NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16</h3>
-        <p class="pg-meta"><b>NVFP4</b> · 76,9 GB · ~44–70 tok/s · cabe com folga</p>
-        <p class="pg-usos">Bom para: imagens e documentos.</p>
-        <div class="cmd"><code>ollama run hf.co/ggml-org/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF:NVFP4</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/ggml-org/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF:NVFP4">Copiar</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
-      <span class="pg-pos">5</span>
-      <div class="pg-info">
         <h3>nemotron-3-super 120B-A12B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 87,0 GB · ~39–62 tok/s · cabe com folga</p>
         <p class="pg-usos">Bom para: conversa, código, agentes, extrair dados e json, raciocínio.</p>
@@ -101,7 +92,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">6</span>
+      <span class="pg-pos">5</span>
       <div class="pg-info">
         <h3>qwen3.8-flash-next 125B-A6B <span class="pg-novo" title="Lançado no último mês">Novo</span></h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 120,0 GB · ~52–83 tok/s · cabe com folga</p>
@@ -110,7 +101,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">7</span>
+      <span class="pg-pos">6</span>
       <div class="pg-info">
         <h3>ornith-1.5 35B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 23,0 GB · ~31–50 tok/s · cabe com folga</p>
@@ -119,7 +110,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">8</span>
+      <span class="pg-pos">7</span>
       <div class="pg-info">
         <h3>nemotron3 33B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 28,0 GB · ~26–41 tok/s · cabe com folga</p>
@@ -128,12 +119,21 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">9</span>
+      <span class="pg-pos">8</span>
       <div class="pg-info">
         <h3>muse-glimmer 30B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 20,0 GB · ~36–58 tok/s · cabe com folga</p>
         <p class="pg-usos">Bom para: conversa, código, agentes, extrair dados e json, raciocínio, imagens e documentos.</p>
         <div class="cmd"><code>ollama run muse-glimmer:30b-q4_K_M-dflash</code><button class="btn mini" type="button" data-copiar="ollama run muse-glimmer:30b-q4_K_M-dflash">Copiar</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
+      <span class="pg-pos">9</span>
+      <div class="pg-info">
+        <h3>gemma4 31B</h3>
+        <p class="pg-meta"><b>Q6_K</b> · 25,2 GB · ~29–46 tok/s · cabe com folga</p>
+        <p class="pg-usos">Bom para: conversa, código, agentes, extrair dados e json, raciocínio, imagens e documentos, documentos longos.</p>
+        <div class="cmd"><code>ollama run hf.co/unsloth/gemma-4-31B-it-GGUF:Q6_K</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/gemma-4-31B-it-GGUF:Q6_K">Copiar</button></div>
       </div>
     </li>
     <li class="pg-item">
@@ -158,9 +158,9 @@
         <tr><td>🛠️ Agentes</td><td><b>ornith-1.5 122B</b></td><td>Q4_K_M · 77,0 GB</td><td>~9,3–15 tok/s</td></tr>
         <tr><td>📋 Extrair dados e JSON</td><td><b>ornith-1.5 122B</b></td><td>Q4_K_M · 77,0 GB</td><td>~9,3–15 tok/s</td></tr>
         <tr><td>🧠 Raciocínio</td><td><b>ornith-1.5 122B</b></td><td>Q4_K_M · 77,0 GB</td><td>~9,3–15 tok/s</td></tr>
-        <tr><td>⚡ Rápido e leve</td><td><b>nemotron-3-nano 4B</b></td><td>Q4_K_M · 2,9 GB</td><td>~248–396 tok/s</td></tr>
+        <tr><td>⚡ Rápido e leve</td><td><b>qwen3.5 4B</b></td><td>Q4_K_M · 3,3 GB</td><td>~218–348 tok/s</td></tr>
         <tr><td>👁️ Imagens e documentos</td><td><b>ornith-1.5 122B</b></td><td>Q4_K_M · 77,0 GB</td><td>~9,3–15 tok/s</td></tr>
-        <tr><td>📚 Documentos longos</td><td><b>qwen3.8 27B</b></td><td>UD-Q6_K · 22,0 GB</td><td>~33–52 tok/s</td></tr>
+        <tr><td>📚 Documentos longos</td><td><b>gemma4 31B</b></td><td>Q6_K · 25,2 GB</td><td>~29–46 tok/s</td></tr>
       </tbody>
     </table></div>
   </section>
