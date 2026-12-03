@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/web/style.css">
 <link rel="stylesheet" href="/landing.css">
 <link rel="stylesheet" href="/placa.css">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://localai4you.com.br/"},{"@type":"ListItem","position":2,"name":"Todas as placas","item":"https://localai4you.com.br/placa/"},{"@type":"ListItem","position":3,"name":"AMD Ryzen AI Max+ 395 (Strix Halo) com 32 GB","item":"https://localai4you.com.br/placa/strix-halo-32gb.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual é o melhor modelo de IA para o AMD Ryzen AI Max+ 395 (Strix Halo) com 32 GB?","acceptedAnswer":{"@type":"Answer","text":"Hoje, o muse-glimmer 30B (Q4_K_M), que deve gerar cerca de 11 tokens por segundo. Para programar, o mais indicado é o qwen3.8 27B."}},{"@type":"Question","name":"Preciso de internet ou de pagar alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Só de internet para baixar. Depois, o modelo roda no seu computador com o Ollama, um programa gratuito: sem mensalidade e sem enviar suas conversas para ninguém."}},{"@type":"Question","name":"Como eu instalo?","acceptedAnswer":{"@type":"Answer","text":"Instale o Ollama, abra o terminal e cole o comando que aparece ao lado do modelo. O download começa e, quando terminar, é só conversar."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://localai4you.com.br/"},{"@type":"ListItem","position":2,"name":"Todas as placas","item":"https://localai4you.com.br/placa/"},{"@type":"ListItem","position":3,"name":"AMD Ryzen AI Max+ 395 (Strix Halo) com 32 GB","item":"https://localai4you.com.br/placa/strix-halo-32gb.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual é o melhor modelo de IA para o AMD Ryzen AI Max+ 395 (Strix Halo) com 32 GB?","acceptedAnswer":{"@type":"Answer","text":"Hoje, o muse-glimmer 30B (Q4_K_M), que deve gerar cerca de 11 tokens por segundo. Para programar, o mais indicado é o gemma4 31B."}},{"@type":"Question","name":"Preciso de internet ou de pagar alguma coisa?","acceptedAnswer":{"@type":"Answer","text":"Só de internet para baixar. Depois, o modelo roda no seu computador com o Ollama, um programa gratuito: sem mensalidade e sem enviar suas conversas para ninguém."}},{"@type":"Question","name":"Como eu instalo?","acceptedAnswer":{"@type":"Answer","text":"Instale o Ollama, abra o terminal e cole o comando que aparece ao lado do modelo. O download começa e, quando terminar, é só conversar."}}]}]</script>
 </head>
 <body class="landing pg-placa" data-hw="strix-halo-32gb" data-idioma="pt" data-copiado="Copiado ✓">
 <header class="l-topo">
@@ -67,19 +67,19 @@
     <li class="pg-item pg-top">
       <span class="pg-pos">2</span>
       <div class="pg-info">
-        <h3>qwen3.8 27B</h3>
-        <p class="pg-meta"><b>UD-Q5_K_S</b> · 18,8 GB · ~8,0–13 tok/s · cabe com folga</p>
+        <h3>gemma4 31B</h3>
+        <p class="pg-meta"><b>Q4_K_M</b> · 20,0 GB · ~7,5–12 tok/s · cabe com folga</p>
         <p class="pg-usos">Bom para: conversa, código, agentes, extrair dados e json, raciocínio, imagens e documentos, documentos longos.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q5_K_S</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q5_K_S">Copiar</button></div>
+        <div class="cmd"><code>ollama run gemma4:31b</code><button class="btn mini" type="button" data-copiar="ollama run gemma4:31b">Copiar</button></div>
       </div>
     </li>
     <li class="pg-item pg-top">
       <span class="pg-pos">3</span>
       <div class="pg-info">
-        <h3>gemma4 31B</h3>
-        <p class="pg-meta"><b>Q4_K_M</b> · 20,0 GB · ~7,5–12 tok/s · cabe com folga</p>
+        <h3>qwen3.8 27B</h3>
+        <p class="pg-meta"><b>UD-Q5_K_S</b> · 18,8 GB · ~8,0–13 tok/s · cabe com folga</p>
         <p class="pg-usos">Bom para: conversa, código, agentes, extrair dados e json, raciocínio, imagens e documentos, documentos longos.</p>
-        <div class="cmd"><code>ollama run gemma4:31b</code><button class="btn mini" type="button" data-copiar="ollama run gemma4:31b">Copiar</button></div>
+        <div class="cmd"><code>ollama run hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q5_K_S</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/Qwen3.8-27B-GGUF:UD-Q5_K_S">Copiar</button></div>
       </div>
     </li>
     <li class="pg-item">
@@ -154,13 +154,13 @@
       <thead><tr><th>Uso</th><th>Modelo</th><th>Versão</th><th>Velocidade</th></tr></thead>
       <tbody>
         <tr><td>💬 Conversa</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 18,0 GB</td><td>~8,3–13 tok/s</td></tr>
-        <tr><td>👨‍💻 Código</td><td><b>qwen3.8 27B</b></td><td>UD-Q5_K_S · 18,8 GB</td><td>~8,0–13 tok/s</td></tr>
+        <tr><td>👨‍💻 Código</td><td><b>gemma4 31B</b></td><td>Q4_K_M · 20,0 GB</td><td>~7,5–12 tok/s</td></tr>
         <tr><td>🛠️ Agentes</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 18,0 GB</td><td>~8,3–13 tok/s</td></tr>
         <tr><td>📋 Extrair dados e JSON</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 20,0 GB</td><td>~7,5–12 tok/s</td></tr>
         <tr><td>🧠 Raciocínio</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 18,0 GB</td><td>~8,3–13 tok/s</td></tr>
-        <tr><td>⚡ Rápido e leve</td><td><b>nemotron-3-nano 4B</b></td><td>Q4_K_M · 2,9 GB</td><td>~52–83 tok/s</td></tr>
+        <tr><td>⚡ Rápido e leve</td><td><b>qwen3.5 4B</b></td><td>Q4_K_M · 3,3 GB</td><td>~45–73 tok/s</td></tr>
         <tr><td>👁️ Imagens e documentos</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 20,0 GB</td><td>~7,5–12 tok/s</td></tr>
-        <tr><td>📚 Documentos longos</td><td><b>qwen3.8 27B</b></td><td>UD-Q4_K_S · 15,4 GB</td><td>~9,8–16 tok/s</td></tr>
+        <tr><td>📚 Documentos longos</td><td><b>gemma4 31B</b></td><td>IQ4_XS · 16,4 GB</td><td>~9,1–15 tok/s</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -171,8 +171,8 @@
       <li><b>ornith-1.5 35B</b> — precisa de ~25,5 GB (Q4_K_M)</li>
       <li><b>flint 40B-A2B</b> — precisa de ~25,6 GB (NVFP4)</li>
       <li><b>nemotron-3-nano 30B-A3B</b> — precisa de ~26,3 GB (Q4_K_M)</li>
+      <li><b>flint-1.1 40B-A2B</b> — precisa de ~26,6 GB (Q4_K_M)</li>
       <li><b>nemotron-3.5-lightning 30B-A3B</b> — precisa de ~27,4 GB (Q4_K_M)</li>
-      <li><b>nemotron3 33B</b> — precisa de ~30,4 GB (Q4_K_M)</li>
     </ul>
   </section>
   <section>
@@ -187,7 +187,7 @@
   </section>
   <section class="l-faq pg-faq">
     <h2>Perguntas comuns</h2>
-    <details open><summary>Qual é o melhor modelo de IA para o AMD Ryzen AI Max+ 395 (Strix Halo) com 32 GB?</summary><p>Hoje, o muse-glimmer 30B (Q4_K_M), que deve gerar cerca de 11 tokens por segundo. Para programar, o mais indicado é o qwen3.8 27B.</p></details>
+    <details open><summary>Qual é o melhor modelo de IA para o AMD Ryzen AI Max+ 395 (Strix Halo) com 32 GB?</summary><p>Hoje, o muse-glimmer 30B (Q4_K_M), que deve gerar cerca de 11 tokens por segundo. Para programar, o mais indicado é o gemma4 31B.</p></details>
     <details open><summary>Preciso de internet ou de pagar alguma coisa?</summary><p>Só de internet para baixar. Depois, o modelo roda no seu computador com o Ollama, um programa gratuito: sem mensalidade e sem enviar suas conversas para ninguém.</p></details>
     <details open><summary>Como eu instalo?</summary><p>Instale o Ollama, abra o terminal e cole o comando que aparece ao lado do modelo. O download começa e, quando terminar, é só conversar.</p></details>
   </section>
