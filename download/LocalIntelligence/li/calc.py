@@ -96,7 +96,9 @@ def _medidos(snap: dict, oll: Optional[Ollama]) -> Dict[str, dict]:
 
 
 def hardware() -> dict:
-    return ler_json(config.HARDWARE_ARQ, {"gpus": [], "unificadas": [], "memorias_ram": [], "cpus": [], "sistemas": []})
+    """Catálogo de hardware: a cópia mais nova baixada do site ou, sem ela, o embutido no app (li/hardware.py)."""
+    from . import hardware as _hw
+    return _hw.carregar()
 
 
 def dados(oll: Optional[Ollama] = None, incluir_parque: bool = True) -> dict:

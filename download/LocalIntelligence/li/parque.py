@@ -31,9 +31,10 @@ def _nvidia() -> Optional[dict]:
 
 
 def _bw_catalogo(nome_gpu: str, padrao: int = 320) -> int:
-    """Cruza o nome detectado da GPU com data/hardware.json para estimar a banda (GB/s)."""
+    """Cruza o nome detectado da GPU com o catálogo de hardware (site ou embutido) para estimar a banda (GB/s)."""
     try:
-        hw = ler_json(config.HARDWARE_ARQ, {}) or {}
+        from . import hardware as _hw
+        hw = _hw.carregar() or {}
         n = nome_gpu.lower()
         for item in (hw.get("gpus", []) + hw.get("unificadas", [])):
             inome = item.get("nome", "").lower()
