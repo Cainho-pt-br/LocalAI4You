@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Qué IA local corre en la NVIDIA L40S de 48 GB? Los mejores modelos | Local AI 4 You</title>
-<meta name="description" content="Más de 40 modelos de IA local caben en la NVIDIA L40S de 48 GB. El más recomendado es ripple-preview 65B (~17 tokens/s). Mira los mejores por uso, con el comando de Ollama listo.">
+<meta name="description" content="Más de 50 modelos de IA local caben en la NVIDIA L40S de 48 GB. El más recomendado es ripple-preview 65B (~17 tokens/s). Mira los mejores por uso, con el comando de Ollama listo.">
 <link rel="canonical" href="https://localai4you.com.br/es/gpu/l40s.html">
 <link rel="alternate" hreflang="pt-BR" href="https://localai4you.com.br/placa/l40s.html">
 <link rel="alternate" hreflang="en" href="https://localai4you.com.br/en/gpu/l40s.html">
 <link rel="alternate" hreflang="es" href="https://localai4you.com.br/es/gpu/l40s.html">
 <link rel="alternate" hreflang="x-default" href="https://localai4you.com.br/en/gpu/l40s.html">
 <meta property="og:title" content="¿Qué IA local corre en la NVIDIA L40S de 48 GB? Los mejores modelos">
-<meta property="og:description" content="Más de 40 modelos de IA local caben en la NVIDIA L40S de 48 GB. El más recomendado es ripple-preview 65B (~17 tokens/s). Mira los mejores por uso, con el comando de Ollama listo.">
+<meta property="og:description" content="Más de 50 modelos de IA local caben en la NVIDIA L40S de 48 GB. El más recomendado es ripple-preview 65B (~17 tokens/s). Mira los mejores por uso, con el comando de Ollama listo.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://localai4you.com.br/es/gpu/l40s.html">
 <meta property="og:image" content="https://localai4you.com.br/og-es.png">
@@ -44,7 +44,7 @@
   <section class="pg-cab">
     <span class="l-kicker-s">IA LOCAL · ESTIMADO PARA ESTE HARDWARE</span>
     <h1>¿Qué IA corre en la NVIDIA L40S de 48 GB?</h1>
-    <p class="l-lead"><b>Más de 40 modelos</b> de IA (LLM) caben en la NVIDIA L40S de 48 GB y corren en tu computadora, gratis y sin internet. El más recomendado hoy es <b>ripple-preview 65B</b> (Q4_K_M, 39,0 GB), que debería generar unos <b>17 tokens por segundo</b>.</p>
+    <p class="l-lead"><b>Más de 50 modelos</b> de IA (LLM) caben en la NVIDIA L40S de 48 GB y corren en tu computadora, gratis y sin internet. El más recomendado hoy es <b>ripple-preview 65B</b> (Q4_K_M, 39,0 GB), que debería generar unos <b>17 tokens por segundo</b>.</p>
     <ul class="pg-fatos"><li>48 GB de memoria de video (VRAM)</li><li>50,1 GB libres para el modelo en Windows</li><li>864 GB/s de ancho de banda de memoria</li></ul>
     <div class="l-ctas">
       <a class="btn primario l-btn-grande" href="/app.html?gpu=l40s#radar" data-ev="radar">Ver la lista completa para mi computadora →</a>
@@ -121,6 +121,15 @@
     <li class="pg-item">
       <span class="pg-pos">8</span>
       <div class="pg-info">
+        <h3>qwen4 35B-A3B <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
+        <p class="pg-meta"><b>Q4_K_M</b> · 37,0 GB · ~94–150 tok/s · cabe con holgura</p>
+        <p class="pg-usos">Bueno para: conversación, código, agentes, extraer datos y json, razonamiento, imágenes y documentos, documentos largos.</p>
+        <div class="cmd"><code>ollama run qwen4:35b-a3b</code><button class="btn mini" type="button" data-copiar="ollama run qwen4:35b-a3b">Copiar</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
+      <span class="pg-pos">9</span>
+      <div class="pg-info">
         <h3>inkling-2-mini 26B-A5B <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
         <p class="pg-meta"><b>IQ4_NL</b> · 20,0 GB · ~70–112 tok/s · cabe con holgura</p>
         <p class="pg-usos">Bueno para: conversación, código, agentes, extraer datos y json, razonamiento, imágenes y documentos.</p>
@@ -128,21 +137,12 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">9</span>
+      <span class="pg-pos">10</span>
       <div class="pg-info">
         <h3>North-Mini-Code-1.0</h3>
         <p class="pg-meta"><b>UD-Q6_K</b> · 25,5 GB · ~59–95 tok/s · cabe con holgura</p>
         <p class="pg-usos">Bueno para: código.</p>
         <div class="cmd"><code>ollama run hf.co/unsloth/North-Mini-Code-1.0-GGUF:UD-Q6_K</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/North-Mini-Code-1.0-GGUF:UD-Q6_K">Copiar</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
-      <span class="pg-pos">10</span>
-      <div class="pg-info">
-        <h3>MiniCPM-V-4.7-35B-A3B</h3>
-        <p class="pg-meta"><b>Q6_K</b> · 28,5 GB · ~91–145 tok/s · cabe con holgura</p>
-        <p class="pg-usos">Bueno para: imágenes y documentos.</p>
-        <div class="cmd"><code>ollama run hf.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf:Q6_K</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf:Q6_K">Copiar</button></div>
       </div>
     </li>
     </ol>
@@ -158,7 +158,7 @@
         <tr><td>🛠️ Agentes</td><td><b>ripple-preview 65B</b></td><td>Q4_K_M · 39,0 GB</td><td>~13–21 tok/s</td></tr>
         <tr><td>📋 Extraer datos y JSON</td><td><b>ripple-preview 65B</b></td><td>Q4_K_M · 39,0 GB</td><td>~13–21 tok/s</td></tr>
         <tr><td>🧠 Razonamiento</td><td><b>ripple-preview 65B</b></td><td>Q4_K_M · 39,0 GB</td><td>~13–21 tok/s</td></tr>
-        <tr><td>⚡ Rápido y ligero</td><td><b>qwen3.5 4B</b></td><td>Q4_K_M · 3,3 GB</td><td>~153–245 tok/s</td></tr>
+        <tr><td>⚡ Rápido y ligero</td><td><b>molmo3 4B</b></td><td>nvfp4 · 4,5 GB</td><td>~112–180 tok/s</td></tr>
         <tr><td>👁️ Imágenes y documentos</td><td><b>ornith-1.5 35B</b></td><td>Q4_K_M · 23,0 GB</td><td>~22–35 tok/s</td></tr>
         <tr><td>📚 Documentos largos</td><td><b>gemma4 31B</b></td><td>Q6_K · 25,2 GB</td><td>~20–32 tok/s</td></tr>
       </tbody>
@@ -168,6 +168,7 @@
     <h2>Lo que todavía no cabe</h2>
     <p class="sub">Estos son los que quedan más cerca: incluso en su versión más pequeña de buena calidad, necesitan más que los 50,1 GB libres.</p>
     <ul class="pg-fora">
+      <li><b>NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16</b> — necesita ~74,0 GB (Q4_0)</li>
       <li><b>ornith-1.5 122B</b> — necesita ~82,5 GB (Q4_K_M)</li>
       <li><b>nemotron-3-super 120B-A12B</b> — necesita ~92,4 GB (Q4_K_M)</li>
       <li><b>nemotron-3.5-super 120B-A12B</b> — necesita ~95,4 GB (Q4_K_M)</li>

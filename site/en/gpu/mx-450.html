@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Best local LLMs for the MX450 2 GB: what actually runs | Local AI 4 You</title>
-<meta name="description" content="3 local AI models fit on the MX450 2 GB. The top pick is MiniCPM5-1B-SFT (~115 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
+<meta name="description" content="5 local AI models fit on the MX450 2 GB. The top pick is MiniCPM5-1B-SFT (~115 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
 <link rel="canonical" href="https://localai4you.com.br/en/gpu/mx-450.html">
 <link rel="alternate" hreflang="pt-BR" href="https://localai4you.com.br/placa/mx-450.html">
 <link rel="alternate" hreflang="en" href="https://localai4you.com.br/en/gpu/mx-450.html">
 <link rel="alternate" hreflang="es" href="https://localai4you.com.br/es/gpu/mx-450.html">
 <link rel="alternate" hreflang="x-default" href="https://localai4you.com.br/en/gpu/mx-450.html">
 <meta property="og:title" content="Best local LLMs for the MX450 2 GB: what actually runs">
-<meta property="og:description" content="3 local AI models fit on the MX450 2 GB. The top pick is MiniCPM5-1B-SFT (~115 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
+<meta property="og:description" content="5 local AI models fit on the MX450 2 GB. The top pick is MiniCPM5-1B-SFT (~115 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://localai4you.com.br/en/gpu/mx-450.html">
 <meta property="og:image" content="https://localai4you.com.br/og-en.png">
@@ -44,7 +44,7 @@
   <section class="pg-cab">
     <span class="l-kicker-s">LOCAL AI · ESTIMATED FOR THIS HARDWARE</span>
     <h1>Which AI models run on the MX450 2 GB?</h1>
-    <p class="l-lead"><b>3 AI models</b> (LLMs) fit on the MX450 2 GB and run on your own computer, free and offline. The top pick today is <b>MiniCPM5-1B-SFT</b> (IQ3_XS, 0.5 GB), which should generate about <b>115 tokens per second</b>.</p>
+    <p class="l-lead"><b>5 AI models</b> (LLMs) fit on the MX450 2 GB and run on your own computer, free and offline. The top pick today is <b>MiniCPM5-1B-SFT</b> (IQ3_XS, 0.5 GB), which should generate about <b>115 tokens per second</b>.</p>
     <ul class="pg-fatos"><li>2 GB of video memory (VRAM)</li><li>0.8 GB free for the model on Windows</li><li>80 GB/s memory bandwidth</li></ul>
     <div class="l-ctas">
       <a class="btn primario l-btn-grande" href="/app.html?gpu=mx-450#radar" data-ev="radar">See the full list for my computer →</a>
@@ -52,7 +52,7 @@
     </div>
   </section>
   <section>
-    <h2>The 3 best models for the MX450 2 GB</h2>
+    <h2>The 5 best models for the MX450 2 GB</h2>
     <p class="sub">From most to least recommended. Copy the command and run it in the terminal, with Ollama installed.</p>
     <ol class="pg-lista">
     <li class="pg-item pg-top">
@@ -76,10 +76,28 @@
     <li class="pg-item pg-top">
       <span class="pg-pos">3</span>
       <div class="pg-info">
+        <h3>LFM2.5-VL-450M</h3>
+        <p class="pg-meta"><b>Q5_K_M</b> · 0.3 GB · ~180–288 tok/s · barely fits: use a smaller context</p>
+        <p class="pg-usos">Good for: images and documents.</p>
+        <div class="cmd"><code>ollama run hf.co/LiquidAI/LFM2.5-VL-450M-GGUF:Q5_K_M</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/LiquidAI/LFM2.5-VL-450M-GGUF:Q5_K_M">Copy</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
+      <span class="pg-pos">4</span>
+      <div class="pg-info">
         <h3>LFM2.5-350M</h3>
         <p class="pg-meta"><b>Q5_K_M</b> · 0.3 GB · ~180–288 tok/s · fits comfortably</p>
         <p class="pg-usos">Good for: chat, data extraction and json, fast and light.</p>
         <div class="cmd"><code>ollama run hf.co/LiquidAI/LFM2.5-350M-GGUF:Q5_K_M</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/LiquidAI/LFM2.5-350M-GGUF:Q5_K_M">Copy</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
+      <span class="pg-pos">5</span>
+      <div class="pg-info">
+        <h3>LFM2.5-230M</h3>
+        <p class="pg-meta"><b>Q6_K</b> · 0.2 GB · ~245–392 tok/s · fits comfortably</p>
+        <p class="pg-usos">Good for: chat, data extraction and json, fast and light.</p>
+        <div class="cmd"><code>ollama run hf.co/LiquidAI/LFM2.5-230M-GGUF:Q6_K</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/LiquidAI/LFM2.5-230M-GGUF:Q6_K">Copy</button></div>
       </div>
     </li>
     </ol>
@@ -93,6 +111,7 @@
         <tr><td>💬 Chat</td><td><b>MiniCPM5-1B-SFT</b></td><td>IQ3_XS · 0.5 GB</td><td>~88–141 tok/s</td></tr>
         <tr><td>📋 Data extraction and JSON</td><td><b>MiniCPM5-1B-SFT</b></td><td>IQ3_XS · 0.5 GB</td><td>~88–141 tok/s</td></tr>
         <tr><td>⚡ Fast and light</td><td><b>MiniCPM5-1B-SFT</b></td><td>IQ3_XS · 0.5 GB</td><td>~88–141 tok/s</td></tr>
+        <tr><td>👁️ Images and documents</td><td><b>LFM2.5-VL-450M</b></td><td>Q5_K_M · 0.3 GB</td><td>~180–288 tok/s</td></tr>
       </tbody>
     </table></div>
   </section>
