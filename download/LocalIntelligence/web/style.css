@@ -1165,3 +1165,20 @@ nav.abas .grupo { color: color-mix(in srgb, var(--muted) 85%, transparent); }
 .duelo-barras2 em { position:absolute; right:6px; top:-1px; font-style:normal; font-size:.7rem; font-weight:800; color:#fff; }
 .duelo-numeros { margin:10px 0; } .duelo-numeros > summary { cursor:pointer; color:var(--link); font-weight:600; margin-bottom:8px; }
 @media (max-width:640px) { .duelo-linha-simples { grid-template-columns:1fr; gap:4px; } }
+
+/* Compare com outras IAs (nota pública do Epoch AI) */
+.fronteira-fonte { margin-top: 10px; font-size: .76rem; }
+.fronteira-fonte a { color: var(--accent, inherit); }
+.fronteira-veredito { margin: 10px 0 6px; }
+.fronteira-veredito p { margin: 6px 0 0; }
+.fronteira-grafico { display: grid; gap: 6px; margin-top: 8px; }
+.fronteira-linha { display: grid; grid-template-columns: minmax(110px, 34%) 1fr 56px; gap: 8px; align-items: center; font-size: .8rem; }
+.fronteira-rot { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fronteira-trilho { position: relative; height: 12px; border-radius: 6px; background: var(--line, #8883); overflow: hidden; }
+.fronteira-trilho i { display: block; height: 100%; border-radius: 6px; background: var(--muted, #888); }
+.fronteira-trilho u { position: absolute; top: 0; bottom: 0; background: currentColor; opacity: .22; text-decoration: none; }
+.fronteira-linha.seu .fronteira-trilho i { background: var(--ok, #2a9d5c); }
+.fronteira-linha.seu .fronteira-rot { font-weight: 700; }
+.fronteira-val { text-align: right; }
+.fronteira-frase { margin: 6px 0 0; font-size: .8rem; }
+.fronteira-avisos { margin: 8px 0 0 18px; font-size: .78rem; color: var(--muted); line-height: 1.5; }

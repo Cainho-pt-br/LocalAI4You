@@ -674,11 +674,23 @@ def mesa_de_decisao(oll: Optional[Ollama], com_broker: bool = False) -> dict:
         "reserva_vram_gb": float(config.carregar().get("reserva_vram_gb", 1.3)),
         "overhead_cuda_gb": 0.85,
         "instalados": inst, "titulares_sugeridos": sug, "titulares": atuais,
-        "dispensaveis": dispensaveis(inst, ranking), "desafiantes": desafiantes, "vereditos": vs[-12:],
+        "dispensaveis": _com_segunda_fonte(dispensaveis(inst, ranking), inst), "desafiantes": desafiantes, "vereditos": vs[-12:],
         "acoes": acoes, "manchete": _manchete(acoes, inst), "radar": _resumo_radar(snap), "kv_medido": kv, "alerta": _alerta(), "ritmo": ritmo_familias(snap, inst),
         "ranking": ranking, "papeis": papeis.PAPEIS, "suites": papeis.SUITES, "historico": salvo.get("historico", [])[-20:],
         "aposentados": aposentados.listar(inst),
     }
+
+
+def _com_segunda_fonte(disp: List[dict], inst: List[dict]) -> List[dict]:
+    """Regra de decisão: apagar/trocar só com ≥2 fontes concordando (notas daqui + nota pública). Sem rede."""
+    from . import publico
+    for d in disp:
+        fica = d.get("substituto") or next(iter((d.get("herdeiros") or {}).values()), None)
+        try:
+            d["segunda_fonte"] = publico.segunda_fonte(d["modelo"], fica)
+        except Exception as e:   # dado corrompido não derruba a mesa
+            d["segunda_fonte"] = {"concorda": None, "texto": f"nota pública indisponível ({type(e).__name__})"}
+    return disp
 
 
 def ritmo_familias(snap: Optional[dict], inst: List[dict]) -> List[dict]:

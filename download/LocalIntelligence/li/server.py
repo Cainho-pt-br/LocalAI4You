@@ -277,6 +277,14 @@ def r_modelo(q, mid):
             "sonda": sonda.da_sonda(mid, digest), "caps": (m or {}).get("caps")}
 
 
+def r_publico(q):
+    from . import publico
+    publico.atualizar_em_segundo_plano()   # 1×/semana, sozinho; a resposta não espera a rede
+    o = _oll()
+    inst = decide.modelos_do_boss(o) if o.no_ar() else []
+    return publico.comparar(q.get("a", [None])[0] or None, q.get("b", [None])[0] or None, [{"id": m["id"]} for m in inst])
+
+
 def r_historico(q):
     return ler_json(config.ESTADO / "historico_v1.json", {}) or {}
 
@@ -284,7 +292,7 @@ def r_historico(q):
 GET_ROTAS = {"/api/historico": r_historico, "/api/saude": r_saude, "/api/mesa": r_mesa, "/api/radar": r_radar, "/api/radar/info": r_radar_info, "/api/parque": r_parque,
              "/api/jobs": r_jobs, "/api/comparar": r_comparar, "/api/offline": r_offline, "/api/relatorio": r_relatorio,
              "/api/config": r_config, "/api/plano": r_plano, "/api/amostras": r_amostras, "/api/quants": r_quants,
-             "/api/calc/dados": r_calc_dados, "/api/aposentados": r_aposentados, "/api/lab/plano": r_lab_plano}
+             "/api/calc/dados": r_calc_dados, "/api/aposentados": r_aposentados, "/api/lab/plano": r_lab_plano, "/api/publico": r_publico}
 
 
 # ------------------------------------------------------------------ rotas POST

@@ -148,6 +148,8 @@ function pDecidir() {
        h('div', { id: 'sec-substituir' }, titulo('2. Sugestões de Aposentadoria e Substituição', 'Modelos que empatam ou perdem em nota para outro já instalado, mas são mais lentos ou ocupam mais VRAM/disco.')),
       h('div', { class: 'grade g2' }, dispAtivos.map(d => cartaoSubstituicao(d, m, papeisNota)))
     ] : null,
+    h('div', { id: 'sec-fronteira' }, titulo('Compare com outras IAs', 'Veja onde a IA do seu PC fica perto das IAs famosas da internet (ChatGPT, Claude, Gemini) e de outras que rodam no PC.')),
+    cartaoFronteira(),
     dispMantidos.length ? h('details', { class: 'dica-clean', style: 'margin-top:14px' },
       h('summary', {}, `✓ Você escolheu manter ${dispMantidos.length} modelo(s) que você quis guardar (${dispMantidos.map(d => nomeAmigavelModelo(d.modelo)).join(', ')})`),
       h('div', { class: 'linha', style: 'justify-content:flex-start;gap:8px;margin-top:8px;flex-wrap:wrap' },
@@ -202,7 +204,104 @@ function cartaoSubstituicao(d, m, papeisNota) {
         h('b', {}, '👑 ' + nomeSub, qSub ? ` (${qSub})` : ''),
         h('span', {}, `${mediaSub != null ? fmtN(mediaSub, 1) + ' pts' : '—'} · ${tpsSub ? fmtN(tpsSub, 0) + ' tok/s' : '—'} · ${fmtGB(modSub.bytes)}`))) : null,
     h('p', { class: 'sub', style: 'font-size:.81rem;margin:6px 0 0;line-height:1.45' },
-      d.motivo.replaceAll(d.substituto || '__none__', nomeSub || '')));
+      d.motivo.replaceAll(d.substituto || '__none__', nomeSub || '')),
+    seloSegundaFonte(d.segunda_fonte));
+}
+
+// Regra de decisão: só recomendar apagar/trocar quando ≥2 fontes concordam (régua local + nota pública, ou duas rodadas).
+function seloSegundaFonte(sf) {
+  if (!sf) return null;
+  const [txt, cor] = sf.concorda === true ? ['✓ 2 fontes concordam', 'ok'] : sf.concorda === false ? ['✗ fontes discordam', 'bad'] : ['⚠ 1 fonte só', 'warn'];
+  return h('div', { class: 'linha', style: 'justify-content:flex-start;gap:6px;margin-top:8px;flex-wrap:wrap' },
+    chip(txt, cor), h('span', { class: 'sub', style: 'font-size:.76rem' }, sf.texto));
+}
+
+// ---------------------------------------------------------------- nota pública (Epoch AI)
+// Os números vêm com o app e se atualizam sozinhos 1×/semana (licença CC BY: pode redistribuir com crédito).
+// Uma régua só para todos (ECI). Intervalos que se sobrepõem = empate. Nunca misturar com as notas medidas aqui.
+const LS_FRONTEIRA = 'li.fronteira.escolha';
+function cartaoFronteira() {
+  const caixa = h('div', { class: 'cartao fronteira' }, h('div', { class: 'sub' }, 'Carregando…'));
+  let escolha = {};
+  try { escolha = JSON.parse(localStorage.getItem(LS_FRONTEIRA) || '{}') || {}; } catch (e) { escolha = {}; }
+
+  async function carregar() {
+    let r;
+    try { r = await api(`/api/publico?a=${encodeURIComponent(escolha.a || '')}&b=${encodeURIComponent(escolha.b || '')}`); }
+    catch (e) { caixa.replaceChildren(h('div', { class: 'aviso-caixa' }, 'Comparação indisponível agora: ' + e.message)); return; }
+    desenhar(r);
+  }
+  const nome = x => x.tipo === 'seu' ? nomeAmigavelModelo(x.rotulo) + (tagQuantModelo(x.rotulo) ? ` (${tagQuantModelo(x.rotulo)})` : '') : x.rotulo;
+  function credito(est) {
+    return h('div', { class: 'sub fronteira-fonte' }, 'Fonte: ',
+      h('a', { href: est.fonte_url, target: '_blank', rel: 'noopener' }, est.fonte), ` (${est.licenca})`,
+      est.coletado ? ` · notas de ${est.coletado}, atualizadas sozinhas toda semana` : '');
+  }
+  function seletor(r, atual, rotulo) {
+    const opc = x => h('option', { value: x.chave, selected: atual && atual.chave === x.chave },
+      nome(x) + (x.eci != null ? ` · nota ${fmtN(x.eci, 0)}` : ' · sem nota pública'));
+    const sel = h('select', {},
+      r.seus.length ? h('optgroup', { label: '💻 No seu PC' }, r.seus.map(opc)) : null,
+      r.nuvem.length ? h('optgroup', { label: '☁ Na nuvem (ChatGPT, Claude, Gemini…)' }, r.nuvem.map(opc)) : null,
+      r.outros.length ? h('optgroup', { label: '📦 Outras que rodam no PC (não instaladas)' }, r.outros.map(opc)) : null);
+    return { el: h('label', { class: 'campo' }, rotulo, sel), sel };
+  }
+  function escala(itens) {
+    const v = itens.flatMap(x => x.ic ? x.ic : [x.eci]).filter(n => n != null);
+    const lo = Math.floor((Math.min(...v) - 8) / 10) * 10, hi = Math.ceil((Math.max(...v) + 4) / 10) * 10;
+    return n => Math.max(0, Math.min(100, 100 * (n - lo) / (hi - lo)));
+  }
+  function barra(x, pos, destaque) {
+    return h('div', { class: 'fronteira-linha' + (destaque ? ' seu' : '') },
+      h('span', { class: 'fronteira-rot', title: x.publico || '' }, (x.tipo === 'seu' ? '▶ seu: ' : x.aberto === false ? '☁ ' : '📦 ') + nome(x)),
+      h('span', { class: 'fronteira-trilho' },
+        x.eci != null ? h('i', { style: `width:${Math.max(1.5, pos(x.eci))}%` }) : null,
+        x.ic ? h('u', { title: `faixa provável: ${fmtN(x.ic[0], 0)}–${fmtN(x.ic[1], 0)}`, style: `left:${pos(x.ic[0])}%;width:${Math.max(0.8, pos(x.ic[1]) - pos(x.ic[0]))}%` }) : null),
+      h('b', { class: 'fronteira-val' }, x.eci != null ? fmtN(x.eci, 0) : 'sem nota'));
+  }
+  function desenhar(r) {
+    const est = r.estado || {};
+    if (!est.tem_dados) { caixa.replaceChildren(h('p', {}, 'As notas públicas ainda não chegaram. Elas são baixadas sozinhas quando houver internet.'), credito(est)); return; }
+    const c = r.comparacao;
+    const sa = seletor(r, c && c.a, 'IA 1'), sb = seletor(r, c && c.b, 'IA 2');
+    const trocar = () => { escolha = { a: sa.sel.value, b: sb.sel.value }; try { localStorage.setItem(LS_FRONTEIRA, JSON.stringify(escolha)); } catch (e) { /* sem armazenamento */ } carregar(); };
+    sa.sel.addEventListener('change', trocar); sb.sel.addEventListener('change', trocar);
+    const corpo = [];
+    if (c) {
+      const semNota = [c.a, c.b].filter(x => x.eci == null);
+      if (semNota.length) {
+        corpo.push(h('div', { class: 'aviso-caixa' }, semNota.map(x => h('div', {}, h('b', {}, nome(x) + ': sem nota pública. '),
+          x.motivo ? `(${x.motivo}.) ` : '', 'Escolha outra IA ou compare pelo duelo, que mede aqui no seu PC.'))));
+      } else if (c.frase) {
+        const cor = c.veredito === 'empate' ? 'neutro' : 'ok';
+        corpo.push(h('div', { class: 'fronteira-veredito' }, chip(c.veredito === 'empate' ? '= Empate' : '✓ ' + nome(c.veredito === 'a' ? c.a : c.b) + ' é melhor', cor),
+          h('p', {}, c.frase.replace(c.a.rotulo, nome(c.a)).replace(c.b.rotulo, nome(c.b)))));
+        const pos = escala([c.a, c.b]);
+        corpo.push(h('div', { class: 'fronteira-grafico' }, barra(c.a, pos, c.a.tipo === 'seu'), barra(c.b, pos, c.b.tipo === 'seu')));
+      }
+      for (const lado of ['a', 'b']) {
+        const eq = c['equivale_' + lado];
+        if (eq) corpo.push(h('p', { class: 'sub fronteira-frase' }, `💡 ${nome(c[lado])} está mais ou menos no nível do ${eq.nome}${eq.lancamento ? ' (lançado em ' + eq.lancamento + ')' : ''}.`));
+      }
+      if (c.dica_local) corpo.push(h('div', { class: 'info-caixa', style: 'margin-top:10px' },
+        h('b', {}, 'As duas estão no seu PC? '), 'O duelo daqui é a comparação mais justa entre elas: mesmas perguntas, rodando do jeito que rodam no seu computador. ',
+        h('button', { class: 'btn mini', onclick: () => { irPara('modelos'); setTimeout(() => document.getElementById('sec-arena')?.scrollIntoView({ behavior: 'smooth' }), 80); } }, '⚔ Fazer um duelo')));
+    }
+    const regua = (r.regua || []).slice().sort((x, y) => y.eci - x.eci);
+    const detalhes = regua.length ? h('details', { class: 'dica-clean', style: 'margin-top:12px' },
+      h('summary', {}, 'Onde as suas IAs ficam perto das da nuvem'),
+      (() => { const pos = escala(regua); return h('div', { class: 'fronteira-grafico', style: 'margin-top:8px' }, regua.map(x => barra(x, pos, x.tipo === 'seu'))); })()) : null;
+    caixa.replaceChildren(
+      h('div', { class: 'campos', style: 'margin-top:0' }, sa.el, sb.el),
+      ...corpo, detalhes,
+      c ? h('details', { class: 'dica-clean', style: 'margin-top:10px' }, h('summary', {}, 'Como ler esta nota'),
+        h('ul', { class: 'fronteira-avisos' },
+          h('li', {}, 'A nota (ECI) junta dezenas de testes difíceis numa régua só: quanto maior, mais capaz. A faixa clara na barra é a margem de erro; se as faixas de duas IAs se encostam, é empate.'),
+          c.avisos.map(t => h('li', {}, t)))) : null,
+      credito(est));
+  }
+  carregar();
+  return caixa;
 }
 
 async function atualizarModelosInstalados(modelos) {

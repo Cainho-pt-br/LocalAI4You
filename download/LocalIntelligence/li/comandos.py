@@ -276,6 +276,34 @@ def cmd_discriminacao(a):
     return 0
 
 
+def cmd_publico(a):
+    """Nota pública (Epoch AI, ECI): atualiza e mostra o casamento dos seus modelos com a lista pública."""
+    from . import publico
+    if a.atualizar:
+        r = publico.atualizar(forcar=True)
+        print("Atualizado." if r.get("atualizado") else f"Não atualizou: {r.get('erro')}")
+        if a.gravar_embutido and r.get("atualizado"):
+            from .util import gravar_json, ler_json
+            gravar_json(publico._arq_embutido(), ler_json(publico._arq_cache()), indent=0)
+            print(f"Gravado em {publico._arq_embutido()} (vai junto no próximo pacote).")
+    s = publico.snapshot()
+    if not s:
+        print("Sem notas públicas.")
+        return 0
+    print(f"Fonte: {publico.FONTE} ({publico.FONTE_URL}, {publico.LICENCA}) · {len(s['modelos'])} modelos · coletado {s.get('coletado')}")
+    try:
+        o = Ollama()
+        ids = [m["id"] for m in decide.modelos_do_boss(o)] if o.no_ar() else []
+    except Exception:
+        ids = []
+    mods = publico._preparar(s)
+    for mid in ids + (a.modelos or []):
+        c = publico.casar(mid, mods)
+        m = c["modelo"]
+        print(f"  {mid:40} → " + (f"{m['nome']} (ECI {m['eci']:g})" if m else "sem nota pública") + f"  [{c['motivo']}]")
+    return 0
+
+
 def registrar(sp):
     r = sp.add_parser("radar", help="varre Ollama e Hugging Face em busca de modelos novos")
     r.add_argument("--forcar", action="store_true", help="ignora o cache")
@@ -326,6 +354,11 @@ def registrar(sp):
     di.add_argument("--json", metavar="ARQ", help="grava o detalhe por item neste arquivo")
     di.add_argument("--todas-reguas", action="store_true", help="inclui medições de réguas anteriores (bom para achar itens saturados)")
     di.set_defaults(f=cmd_discriminacao)
+    pb = sp.add_parser("publico", help="nota pública (Epoch AI) dos seus modelos e dos modelos de nuvem")
+    pb.add_argument("--atualizar", action="store_true", help="baixa agora o arquivo público do Epoch AI")
+    pb.add_argument("--gravar-embutido", action="store_true", help="(mantenedor) grava o baixado em data/ para ir no pacote")
+    pb.add_argument("modelos", nargs="*", help="ids extras para testar o casamento de nomes")
+    pb.set_defaults(f=cmd_publico)
     ca = sp.add_parser("calculadora", help="exporta a calculadora de hardware como um arquivo HTML único para compartilhar")
     ca.add_argument("--saida", help="caminho do .html (padrão: relatorios/calculadora-de-hardware-AAAA-MM-DD.html)")
     ca.add_argument("--com-parque", action="store_true", help="inclui as máquinas do parque como perfis prontos (padrão: não, para compartilhar)")
