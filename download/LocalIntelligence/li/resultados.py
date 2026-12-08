@@ -53,13 +53,17 @@ def _construir_indice(rows: List[dict]) -> Dict[Tuple[str, str, str], dict]:
     for r in rows:
         k = (r["modelo"], r.get("digest", ""), r.get("modo", "base"))
         e = idx.setdefault(k, {"suites": defaultdict(dict), "tps": [], "meta": {}, "ultima": "", "falhas": defaultdict(dict),
-                               "pensou": {}, "raciocinio": {}, "amostra": defaultdict(dict)})
+                               "pensou": {}, "raciocinio": {}, "amostra": defaultdict(dict),
+                               "sem_tempo": defaultdict(set)})
         e["ultima"] = max(e["ultima"], r.get("ts", ""))
         if r.get("suite") == "_meta":
             e["meta"] = r.get("det", {})
             continue
         if not r.get("valido"):
+            if r.get("falha") == "sem_tempo":
+                e["sem_tempo"][r["suite"]].add(r["item"])
             continue
+        e["sem_tempo"][r["suite"]].discard(r["item"])   # respondido depois: deixa de faltar
         e["suites"][r["suite"]][r["item"]] = 1 if r.get("ok") else 0
         # a última tentativa de cada item é a que vale (mesma regra das notas acima)
         e["falhas"][r["suite"]][r["item"]] = r.get("falha") or ""
@@ -104,6 +108,10 @@ def resumo(modelo: str, digest: Optional[str] = None, modo: str = "base", rows: 
         if s in suites:
             suites[s]["falhas"] = n_f
             suites[s]["taxa_corte"] = round(100 * n_f["cortado"] / suites[s]["n"], 1) if suites[s]["n"] else 0.0
+    sem_tempo = {s: len(v) for s, v in e["sem_tempo"].items() if v}
+    for s, n_st in sem_tempo.items():
+        if s in suites:
+            suites[s]["sem_tempo"] = n_st
     n_total = sum(x["n"] for x in suites.values())
     amostras_s = {}
     for s, itens in e["amostra"].items():
@@ -112,7 +120,7 @@ def resumo(modelo: str, digest: Optional[str] = None, modo: str = "base", rows: 
         if s in suites:
             suites[s]["amostra"] = amostras_s[s]
     return {"modelo": modelo, "digest": dg, "modo": modo, "suites": suites, "papeis": pap,
-            "falhas": falhas, "taxa_corte": round(100 * falhas["cortado"] / n_total, 1) if n_total else 0.0,
+            "falhas": falhas, "sem_tempo": sum(sem_tempo.values()), "sem_tempo_suites": sem_tempo, "taxa_corte": round(100 * falhas["cortado"] / n_total, 1) if n_total else 0.0,
             "pensou_pct": round(100 * sum(e["pensou"].values()) / len(e["pensou"]), 1) if e["pensou"] else 0.0,
             "raciocinio": _modo_raciocinio(e["raciocinio"].values(), modo), "amostras": amostras_s,
             "tps_mediana": stats.mediana(e["tps"]), "meta": e["meta"], "ultima": e["ultima"],

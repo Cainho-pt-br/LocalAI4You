@@ -118,6 +118,15 @@ function cartaoPasso(p) {
       h('button', { class: 'btn' + (p.recomendado ? ' primario' : ''), style: 'margin-left:12px;align-self:center', onclick: rodar }, p.tipo === 'sonda' ? 'Testar memória' : 'Rodar Teste')));
 }
 
+// Só aparece quando há algo a ver: respostas cortadas no limite, itens que a suíte não teve tempo de perguntar, falta de resposta.
+function qualidadeMedicao(m) {
+  const c = [];
+  if (m.taxa_corte >= 1) c.push(h('span', { title: 'Respostas que pararam no limite de tokens. Contam como erro: um acerto ali seria sorte.' }, chip(`✂ ${fmtN(m.taxa_corte, 0)}% cortado`, m.taxa_corte >= 10 ? 'bad' : 'warn')));
+  if (m.sem_tempo) c.push(h('span', { title: 'Itens que ficaram de fora porque a suíte gastou o seu orçamento de tempo. Não entram na nota; rode de novo para completá-los.' }, chip(`⏳ ${m.sem_tempo} sem tempo`, 'warn')));
+  if (m.sem_resposta) c.push(h('span', { title: 'O modelo não respondeu a tempo ou o Ollama devolveu erro. Conta como erro na nota.' }, chip(`⚠ ${m.sem_resposta} sem resposta`, 'warn')));
+  return c.length ? h('div', { class: 'chips', style: 'margin-top:4px' }, ...c) : null;
+}
+
 function tabelaModelos(pl) {
   if (!pl.modelos.length) return h('div', { class: 'vazio' }, 'Nenhum modelo instalado (ou o Ollama está desligado).');
   const linhas = pl.modelos.map(m => {
@@ -125,7 +134,7 @@ function tabelaModelos(pl) {
     const qL = tagQuantModelo(m.id);
     return h('tr', {},
       h('td', {}, h('b', { title: m.id }, nomeL), h('div', { class: 'sub' }, `${qL || m.quant || ''} · ${fmtGB(m.bytes)}`)),
-      h('td', {}, m.n_itens ? [chip(NIVEL_NOME[m.nivel] || 'parcial', m.nivel === 'padrao' || m.nivel === 'profundo' ? 'ok' : 'warn'), ' ', h('span', { class: 'sub' }, `${m.n_itens} itens`)] : (m.regua_anterior
+      h('td', {}, m.n_itens ? [chip(NIVEL_NOME[m.nivel] || 'parcial', m.nivel === 'padrao' || m.nivel === 'profundo' ? 'ok' : 'warn'), ' ', h('span', { class: 'sub' }, `${m.n_itens} itens`), qualidadeMedicao(m)] : (m.regua_anterior
         ? h('span', { title: 'Medido antes da correção das notas (letra lida errada, erros descartados, respostas cortadas). A nota antiga não se mistura com a atual: meça de novo.' }, chip('régua anterior', 'warn'))
         : chip('sem nota', 'bad'))),
       h('td', { class: 'sub' }, m.ultima ? m.ultima.slice(0, 10).split('-').reverse().join('/') : '—'),

@@ -1,4 +1,4 @@
-"""Executa o protocolo v2 num ou mais modelos: gate de GPU, retomada, progresso e cancelamento."""
+"""Executa o protocolo num ou mais modelos: gate de GPU, retomada, orçamento por suíte, progresso e cancelamento."""
 from __future__ import annotations
 
 import threading
@@ -7,7 +7,7 @@ from typing import Callable, Dict, List, Optional
 
 from .. import config, resultados
 from ..ollama import ErroOllama, Ollama
-from . import amostras, suites
+from . import amostras, orcamento, suites
 from .sonda import _linha_ps
 
 
@@ -126,6 +126,10 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
     total, feitos_n, t_ini, lat_acum = len(plano), 0, time.time(), 0.0
     prog({"fase": "bench", "total": total, "feitos": 0, "msg": f"{total} itens pendentes em {len(modelos)} modelo(s) · nível {nivel}"})
     modelo_atual = None
+    relogio = orcamento.Relogio()       # gasto e orçamento por (modelo, suíte)
+    n_suite: Dict[tuple, int] = {}      # itens pendentes por (modelo, suíte): base do orçamento
+    for m, s, _ in plano:
+        n_suite[(m["id"], s)] = n_suite.get((m["id"], s), 0) + 1
     gate: Dict[str, dict] = {}
     ctx_modelo: Dict[str, List[int]] = {}
     for m, s, it in plano:
@@ -141,11 +145,13 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
             nat = ctx_nativo(oll, mid)
             ctx_modelo[mid] = sorted({min(c, nat) if nat else c for c in ctx_lista}, reverse=True)
             g = gate_gpu(oll, mid, ctx_modelo[mid])
-            if tps_minimo and g.get("ok"):
+            if g.get("ok") or not exigir_gpu:
+                # a velocidade medida aqui define o orçamento de cada suíte (orcamento.py) e o corte por tps_minimo
                 g["tps"] = medir_tps(oll, mid, g.get("ctx") or ctx_modelo[mid][0])
-                if g["tps"] is not None and g["tps"] < tps_minimo:
+                if tps_minimo and g.get("ok") and g["tps"] is not None and g["tps"] < tps_minimo:
                     g.update({"ok": False, "lento": True})
-                prog({"fase": "bench", "modelo": mid, "total": total, "feitos": feitos_n, "msg": f"{mid}: {g['tps']} tok/s medidos (mínimo {tps_minimo})"})
+                if tps_minimo:
+                    prog({"fase": "bench", "modelo": mid, "total": total, "feitos": feitos_n, "msg": f"{mid}: {g['tps']} tok/s medidos (mínimo {tps_minimo})"})
             prog({"fase": "bench", "modelo": mid, "total": total, "feitos": feitos_n, "msg": f"{mid}: carregado; checando se ele 'pensa' mesmo com o raciocínio desligado (em CPU leva alguns minutos)…"})
             g["think_base"] = suites.descobrir_think_base(oll, mid) if g.get("ok") or not exigir_gpu else False
             if cancelar.is_set():   # a requisição foi derrubada no meio: o "erro" não é do modelo, não grava
@@ -159,14 +165,30 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
         if not g.get("ok") and exigir_gpu:
             feitos_n += 1  # pula o modelo inteiro sem gastar tempo
             continue
-        res = suites.executar_item(oll, s, mid, it, g.get("ctx") or ctx_modelo.get(mid, ctx_lista)[0], modo, g.get("think_base", False))
+        racio = suites.rotulo_raciocinio(modo, g.get("think_base", False))
+        chave = (mid, s)
+        relogio.definir(chave, orcamento.da_suite(s, n_suite.get(chave, 0), g.get("tps"), racio))
+        if relogio.estourou(chave):
+            # a suíte gastou o seu orçamento: o resto fica "sem tempo" (fora da nota; volta na próxima rodada)
+            res = suites.sem_tempo(relogio.orc.get(chave))
+            if chave not in relogio.avisado:
+                relogio.avisado.add(chave)
+                prog({"fase": "bench", "modelo": mid, "suite": s, "total": total, "feitos": feitos_n,
+                      "msg": f"{mid} · {s}: orçamento da suíte esgotado ({round(relogio.orc[chave])} s); itens restantes ficam 'sem tempo'"})
+        else:
+            tmo = orcamento.timeout_item(s, g.get("tps"), racio, relogio.restante(chave))
+            res = suites.executar_item(oll, s, mid, it, g.get("ctx") or ctx_modelo.get(mid, ctx_lista)[0], modo, g.get("think_base", False), timeout=tmo)
+            relogio.somar(chave, res.get("lat", 0) or 0)
         if cancelar.is_set():
             break
         resultados.anexar({"modelo": mid, "digest": m["digest"], "suite": s, "item": it["id"], "modo": modo,
                            "ctx": g.get("ctx"), "gpu": g.get("ok"), "amostra": hashes.get(s),
-                           "raciocinio": suites.rotulo_raciocinio(modo, g.get("think_base", False)), **res})
-        resumo_final[mid]["feitos"] += 1
+                           "raciocinio": racio, **res})
         feitos_n += 1
+        if res.get("falha") == "sem_tempo":
+            resumo_final[mid]["sem_tempo"] = resumo_final[mid].get("sem_tempo", 0) + 1
+            continue
+        resumo_final[mid]["feitos"] += 1
         lat_acum += res.get("lat", 0) or 0
         restante = (total - feitos_n) * (lat_acum / max(feitos_n, 1))
         prog({"fase": "bench", "modelo": mid, "suite": s, "item": it["id"], "total": total, "feitos": feitos_n,
@@ -185,5 +207,8 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
         msg_final = "Nenhum item rodou — " + "; ".join(pulados_gpu[:2])
     else:
         msg_final = f"benchmark concluído ({executados_reais} itens medidos)"
+        n_st = sum(v.get("sem_tempo", 0) for v in resumo_final.values())
+        if n_st:
+            msg_final += f"; {n_st} sem tempo (suíte estourou o orçamento: rode de novo para completá-los)"
     prog({"fase": "concluido", "total": total, "feitos": feitos_n, "msg": msg_final, "duracao_s": round(time.time() - t_ini)})
     return resumo_final
