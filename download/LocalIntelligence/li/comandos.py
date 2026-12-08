@@ -252,6 +252,18 @@ def cmd_maquinas(a):
         print(f"  {m['id']:<14} {'ONLINE ' if m.get('online') else 'offline'}  {m['url']}  {m.get('erro') or ''}")
 
 
+def cmd_amostras(a):
+    """Mostra as amostras congeladas (suíte, nº de itens, hash) ou, com --reconstruir, refaz uma a partir da rede."""
+    from .bench import amostras
+    if a.reconstruir:
+        d = amostras.reconstruir(a.reconstruir)
+        print(f"{a.reconstruir}: {d['n']} itens, sha256 {d['sha256'][:16]} (mudou a amostra: suba PROTOCOLO em li/__init__.py)")
+        return 0
+    for s, info in amostras.resumo().items():
+        print(f"  {s:12s} {info}")
+    return 0
+
+
 def registrar(sp):
     r = sp.add_parser("radar", help="varre Ollama e Hugging Face em busca de modelos novos")
     r.add_argument("--forcar", action="store_true", help="ignora o cache")
@@ -294,6 +306,9 @@ def registrar(sp):
     im = sp.add_parser("importar-dados", help="traz notas, vereditos e aposentados de uma instalação anterior (pasta estado/)")
     im.add_argument("pasta", nargs="?", help="a pasta estado/ da instalação antiga (padrão: procura nos lugares conhecidos)")
     im.set_defaults(f=cmd_importar_dados)
+    am = sp.add_parser("amostras", help="lista as amostras congeladas do benchmark (hash) ou refaz uma pela rede (desenvolvimento)")
+    am.add_argument("--reconstruir", metavar="SUITE", help="refaz a amostra desta suíte a partir dos conjuntos públicos")
+    am.set_defaults(f=cmd_amostras)
     ca = sp.add_parser("calculadora", help="exporta a calculadora de hardware como um arquivo HTML único para compartilhar")
     ca.add_argument("--saida", help="caminho do .html (padrão: relatorios/calculadora-de-hardware-AAAA-MM-DD.html)")
     ca.add_argument("--com-parque", action="store_true", help="inclui as máquinas do parque como perfis prontos (padrão: não, para compartilhar)")

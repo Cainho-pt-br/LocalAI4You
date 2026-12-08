@@ -181,6 +181,15 @@ def descobrir_think_base(oll: Ollama, modelo: str) -> Any:
         return False
 
 
+def rotulo_raciocinio(modo: str, think_base: Any = False) -> str:
+    """Como o raciocínio estava NESTA rodada: "ligado" (modo think), "desligado" ou "nao_desliga" (o modelo pensa mesmo com
+    think=false, como o gpt-oss; usamos o esforço mínimo). Vai em cada resultado e no resumo: comparar quem pensou com
+    quem não pensou é comparar coisas diferentes."""
+    if modo == "think":
+        return "ligado"
+    return "nao_desliga" if think_base else "desligado"
+
+
 def executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, modo: str = "base", think_base: Any = False) -> dict:
     think = True if modo == "think" else think_base
     mult = 4 if modo == "think" else 1

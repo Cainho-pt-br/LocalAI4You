@@ -425,13 +425,18 @@ function abrirPainelPapel(p, m) {
             }
             chipVs = chip(txtV, corV);
           }
+          // empate estatístico com o 1º (mesmos itens, IC 90%): a ordem entre eles é ruído, não decisão
+          const empLider = x.empate_lider ? h('span', { title: 'A diferença para o 1º lugar está dentro da margem de erro (IC 90% nos mesmos itens).' }, chip('empate com o 1º', 'neutro')) : null;
+          const racioTxt = { ligado: 'raciocínio ligado', nao_desliga: 'pensa sempre', misto: 'raciocínio misto' }[x.raciocinio];
+          const racio = racioTxt ? h('span', { title: 'Medido com o raciocínio diferente do padrão (desligado): comparar com quem não pensou mistura modelo e modo de pensar.' }, chip('🧠 ' + racioTxt, 'warn')) : null;
+          const aviso = x.vs_titular?.aviso ? h('span', { title: x.vs_titular.aviso }, chip('⚠ comparação desigual', 'warn')) : null;
           return h('div', { class: 'rk' + (ehDisp ? ' modelo-dispensado' : ''), title: x.modelo },
-            h('div', { class: 'rk-nome' }, i < 3 ? h('span', { class: 'medalha m' + (i + 1), title: (i + 1) + 'º lugar nesta função' }, i + 1) : null, x.titular ? '👑 ' : '', h('b', {}, nomeL), qL ? [' ', h('small', { class: 'sub' }, qL)] : null, x.tps ? [' ', h('small', { class: 'sub', style: 'margin-left:4px' }, `· ${fmtN(x.tps, 0)} t/s`)] : null, ehDisp ? [' ', chip('dispensado', 'neutro')] : null, !x.atende ? chip('sem ' + (p.exige || []).join('/'), 'bad') : null),
+            h('div', { class: 'rk-nome' }, x.empate_lider ? h('span', { class: 'medalha m1', title: 'Empatado com o 1º lugar' }, '=1') : (i < 3 ? h('span', { class: 'medalha m' + (i + 1), title: (i + 1) + 'º lugar nesta função' }, i + 1) : null), x.titular ? '👑 ' : '', h('b', {}, nomeL), qL ? [' ', h('small', { class: 'sub' }, qL)] : null, x.tps ? [' ', h('small', { class: 'sub', style: 'margin-left:4px' }, `· ${fmtN(x.tps, 0)} t/s`)] : null, ehDisp ? [' ', chip('dispensado', 'neutro')] : null, !x.atende ? chip('sem ' + (p.exige || []).join('/'), 'bad') : null),
             h('div', { class: 'minibarra', title: `nota ${x.nota}` + (x.ic ? ` (IC ${x.ic[0]}–${x.ic[1]})` : '') },
               x.ic ? h('i', { style: `left:${x.ic[0]}%;width:${Math.max(x.ic[1] - x.ic[0], 1)}%` }) : null,
               h('b', { style: `left:calc(${x.nota}% - 1px)` })),
             h('div', { class: 'rk-nota', title: x.indice_pratico ? `Nota: ${x.nota} · Índice Prático (c/ velocidade): ${x.indice_pratico}` : '' }, fmtN(x.nota, 0)),
-            chipVs);
+            chipVs, empLider, racio, aviso);
         }))));
   }
 
