@@ -1150,6 +1150,12 @@ window.LI_I18N_DADOS = [
 ["O catálogo foi atualizado com versões e lançamentos novos.", "The catalog was updated with new versions and releases.", "El catálogo se actualizó con versiones y lanzamientos nuevos."],
 ["Entendi", "Got it", "Entendido"],
 // v1.18: textos da jornada do iniciante (#33), calculadora e guias
+["✂ {n}% cortado", "✂ {n}% cut off", "✂ {n}% cortado"],
+["⏳ {n} sem tempo", "⏳ {n} out of time", "⏳ {n} sin tiempo"],
+["⚠ {n} sem resposta", "⚠ {n} no answer", "⚠ {n} sin respuesta"],
+["Respostas que pararam no limite de tokens. Contam como erro: um acerto ali seria sorte.", "Answers that stopped at the token limit. They count as errors: a hit there would be luck.", "Respuestas que se detuvieron en el límite de tokens. Cuentan como error: un acierto ahí sería suerte."],
+["Itens que ficaram de fora porque a suíte gastou o seu orçamento de tempo. Não entram na nota; rode de novo para completá-los.", "Items left out because the suite used up its time budget. They are not scored; run again to complete them.", "Ítems que quedaron fuera porque la suite agotó su presupuesto de tiempo. No entran en la nota; vuelve a ejecutar para completarlos."],
+["O modelo não respondeu a tempo ou o Ollama devolveu erro. Conta como erro na nota.", "The model did not answer in time or Ollama returned an error. It counts as an error in the score.", "El modelo no respondió a tiempo u Ollama devolvió un error. Cuenta como error en la nota."],
 ["empate com o 1º", "tied with 1st", "empate con el 1.º"],
 ["A diferença para o 1º lugar está dentro da margem de erro (IC 90% nos mesmos itens).", "The gap to 1st place is within the margin of error (90% CI on the same items).", "La diferencia con el 1.er lugar está dentro del margen de error (IC 90% en los mismos ítems)."],
 ["Empatado com o 1º lugar", "Tied with 1st place", "Empatado con el 1.er lugar"],

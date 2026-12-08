@@ -1,6 +1,7 @@
 """Prompts e execução de cada suíte. Um item entra, um dicionário de resultado sai."""
 from __future__ import annotations
 
+import contextvars
 import json
 import time
 from typing import Any, Callable, Dict, List, Optional
@@ -16,6 +17,8 @@ SUITES_EXTRAS = ["visao_leve", "visao_fotos"]  # capacidade que o modelo precisa
 SUITES_THINK = ["mmlu_pro", "gsm8k", "humaneval"]
 # Suítes com resposta curta de propósito (pergunta natural, a nota lê a 1ª menção): bater no limite ali não é "cortado".
 CORTE_TOLERADO = {"visao_leve", "visao_fotos"}
+# timeout da chamada deste item (o runner o tira do orçamento da suíte: ver orcamento.timeout_item)
+_TIMEOUT = contextvars.ContextVar("timeout_item", default=900.0)
 
 
 def _perguntar(oll: Ollama, modelo: str, msgs: List[dict], ctx: int, max_tokens: int, think: Any,
@@ -23,12 +26,13 @@ def _perguntar(oll: Ollama, modelo: str, msgs: List[dict], ctx: int, max_tokens:
     """Chama o modelo. Se a resposta veio vazia porque o 'pensar' comeu o orçamento, repete com 4× tokens.
     Anota em r["_max_tokens"] o limite da chamada que valeu, para detectar resposta cortada."""
     t0 = time.perf_counter()
-    r = oll.chat(modelo, msgs, ctx=ctx, max_tokens=max_tokens, think=think, tools=tools)
+    tmo = _TIMEOUT.get()
+    r = oll.chat(modelo, msgs, ctx=ctx, max_tokens=max_tokens, think=think, tools=tools, timeout=tmo)
     reintentou = False
     msg = r.get("message") or {}
     if not P.limpar(msg.get("content", "")) and not msg.get("tool_calls") and int(r.get("eval_count", 0)) >= max_tokens - 2:
         max_tokens = min(max_tokens * 4, 6144)
-        r = oll.chat(modelo, msgs, ctx=ctx, max_tokens=max_tokens, think=think, tools=tools)
+        r = oll.chat(modelo, msgs, ctx=ctx, max_tokens=max_tokens, think=think, tools=tools, timeout=tmo)
         reintentou = True
     r["_max_tokens"] = max_tokens
     return r, reintentou, time.perf_counter() - t0
@@ -190,10 +194,24 @@ def rotulo_raciocinio(modo: str, think_base: Any = False) -> str:
     return "nao_desliga" if think_base else "desligado"
 
 
-def executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, modo: str = "base", think_base: Any = False) -> dict:
+def sem_tempo(orcamento_s: Optional[float]) -> dict:
+    """Resultado de item que nem foi perguntado: a suíte gastou o seu orçamento. Não entra na nota e volta na próxima rodada."""
+    return {"ok": False, "valido": False, "falha": "sem_tempo", "det": {"orcamento_s": round(orcamento_s or 0, 1)}, "resp": "", "lat": 0}
+
+
+def executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, modo: str = "base", think_base: Any = False,
+                  timeout: Optional[float] = None) -> dict:
     think = True if modo == "think" else think_base
     mult = 4 if modo == "think" else 1
     t0 = time.perf_counter()
+    tok = _TIMEOUT.set(float(timeout or 900.0))
+    try:
+        return _executar_item(oll, suite, modelo, item, ctx, think, mult, t0)
+    finally:
+        _TIMEOUT.reset(tok)
+
+
+def _executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, think: Any, mult: int, t0: float) -> dict:
     try:
         ok, det, r, rei, lat = EXECUTORES[suite](oll, modelo, item, ctx, think, mult)
         msg = r.get("message") or {}

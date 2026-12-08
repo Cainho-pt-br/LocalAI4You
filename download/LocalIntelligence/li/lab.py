@@ -75,6 +75,10 @@ def plano(oll: Optional[Ollama], mesa: Optional[dict] = None) -> dict:
             "ctx_max_gpu": (m.get("sonda") or {}).get("ctx_max_gpu"), "think": tem_think, "tem_thinking": "thinking" in (m.get("caps") or []),
             "tem_visao": tem_visao_cap, "visao_medida": tem_visao_med, "lat_img_s": round(custo.seg_por_imagem(maq, m["bytes"]), 1) if tem_visao_cap else None,
             "tps": med.get("tps_mediana"),
+            # qualidade da medição: resposta cortada no limite, item que a suíte não teve tempo de perguntar, sem resposta do modelo
+            "taxa_corte": med.get("taxa_corte") or 0.0, "sem_tempo": med.get("sem_tempo") or 0,
+            "sem_resposta": sum((med.get("falhas") or {}).get(f, 0) for f in ("tempo", "erro_api")),
+            "raciocinio": med.get("raciocinio"),
             # medido só numa régua anterior: a tela mostra "refaça" em vez de "sem nota" (as notas não se misturam)
             "regua_anterior": None if n else (m.get("medido_anterior") or {}).get("regua_anterior"),
         })
