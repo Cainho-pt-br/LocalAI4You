@@ -1,0 +1,2061 @@
+{
+"suite": "lcb",
+"versao": "2026-10-a",
+"gerado_em": "2026-12-08T04:26:05+00:00",
+"n": 40,
+"sha256": "636a210e5586e1a6cf6ecb3fa7274f9d644ef8e91e57005a6b5e39400b532dd5",
+"itens": [
+{
+"id": "abc387_a",
+"titulo": "Happy New Year 2025",
+"dificuldade": "easy",
+"enunciado": "You are given two positive integers A and B.\nOutput the square of A + B.\n\nInput\n\nThe input is given from Standard Input in the following format:\nA B\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 1 \\leq A,B \\leq 2025\n- All input values are integers.\n\nSample Input 1\n\n20 25\n\nSample Output 1\n\n2025\r\n\n(20+25)^2=2025.\n\nSample Input 2\n\n30 25\n\nSample Output 2\n\n3025\n\nSample Input 3\n\n45 11\n\nSample Output 3\n\n3136\n\nSample Input 4\n\n2025 1111\n\nSample Output 4\n\n9834496",
+"testes": [
+{
+"entrada": "20 25",
+"saida": "2025"
+},
+{
+"entrada": "30 25",
+"saida": "3025"
+},
+{
+"entrada": "45 11",
+"saida": "3136"
+},
+{
+"entrada": "2025 1111",
+"saida": "9834496"
+},
+{
+"entrada": "1 1",
+"saida": "4\n"
+},
+{
+"entrada": "20 31",
+"saida": "2601\n"
+},
+{
+"entrada": "41 14",
+"saida": "3025\n"
+},
+{
+"entrada": "32 26",
+"saida": "3364\n"
+},
+{
+"entrada": "1976 1142",
+"saida": "9721924\n"
+},
+{
+"entrada": "611 391",
+"saida": "1004004\n"
+},
+{
+"entrada": "22 31",
+"saida": "2809\n"
+},
+{
+"entrada": "2025 2025",
+"saida": "16402500\n"
+}
+]
+},
+{
+"id": "abc387_c",
+"titulo": "Snake Numbers",
+"dificuldade": "medium",
+"enunciado": "A positive integer not less than 10 whose top digit (the most significant digit) in decimal representation is strictly larger than every other digit in that number is called a Snake number.\nFor example, 31 and 201 are Snake numbers, but 35 and 202 are not.\nFind how many Snake numbers exist between L and R, inclusive.\n\nInput\n\nThe input is given from Standard Input in the following format:\nL R\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 10 \\leq L \\leq R \\leq 10^{18}\n- All input values are integers.\n\nSample Input 1\n\n97 210\n\nSample Output 1\n\n6\n\nThe Snake numbers between 97 and 210, inclusive, are 97, 98, 100, 200, 201, and 210: there are six.\n\nSample Input 2\n\n1000 9999\n\nSample Output 2\n\n2025\n\nSample Input 3\n\n252509054433933519 760713016476190692\n\nSample Output 3\n\n221852052834757",
+"testes": [
+{
+"entrada": "97 210",
+"saida": "6"
+},
+{
+"entrada": "1000 9999",
+"saida": "2025"
+},
+{
+"entrada": "252509054433933519 760713016476190692",
+"saida": "221852052834757"
+},
+{
+"entrada": "408262943519 818514521103",
+"saida": "4539581300\n"
+},
+{
+"entrada": "10 99",
+"saida": "45\n"
+},
+{
+"entrada": "31025 75055",
+"saida": "3978\n"
+},
+{
+"entrada": "99 100",
+"saida": "1\n"
+},
+{
+"entrada": "20267 26200",
+"saida": "8\n"
+},
+{
+"entrada": "50200 91974",
+"saida": "9826\n"
+},
+{
+"entrada": "108591787162301521 587982633380837565",
+"saida": "780248593544\n"
+},
+{
+"entrada": "69713 94167",
+"saida": "9556\n"
+}
+]
+},
+{
+"id": "abc387_b",
+"titulo": "9x9 Sum",
+"dificuldade": "easy",
+"enunciado": "Among the 81 integers that appear in the 9-by-9 multiplication table, find the sum of those that are not X.\n\nThere is a grid of size 9 by 9.\r\nEach cell of the grid contains an integer: the cell at the i-th row from the top and the j-th column from the left contains i \\times j.\r\nYou are given an integer X. Among the 81 integers written in this grid, find the sum of those that are not X. If the same value appears in multiple cells, add it for each cell.\n\nInput\n\nThe input is given from Standard Input in the following format:\nX\n\nOutput\n\nPrint the sum of the integers that are not X among the 81 integers written in the grid.\n\nConstraints\n\n\n- X is an integer between 1 and 81, inclusive.\n\nSample Input 1\n\n1\n\nSample Output 1\n\n2024\r\n\nThe only cell with 1 in the grid is the cell at the 1st row from the top and 1st column from the left. Summing all integers that are not 1 yields 2024.\n\nSample Input 2\n\n11\n\nSample Output 2\n\n2025\r\n\nThere is no cell containing 11 in the grid. Thus, the answer is 2025, the sum of all 81 integers.\n\nSample Input 3\n\n24\n\nSample Output 3\n\n1929",
+"testes": [
+{
+"entrada": "1",
+"saida": "2024"
+},
+{
+"entrada": "11",
+"saida": "2025"
+},
+{
+"entrada": "24",
+"saida": "1929"
+},
+{
+"entrada": "26",
+"saida": "2025\n"
+},
+{
+"entrada": "15",
+"saida": "1995\n"
+},
+{
+"entrada": "8",
+"saida": "1993\n"
+},
+{
+"entrada": "13",
+"saida": "2025\n"
+},
+{
+"entrada": "35",
+"saida": "1955\n"
+},
+{
+"entrada": "80",
+"saida": "2025\n"
+},
+{
+"entrada": "22",
+"saida": "2025\n"
+},
+{
+"entrada": "36",
+"saida": "1917\n"
+}
+]
+},
+{
+"id": "abc388_c",
+"titulo": "Various Kagamimochi",
+"dificuldade": "medium",
+"enunciado": "There are N mochi (rice cakes) arranged in ascending order of size.\r\nThe size of the i-th mochi (1 \\leq i \\leq N) is A_i.\nGiven two mochi A and B, with sizes a and b respectively, you can make one kagamimochi (a stacked rice cake) by placing mochi A on top of mochi B if and only if a is at most half of b.\nYou choose two mochi out of the N mochi, and place one on top of the other to form one kagamimochi.\nFind how many different kinds of kagamimochi can be made.\nTwo kagamimochi are distinguished if at least one of the mochi is different, even if the sizes of the mochi are the same.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\cdots A_N\n\nOutput\n\nPrint the number of different kinds of kagamimochi that can be made.\n\nConstraints\n\n\n- 2 \\leq N \\leq 5 \\times 10^5\n- 1 \\leq A_i \\leq 10^9 \\ (1 \\leq i \\leq N)\n- A_i \\leq A_{i+1} \\ (1 \\leq i < N)\n- All input values are integers.\n\nSample Input 1\n\n6\r\n2 3 4 4 7 10\n\nSample Output 1\n\n8\r\n\nThe sizes of the given mochi are as follows:\n\nIn this case, you can make the following eight kinds of kagamimochi:\n\nNote that there are two kinds of kagamimochi where a mochi of size 4 is topped by a mochi of size 2, and two kinds where a mochi of size 10 is topped by a mochi of size 4.\n\nSample Input 2\n\n3\r\n387 388 389\n\nSample Output 2\n\n0\r\n\nIt is possible that you cannot make any kagamimochi.\n\nSample Input 3\n\n32\r\n1 2 4 5 8 10 12 16 19 25 33 40 50 64 87 101 149 175 202 211 278 314 355 405 412 420 442 481 512 582 600 641\n\nSample Output 3\n\n388",
+"testes": [
+{
+"entrada": "6\n2 3 4 4 7 10",
+"saida": "8"
+},
+{
+"entrada": "3\n387 388 389",
+"saida": "0"
+},
+{
+"entrada": "32\n1 2 4 5 8 10 12 16 19 25 33 40 50 64 87 101 149 175 202 211 278 314 355 405 412 420 442 481 512 582 600 641",
+"saida": "388"
+},
+{
+"entrada": "52\n9330 37398 42639 43205 44045 98260 145183 156675 158360 171821 186949 215730 217941 272284 282720 284556 305173 330001 349605 353907 354688 384717 385039 390542 393824 456593 480945 518506 564060 585479 595034 611793 615646 637112 650682 671237 675434 687197 714077 735393 746962 753402 785525 817278 827980 887473 890701 913741 946561 954049 984025 992480",
+"saida": "701\n"
+},
+{
+"entrada": "2\n506 627",
+"saida": "0\n"
+},
+{
+"entrada": "61\n1933 8155 90702 97049 113892 117607 120018 149493 161354 163810 183226 194386 213532 229360 243650 260003 290425 309046 313063 315789 356923 372630 418148 424994 442190 444816 452688 467838 470904 475474 484454 484899 494336 506765 521855 548771 570154 571693 585296 634961 638752 648792 659471 662194 668262 711122 721631 732946 736728 740603 787851 791712 797012 799010 804930 805972 834307 835209 870501 973360 982626",
+"saida": "831\n"
+},
+{
+"entrada": "6\n76 102 318 748 871 921",
+"saida": "11\n"
+},
+{
+"entrada": "6\n40 83 717 863 920 946",
+"saida": "9\n"
+},
+{
+"entrada": "2\n436 558",
+"saida": "0\n"
+},
+{
+"entrada": "7\n14 420 483 583 698 896 922",
+"saida": "8\n"
+},
+{
+"entrada": "10\n1 1 1 1 1 1 1 1 1 1",
+"saida": "0\n"
+}
+]
+},
+{
+"id": "abc388_a",
+"titulo": "?UPC",
+"dificuldade": "easy",
+"enunciado": "You are given a string S. Here, the first character of S is an uppercase English letter, and the second and subsequent characters are lowercase English letters.\nPrint the string formed by concatenating the first character of S and UPC in this order.\n\nInput\n\nThe input is given from Standard Input in the following format:\nS\n\nOutput\n\nPrint the string formed by concatenating the first character of S and UPC in this order.\n\nConstraints\n\n\n- S is a string of length between 1 and 100, inclusive.\n- The first character of S is an uppercase English letter.\n- The second and subsequent characters of S are lowercase English letters.\n\nSample Input 1\n\nKyoto\n\nSample Output 1\n\nKUPC\r\n\nThe first character of Kyoto is K, so concatenate K and UPC, and print KUPC.\n\nSample Input 2\n\nTohoku\n\nSample Output 2\n\nTUPC",
+"testes": [
+{
+"entrada": "Kyoto",
+"saida": "KUPC"
+},
+{
+"entrada": "Tohoku",
+"saida": "TUPC"
+},
+{
+"entrada": "Zy",
+"saida": "ZUPC\n"
+},
+{
+"entrada": "Adugtsd",
+"saida": "AUPC\n"
+},
+{
+"entrada": "Wkmfknuvneoweqkegfolzmnzpmxhzgogswbmbhucflbxuvfhtjtcwqyjylnobuwqvurxnsopiwpgkibbbflajuaecznvhtmrhogk",
+"saida": "WUPC\n"
+},
+{
+"entrada": "Gilxpsfwvgyb",
+"saida": "GUPC\n"
+},
+{
+"entrada": "Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+"saida": "AUPC\n"
+},
+{
+"entrada": "Rgz",
+"saida": "RUPC\n"
+},
+{
+"entrada": "Bbpneptwcvwezlnbtomobdpyeabtteukdwrulgmzyypdbtwotukudvwtjzemzjxvzdqzgbz",
+"saida": "BUPC\n"
+},
+{
+"entrada": "Tdtczkkrokiaqbglcgqlggivxxjjqmiplwhbjrcaopxobznpoodcchdyengotcnrymbfhpheilkndrjtrzgwjyoqtoruiihadtz",
+"saida": "TUPC\n"
+}
+]
+},
+{
+"id": "abc388_d",
+"titulo": "Coming of Age Celebration",
+"dificuldade": "medium",
+"enunciado": "On a certain planet, there are N aliens, all of whom are minors.\nThe i-th alien currently has A_i stones, and will become an adult exactly i years later.\nWhen someone becomes an adult on this planet, every adult who has at least one stone gives exactly one stone as a congratulatory gift to the alien who has just become an adult.\nFind how many stones each alien will have after N years.\nAssume that no new aliens will be born in the future.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\ldots A_N\n\nOutput\n\nLet B_i be the number of stones owned by the i-th alien after N years. Print B_1, B_2, \\ldots, B_N in this order, separated by spaces.\n\nConstraints\n\n\n- 1 \\leq N \\leq 5 \\times 10^5\n- 0 \\leq A_i \\leq 5 \\times 10^5\n- All input values are integers.\n\nSample Input 1\n\n4\r\n5 0 9 3\n\nSample Output 1\n\n2 0 10 5\r\n\nLet C_i be the number of stones that the i-th alien has at a given time.\nInitially, (C_1, C_2, C_3, C_4) = (5, 0, 9, 3).\nAfter 1 year, (C_1, C_2, C_3, C_4) = (5, 0, 9, 3).\nAfter 2 years, (C_1, C_2, C_3, C_4) = (4, 1, 9, 3).\nAfter 3 years, (C_1, C_2, C_3, C_4) = (3, 0, 11, 3).\nAfter 4 years, (C_1, C_2, C_3, C_4) = (2, 0, 10, 5).\n\nSample Input 2\n\n5\r\n4 6 7 2 5\n\nSample Output 2\n\n0 4 7 4 9\n\nSample Input 3\n\n10\r\n2 9 1 2 0 4 6 7 1 5\n\nSample Output 3\n\n0 2 0 0 0 4 7 10 4 10",
+"testes": [
+{
+"entrada": "4\n5 0 9 3",
+"saida": "2 0 10 5"
+},
+{
+"entrada": "5\n4 6 7 2 5",
+"saida": "0 4 7 4 9"
+},
+{
+"entrada": "10\n2 9 1 2 0 4 6 7 1 5",
+"saida": "0 2 0 0 0 4 7 10 4 10"
+},
+{
+"entrada": "6\n9 32 37 39 10 50",
+"saida": "4 29 36 40 13 55\n"
+},
+{
+"entrada": "3\n47 5 10",
+"saida": "45 5 12\n"
+},
+{
+"entrada": "20\n475788 418012 389143 197914 134237 389478 335489 22767 219326 412040 132598 4208 498295 359936 163312 395088 423743 105008 196302 109892",
+"saida": "475769 417995 389128 197901 134226 389469 335482 22762 219323 412039 132599 4211 498300 359943 163321 395099 423756 105023 196319 109911\n"
+},
+{
+"entrada": "18\n8 45 45 45 38 23 18 21 39 18 9 8 40 31 32 31 9 37",
+"saida": "0 30 32 34 29 16 13 18 38 18 11 12 46 39 42 43 23 53\n"
+},
+{
+"entrada": "4\n12 1 3 35",
+"saida": "9 0 4 38\n"
+},
+{
+"entrada": "16\n43 37 31 36 26 30 45 30 50 47 4 31 50 50 4 36",
+"saida": "28 24 20 27 19 25 42 29 51 50 9 38 59 61 17 51\n"
+},
+{
+"entrada": "14\n25 24 34 27 17 0 45 37 37 2 5 29 5 17",
+"saida": "12 13 25 20 12 0 44 38 40 7 12 37 15 29\n"
+},
+{
+"entrada": "9\n9 20 21 39 35 31 7 29 40",
+"saida": "1 14 17 37 35 33 11 35 48\n"
+}
+]
+},
+{
+"id": "abc388_b",
+"titulo": "Heavy Snake",
+"dificuldade": "easy",
+"enunciado": "There are N snakes.\nInitially, the thickness of the i-th snake is T_i, and its length is L_i.\nThe weight of a snake is defined as the product of its thickness and length.\nFor each integer k satisfying 1 \\leq k \\leq D, find the weight of the heaviest snake when every snake's length has increased by k.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN D\r\nT_1 L_1\r\nT_2 L_2\r\n\\vdots\r\nT_N L_N\n\nOutput\n\nPrint D lines. The k-th line should contain the weight of the heaviest snake when every snake's length has increased by k.\n\nConstraints\n\n\n- 1 \\leq N, D \\leq 100\n- 1 \\leq T_i, L_i \\leq 100\n- All input values are integers.\n\nSample Input 1\n\n4 3\r\n3 3\r\n5 1\r\n2 4\r\n1 10\n\nSample Output 1\n\n12\r\n15\r\n20\r\n\nWhen every snake’s length has increased by 1, the snakes' weights become 12, 10, 10, 11, so print 12 on the first line.\nWhen every snake’s length has increased by 2, the snakes' weights become 15, 15, 12, 12, so print 15 on the second line.\nWhen every snake’s length has increased by 3, the snakes' weights become 18, 20, 14, 13, so print 20 on the third line.\n\nSample Input 2\n\n1 4\r\n100 100\n\nSample Output 2\n\n10100\r\n10200\r\n10300\r\n10400",
+"testes": [
+{
+"entrada": "4 3\n3 3\n5 1\n2 4\n1 10",
+"saida": "12\n15\n20"
+},
+{
+"entrada": "1 4\n100 100",
+"saida": "10100\n10200\n10300\n10400"
+},
+{
+"entrada": "100 100\n75 94\n99 87\n89 69\n59 72\n62 36\n24 1\n83 56\n46 39\n56 7\n90 5\n6 32\n55 99\n84 12\n6 49\n61 77\n27 15\n35 3\n23 61\n78 7\n9 3\n33 19\n57 98\n21 28\n31 83\n29 70\n85 3\n8 58\n63 43\n20 83\n10 8\n85 77\n7 8\n82 30\n52 99\n99 34\n2 64\n34 13\n72 20\n11 48\n93 41\n81 67\n84 26\n69 87\n79 80\n28 72\n66 39\n68 32\n21 24\n46 9\n13 37\n54 55\n66 33\n68 20\n15 48\n51 16\n24 7\n53 72\n4 73\n35 85\n96 74\n94 41\n31 97\n3 8\n5 3\n30 42\n15 81\n95 84\n90 12\n37 33\n60 8\n98 14\n55 30\n34 35\n99 76\n77 94\n88 95\n15 18\n70 16\n48 47\n35 47\n7 9\n53 38\n47 36\n1 18\n63 43\n29 27\n10 55\n45 69\n85 10\n21 23\n82 80\n30 71\n12 37\n91 65\n98 100\n49 8\n81 46\n28 60\n76 73\n26 60",
+"saida": "9898\n9996\n10094\n10192\n10290\n10388\n10486\n10584\n10682\n10780\n10878\n10976\n11074\n11172\n11270\n11368\n11466\n11564\n11662\n11760\n11858\n11956\n12054\n12152\n12250\n12348\n12446\n12544\n12642\n12740\n12838\n12936\n13034\n13132\n13230\n13328\n13426\n13524\n13622\n13720\n13818\n13916\n14014\n14112\n14210\n14308\n14406\n14504\n14602\n14700\n14798\n14896\n14994\n15092\n15190\n15288\n15386\n15484\n15582\n15680\n15778\n15876\n15974\n16072\n16170\n16268\n16366\n16464\n16562\n16660\n16758\n16856\n16954\n17052\n17150\n17248\n17346\n17444\n17542\n17640\n17738\n17836\n17934\n18032\n18130\n18228\n18326\n18424\n18522\n18620\n18718\n18816\n18914\n19012\n19110\n19208\n19306\n19404\n19502\n19600\n"
+},
+{
+"entrada": "3 7\n34 23\n21 93\n11 28",
+"saida": "1974\n1995\n2016\n2037\n2058\n2079\n2100\n"
+},
+{
+"entrada": "48 36\n28 69\n8 64\n10 3\n84 7\n77 25\n22 64\n97 85\n26 67\n38 74\n95 73\n12 20\n48 70\n1 80\n43 84\n40 70\n29 75\n39 2\n74 53\n46 10\n43 36\n99 45\n13 39\n73 20\n46 5\n93 2\n83 77\n52 2\n56 30\n56 73\n60 38\n1 23\n89 74\n59 69\n9 83\n100 2\n86 6\n12 17\n51 50\n77 23\n94 29\n84 71\n14 4\n6 51\n52 37\n22 49\n4 86\n41 81\n54 67",
+"saida": "8342\n8439\n8536\n8633\n8730\n8827\n8924\n9021\n9118\n9215\n9312\n9409\n9506\n9603\n9700\n9797\n9894\n9991\n10088\n10185\n10282\n10379\n10476\n10573\n10670\n10767\n10864\n10961\n11058\n11155\n11252\n11349\n11446\n11543\n11640\n11737\n"
+},
+{
+"entrada": "7 7\n21 20\n87 55\n49 57\n95 93\n83 96\n28 33\n9 90",
+"saida": "8930\n9025\n9120\n9215\n9310\n9405\n9500\n"
+},
+{
+"entrada": "5 100\n100 1\n1 100\n50 50\n99 99\n2 2",
+"saida": "9900\n9999\n10098\n10197\n10296\n10395\n10494\n10593\n10692\n10791\n10890\n10989\n11088\n11187\n11286\n11385\n11484\n11583\n11682\n11781\n11880\n11979\n12078\n12177\n12276\n12375\n12474\n12573\n12672\n12771\n12870\n12969\n13068\n13167\n13266\n13365\n13464\n13563\n13662\n13761\n13860\n13959\n14058\n14157\n14256\n14355\n14454\n14553\n14652\n14751\n14850\n14949\n15048\n15147\n15246\n15345\n15444\n15543\n15642\n15741\n15840\n15939\n16038\n16137\n16236\n16335\n16434\n16533\n16632\n16731\n16830\n16929\n17028\n17127\n17226\n17325\n17424\n17523\n17622\n17721\n17820\n17919\n18018\n18117\n18216\n18315\n18414\n18513\n18612\n18711\n18810\n18909\n19008\n19107\n19206\n19305\n19404\n19503\n19602\n19701\n"
+},
+{
+"entrada": "100 100\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1\n1 1",
+"saida": "2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n41\n42\n43\n44\n45\n46\n47\n48\n49\n50\n51\n52\n53\n54\n55\n56\n57\n58\n59\n60\n61\n62\n63\n64\n65\n66\n67\n68\n69\n70\n71\n72\n73\n74\n75\n76\n77\n78\n79\n80\n81\n82\n83\n84\n85\n86\n87\n88\n89\n90\n91\n92\n93\n94\n95\n96\n97\n98\n99\n100\n101\n"
+},
+{
+"entrada": "100 100\n18 65\n15 41\n75 75\n72 81\n80 13\n79 22\n46 33\n60 34\n58 24\n51 54\n47 13\n41 20\n34 23\n44 58\n99 11\n48 48\n35 85\n46 20\n53 27\n26 21\n75 59\n77 55\n85 76\n91 32\n98 1\n47 18\n4 57\n53 73\n13 7\n50 38\n80 89\n26 56\n1 91\n79 30\n52 79\n63 64\n77 55\n52 52\n8 40\n23 22\n42 16\n65 80\n58 21\n74 50\n30 92\n17 33\n3 59\n99 41\n62 45\n66 97\n29 40\n73 4\n63 90\n18 35\n27 48\n2 37\n80 56\n94 30\n1 29\n78 50\n18 33\n93 82\n74 71\n26 99\n17 50\n73 85\n95 62\n47 87\n61 79\n92 18\n4 96\n77 51\n85 55\n45 40\n19 38\n64 34\n51 91\n77 31\n60 26\n89 24\n64 98\n59 5\n95 95\n53 26\n68 38\n89 55\n14 40\n35 21\n20 97\n27 40\n17 21\n45 27\n74 76\n21 8\n14 17\n33 74\n37 37\n24 8\n36 74\n48 14",
+"saida": "9120\n9215\n9310\n9405\n9500\n9595\n9690\n9785\n9880\n9975\n10070\n10165\n10260\n10355\n10450\n10545\n10640\n10735\n10830\n10925\n11020\n11115\n11210\n11305\n11400\n11495\n11590\n11685\n11780\n11875\n11970\n12065\n12160\n12255\n12350\n12445\n12540\n12635\n12730\n12825\n12920\n13015\n13110\n13205\n13300\n13395\n13490\n13585\n13680\n13775\n13870\n13965\n14060\n14155\n14250\n14345\n14440\n14535\n14630\n14725\n14820\n14915\n15010\n15105\n15200\n15295\n15390\n15485\n15580\n15675\n15770\n15865\n15960\n16055\n16150\n16245\n16340\n16435\n16530\n16625\n16720\n16815\n16910\n17005\n17100\n17195\n17290\n17385\n17480\n17575\n17670\n17765\n17860\n17955\n18050\n18145\n18240\n18335\n18430\n18525\n"
+},
+{
+"entrada": "100 100\n32 82\n10 35\n19 80\n25 32\n18 2\n92 4\n57 36\n39 94\n68 3\n49 60\n79 99\n84 22\n5 22\n84 2\n67 52\n46 12\n41 4\n87 60\n93 66\n30 34\n49 8\n56 58\n63 22\n28 81\n15 70\n67 13\n68 28\n81 99\n92 95\n72 52\n42 36\n30 95\n77 8\n41 87\n36 12\n91 77\n75 24\n14 59\n100 3\n62 46\n33 56\n23 5\n92 68\n23 21\n56 96\n92 91\n99 94\n26 39\n78 69\n75 7\n7 30\n4 74\n99 86\n97 48\n33 59\n93 79\n37 36\n68 43\n48 17\n9 83\n57 69\n15 94\n13 20\n22 44\n54 28\n69 33\n93 46\n81 46\n33 65\n95 2\n67 9\n85 54\n85 15\n74 91\n54 59\n10 96\n13 93\n59 81\n19 49\n95 24\n53 72\n5 45\n55 36\n37 19\n11 82\n73 57\n70 41\n77 25\n72 86\n86 85\n6 29\n57 95\n93 81\n65 53\n18 71\n70 5\n93 26\n37 72\n27 34\n8 66",
+"saida": "9405\n9504\n9603\n9702\n9801\n9900\n9999\n10098\n10197\n10296\n10395\n10494\n10593\n10692\n10791\n10890\n10989\n11088\n11187\n11286\n11385\n11484\n11583\n11682\n11781\n11880\n11979\n12078\n12177\n12276\n12375\n12474\n12573\n12672\n12771\n12870\n12969\n13068\n13167\n13266\n13365\n13464\n13563\n13662\n13761\n13860\n13959\n14058\n14157\n14256\n14355\n14454\n14553\n14652\n14751\n14850\n14949\n15048\n15147\n15246\n15345\n15444\n15543\n15642\n15741\n15840\n15939\n16038\n16137\n16236\n16335\n16434\n16533\n16632\n16731\n16830\n16929\n17028\n17127\n17226\n17325\n17424\n17523\n17622\n17721\n17820\n17919\n18018\n18117\n18216\n18315\n18414\n18513\n18612\n18711\n18810\n18909\n19008\n19107\n19206\n"
+}
+]
+},
+{
+"id": "abc389_d",
+"titulo": "Squares in Circle",
+"dificuldade": "medium",
+"enunciado": "On the two-dimensional coordinate plane, there is an infinite tiling of 1 \\times 1 squares.\nConsider drawing a circle of radius R centered at the center of one of these squares. How many of these squares are completely contained inside the circle?\nMore precisely, find the number of integer pairs (i,j) such that all four points (i+0.5,j+0.5), (i+0.5,j-0.5), (i-0.5,j+0.5), and (i-0.5,j-0.5) are at a distance of at most R from the origin.\n\nInput\n\nThe input is given from Standard Input in the following format:\nR\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 1 \\leq R \\leq 10^{6}\n- All input values are integers.\n\nSample Input 1\n\n2\n\nSample Output 1\n\n5\r\n\nThere are a total of five squares completely contained in the circle: the square whose center matches the circle’s center, plus the four squares adjacent to it.\n\nSample Input 2\n\n4\n\nSample Output 2\n\n37\n\nSample Input 3\n\n26\n\nSample Output 3\n\n2025",
+"testes": [
+{
+"entrada": "2",
+"saida": "5"
+},
+{
+"entrada": "4",
+"saida": "37"
+},
+{
+"entrada": "26",
+"saida": "2025"
+},
+{
+"entrada": "8",
+"saida": "177\n"
+},
+{
+"entrada": "777560",
+"saida": "1899402406153\n"
+},
+{
+"entrada": "90",
+"saida": "25089\n"
+},
+{
+"entrada": "41",
+"saida": "5121\n"
+},
+{
+"entrada": "999999",
+"saida": "3141582372037\n"
+},
+{
+"entrada": "2",
+"saida": "5\n"
+},
+{
+"entrada": "432806",
+"saida": "588484653041\n"
+},
+{
+"entrada": "193319",
+"saida": "117407568241\n"
+}
+]
+},
+{
+"id": "abc389_a",
+"titulo": "9x9",
+"dificuldade": "easy",
+"enunciado": "You are given a 3-character string S, where the first character is a digit, the second character is the character x, and the third character is a digit.\nFind the product of the two numbers in S.\n\nInput\n\nThe input is given from Standard Input in the following format:\nS\n\nOutput\n\nPrint the answer as an integer.\n\nConstraints\n\n\n- S is a 3-character string where the first character is an integer between 1 and 9, inclusive, the second character is the character x, and the third character is an integer between 1 and 9, inclusive.\n\nSample Input 1\n\n3x8\n\nSample Output 1\n\n24\n\nFrom 3 \\times 8 = 24, print 24.\n\nSample Input 2\n\n9x9\n\nSample Output 2\n\n81\n\nFrom 9 \\times 9 = 81, print 81.",
+"testes": [
+{
+"entrada": "3x8",
+"saida": "24"
+},
+{
+"entrada": "9x9",
+"saida": "81"
+},
+{
+"entrada": "1x2",
+"saida": "2\n"
+},
+{
+"entrada": "4x4",
+"saida": "16\n"
+},
+{
+"entrada": "9x7",
+"saida": "63\n"
+},
+{
+"entrada": "5x5",
+"saida": "25\n"
+},
+{
+"entrada": "1x2",
+"saida": "2\n"
+},
+{
+"entrada": "6x4",
+"saida": "24\n"
+},
+{
+"entrada": "1x1",
+"saida": "1\n"
+},
+{
+"entrada": "3x4",
+"saida": "12\n"
+}
+]
+},
+{
+"id": "abc390_c",
+"titulo": "Paint to make a rectangle",
+"dificuldade": "medium",
+"enunciado": "You are given a grid of H rows and W columns.\r\nLet (i,j) denote the cell at row i (1 \\leq i \\leq H) from the top and column j (1 \\leq j \\leq W) from the left.\r\nThe state of the grid is represented by H strings S_1, S_2, \\ldots, S_H, each of length W, as follows:\n\n- If the j-th character of S_i is #, cell (i,j) is painted black.\n- If the j-th character of S_i is ., cell (i,j) is painted white.\n- If the j-th character of S_i is ?, cell (i,j) is not yet painted.\n\nTakahashi wants to paint each not-yet-painted cell white or black so that all the black cells form a rectangle.\r\nMore precisely, he wants there to exist a quadruple of integers (a,b,c,d) (1 \\leq a \\leq b \\leq H, 1 \\leq c \\leq d \\leq W) such that:\n\nFor each cell (i,j) (1 \\leq i \\leq H, 1 \\leq j \\leq W),\r\nif a \\leq i \\leq b and c \\leq j \\leq d, the cell is black;\r\notherwise, the cell is white.\n\nDetermine whether this is possible.\n\nInput\n\nThe input is given from Standard Input in the following format:\nH W\r\nS_1\r\nS_2\r\n\\vdots\r\nS_H\n\nOutput\n\nIf it is possible to paint all the not-yet-painted cells so that the black cells form a rectangle, print Yes; otherwise, print No.\n\nConstraints\n\n\n- 1 \\leq H, W \\leq 1000\n- H and W are integers.\n- Each S_i is a string of length W consisting of #, ., ?.\n- There is at least one cell that is already painted black.\n\nSample Input 1\n\n3 5\r\n.#?#.\r\n.?#?.\r\n?...?\n\nSample Output 1\n\nYes\r\n\nThe grid is in the following state. ? indicates a cell that are not yet painted.\n\nBy painting cells (1,3), (2,2), and (2,4) black and cells (3,1) and (3,5) white, the black cells can form a rectangle as follows:\n\nTherefore, print Yes.\n\nSample Input 2\n\n3 3\r\n?##\r\n#.#\r\n##?\n\nSample Output 2\n\nNo\r\n\nTo form a rectangle with all black cells, you would need to paint cell (2,2) black, but it is already painted white.\r\nTherefore, it is impossible to make all black cells form a rectangle, so print No.\n\nSample Input 3\n\n1 1\r\n#\n\nSample Output 3\n\nYes",
+"testes": [
+{
+"entrada": "3 5\n.#?#.\n.?#?.\n?...?",
+"saida": "Yes"
+},
+{
+"entrada": "3 3\n?##\n#.#\n##?",
+"saida": "No"
+},
+{
+"entrada": "1 1\n#",
+"saida": "Yes"
+},
+{
+"entrada": "5 3\n?..\n###\n??.\n?.#\n??.",
+"saida": "No\n"
+},
+{
+"entrada": "50 30\n???#.?##..?.??.???.?.#..??.?.#\n?#####..#?.#??####.##..?...#??\n?.??.?.???#???#??.?.?#????.???\n##.?#?...?.??#.??##?.??##.???.\n#.#?.?#.?...?#?#??#??.?##?#?##\n.?.##.....#..?.#?##?.#.#?#?###\n?##..#?##??.#.##?..#.#??##?..#\n..??..#?.#?.#?#?.#???##?#?#?#.\n?#?#.##?..##.?..?#?.##?#??.?.#\n?.###....#.?###..#.?#?.?.??.?.\n?###?##???...?#?..#.###.#?#.?.\n..#..??#?..#?#???.###??#..#..?\n?..##.#.#.?..#.#?..??..###.###\n#??.?.??.#.#.?.??#?##?#..??#?.\n?#..?#.??#?##?#?.?###..?....?.\n?#???##..?.#..?##..#..?.##??..\n.????.#??#?.?..?.#?.??##.####.\n.##....###??..##???#..??.?#.##\n#...#.???#??##?#?.?##??.###..#\n?????###.??#?##??#??#.#.?#?#.#\n#.??#??..#?.?#..####.?###?..#.\n#..????...?...#.#.###??###.#..\n..#?..?.#??..?..##.#.#..?#..?.\n?#.??.#?##.?.??##?#?.?.#..##?.\n#.#??###?##?.#..##.#..#??..?#.\n?###?...##?..??#?#..#...#.?#?#\n#?..?#.??.?#.....#..#?.#.#?.##\n#?.??#??##?.#####.?#?#?..?..??\n??#?#........#??#.#??.#?#?#..?\n....?.??#?####.????#?###?##?#.\n?.??.?..#???#.#..???#.#.#.?#?.\n??.....#??..##.?#?....???##?#?\n#????.##.?#?#????.##...#.?#.#?\n??.#.#??#?.?#.#.?..#????##..#?\n#...?##.###?......?####.?#.??.\n??#??###?###..######??.?#?....\n.#.#.#####.##.???#?#?#.????#..\n?#...?.#.#?.?.##.##?.###?.?#.?\n###??.#..?.#.#.#....?#?..?###?\n.#?#??????.?.??.?..#.#??###...\n???#.?.##..#???.#?#?#?....?#.#\n####??##.?.##.?..?..???#?.##.#\n.??#.#?#??..??..?.#.##?.#?##?#\n#..#?##??..?###??.??..##.?###.\n###..?#.??.?.?#...##?##?..??..\n?...#??#?#?.#?..#.#??#.#?#.###\n####??....#?..##??.##??#??#.#?\n.?##...#??...?.?#..##???#.....\n..#####?#.?.#?.#.#?.?###.#.#..\n#??.?#?.##?.###..#???##??.###?",
+"saida": "No\n"
+},
+{
+"entrada": "50 46\n??.?#?#.#?#.?.##.#?#.?.?#.....#.##?#.#.?.#????\n#####.?#..#..??#?.#.?#####.#??#???#?..#.?.??#.\n.#.##.###?###.#?.??#???##.#?####..#.?...###.??\n.###.?.#?.??##.....???...##.?#..??#.?#.?....#.\n.??.#.?#?#??####..?..??####..#.?.#?##?#.?##.#.\n##.???#..##?.#####.?#??...##??..?..#.?#.#.?#.?\n?.#.#.#.???..?..#?.??.?????##.?.?.???.#....?##\n#?##???.?.??#??.?####.#??..#####?.#.#.#?.?...#\n..#..#?.?#.???##.#.?#?#??#???#??..?.??...?#.#?\n#?????.??#?...?###.##..???#....###??#?.?##.?.#\n?.#??#...#?.#....?...#.###..#...?.??.#.#.?...#\n#.#.#.??...??#.?.??...#...?.???.#..###?#?#??..\n.?..?#.##..###?##.##.##.??#.???##?.#?.??.#.##?\n##...?##?.?#...#?#??.#??.???..?.#?..?.?##.#?#?\n.#.????#?##?.?.?????..##?#?.##???.?..?..#????#\n???...?.##?....?##?#.##..###.?##.#?.#?#???.?.#\n?..???????#?..?.#.##.?..##...###.???##??..?.?#\n#######?..?.?.?#?#?.?.#.?###??##?#?#.?..?.?#.?\n?.#??##.#...??#???..#?.????#???#..?###.??...?#\n###?#?..#.###.###.#.??.?##......?##?##..???..#\n###..#??#.#.#??#.??.?#?.###????.??#?#?#?#.###?\n....####..??#?##?###.##.#?.???#????.?#?#.#.?.?\n...#.??#.##.?.###??##...??##?????#####.?#?..??\n?.#????.?##?#..#.?...#????#?....##?.#####.?.??\n###?##?.?.?#..##?#..#?......###..#.???#.#.#.?#\n##?#..#.#???.#.##?..#.#?..#.#??#.#?#??????..#?\n.?.?#???##....???.##.#.?.?.##.?.#..#...#..#??.\n#..?##...???##?.#?..?##.##.?.#####...?.???#??.\n#?.??.?.#.#.#?.?##.?#??...#?#.#?.#?#.#..#?.###\n?#?..#..#.??....#..?#??.??.?.###??.##?#....#?#\n#.###?.##.?#?.#...#?####?.??...#..##?.?...??.#\n##?#??#.#.#?#..?##?.#?#.?#?.#####?#.....?.??.?\n?#.###?#.#.##.?.#.?#???.#?###.#.?.#?...#?...?#\n.#??.?#??#??#.#..#.#.####..#?#?#????..?#?#??.?\n....?#??##.#.#.#.#.??#??.?#..#..###??.?..##...\n??###.##.??##?###.##.#.??##...#.?#.???..??..##\n..#??#.#.#.#..?...?#.#.????.##?.?####.???.??.?\n..###.###.##???..???#.#.####..#..#..#..??..#.?\n.##.#.??.?#.?.???####..##?#??.#?.#.?.#..##????\n???.?#.#.?.??#?.#..?.#.#...?#...????.????#??#?\n?....?#.#.##.#..#?#?#?##??#..#.?...##?##????..\n?..?....?..##???#..#.?.???#??.?.?.?.#.?????..?\n#?.?.##?#.#.??#..#.??....?????.??..?#.##..?##?\n#.#....#.#??##??..??.???.#???.?.?.##..#?#?##??\n.?.??.?.###..?.?#.#??.?...?.??..#..###?.#.?#?#\n....##.???.?.#???..#.....#??.##?#######.?##???\n.#????#.??.???.#?#?.?#.?####?#?.###..#?.?...?.\n..#?.??.?#?..#??#??..#..?#??##..??.##???##.#.#\n...#?###.?.?..#?#?#?###??...#???#?.??#..?#...?\n#.???###.###....##.#.????..????..?.?.?#.#.?#??",
+"saida": "No\n"
+},
+{
+"entrada": "8 6\n.#?.?.\n?#.##?\n..?#.?\n.?...#\n..###?\n###..#\n?##.#?\n??..#?",
+"saida": "No\n"
+},
+{
+"entrada": "4 4\n.??#\n.##?\n?..?\n#.#.",
+"saida": "No\n"
+},
+{
+"entrada": "5 2\n.#\n..\n.?\n?.\n?.",
+"saida": "Yes\n"
+},
+{
+"entrada": "3 3\n?.#\n..#\n...",
+"saida": "Yes\n"
+},
+{
+"entrada": "7 10\n.?.##..???\n.??##?#.?#\n???##????#\n#?#..###?#\n?...#?#..?\n.??.?##..?\n.##.?.????",
+"saida": "No\n"
+}
+]
+},
+{
+"id": "abc389_b",
+"titulo": "tcaF",
+"dificuldade": "easy",
+"enunciado": "You are given an integer X not less than 2.\nFind the positive integer N such that N! = X.\nHere, N! denotes the factorial of N, and it is guaranteed that there is exactly one such N.\n\nInput\n\nThe input is given from Standard Input in the following format:\nX\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq X \\leq 3 \\times 10^{18}\n- There is exactly one positive integer N such that N!=X.\n- All input values are integers.\n\nSample Input 1\n\n6\n\nSample Output 1\n\n3\r\n\nFrom 3!=3\\times2\\times1=6, print 3.\n\nSample Input 2\n\n2432902008176640000\n\nSample Output 2\n\n20\r\n\nFrom 20!=2432902008176640000, print 20.",
+"testes": [
+{
+"entrada": "6",
+"saida": "3"
+},
+{
+"entrada": "2432902008176640000",
+"saida": "20"
+},
+{
+"entrada": "20922789888000",
+"saida": "16\n"
+},
+{
+"entrada": "2",
+"saida": "2\n"
+},
+{
+"entrada": "720",
+"saida": "6\n"
+},
+{
+"entrada": "20922789888000",
+"saida": "16\n"
+},
+{
+"entrada": "20922789888000",
+"saida": "16\n"
+},
+{
+"entrada": "6227020800",
+"saida": "13\n"
+},
+{
+"entrada": "120",
+"saida": "5\n"
+},
+{
+"entrada": "720",
+"saida": "6\n"
+}
+]
+},
+{
+"id": "abc390_d",
+"titulo": "Stone XOR",
+"dificuldade": "medium",
+"enunciado": "There are N bags, labeled bag 1, bag 2, \\ldots, bag N.\r\nBag i (1 \\leq i \\leq N) contains A_i stones.\nTakahashi can perform the following operation any number of times, possibly zero:\n\nChoose two bags A and B, and move all stones from bag A into bag B.\n\nFind the number of different possible values for the following after repeating the operation.\n\n- B_1 \\oplus B_2 \\oplus \\cdots \\oplus B_N, where B_i is the final number of stones in bag i.\r\nHere, \\oplus denotes bitwise XOR.\n\n\nAbout bitwise XOR\r\nFor non-negative integers a and b, the bitwise XOR a \\oplus b is defined as follows:\r\n\r\n\r\nIn the binary representation of a \\oplus b, the digit in the 2^k place (k \\ge 0) is 1 if and only if exactly one of the digits in the 2^k place of a and b is 1; otherwise, it is 0.\r\n\r\n\r\nFor example, 3 \\oplus 5 = 6 (in binary, 011 \\oplus 101 = 110).\r\nIn general, for k non-negative integers x_1, x_2, \\ldots, x_k, their bitwise XOR x_1 \\oplus x_2 \\oplus \\cdots \\oplus x_k is defined as (\\cdots((x_1 \\oplus x_2) \\oplus x_3) \\oplus \\cdots) \\oplus x_k, which does not depend on the order of x_1, x_2, \\ldots, x_k.\r\n\nIt can be proved that under the constraints of this problem, the number of possible values is finite.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\ldots A_N\n\nOutput\n\nPrint the number of different possible values for B_1 \\oplus B_2 \\oplus \\cdots \\oplus B_N after repeating the operation.\n\nConstraints\n\n\n- 2 \\leq N \\leq 12\n- 1 \\leq A_i \\leq 10^{17}\n- All input values are integers.\n\nSample Input 1\n\n3\r\n2 5 7\n\nSample Output 1\n\n3\r\n\nFor example, if Takahashi chooses bags 1 and 3 for the operation, then the numbers of stones in bags 1, 2, 3 become 0, 5, 9.\r\nIf he stops at this point, the XOR is 0 \\oplus 5 \\oplus 9 = 12.\nThe other possible XOR values after repeating the operation are 0 and 14.\r\nTherefore, the possible values are 0, 12, 14; there are three values, so the output is 3.\n\nSample Input 2\n\n2\r\n100000000000000000 100000000000000000\n\nSample Output 2\n\n2\n\nSample Input 3\n\n6\r\n71 74 45 34 31 60\n\nSample Output 3\n\n84",
+"testes": [
+{
+"entrada": "3\n2 5 7",
+"saida": "3"
+},
+{
+"entrada": "2\n100000000000000000 100000000000000000",
+"saida": "2"
+},
+{
+"entrada": "6\n71 74 45 34 31 60",
+"saida": "84"
+},
+{
+"entrada": "12\n37358536348064364 22725031458410584 76031299697308983 70222375493028352 80906978619378900 71276872229848208 44972333373394776 67286262632279032 27093840897143323 91237706642334886 12028871864200613 57907905948896370",
+"saida": "4213595\n"
+},
+{
+"entrada": "8\n633294197 886119717 450352273 622442781 295505361 483788449 528984690 708933077",
+"saida": "4121\n"
+},
+{
+"entrada": "12\n1 2 4 8 16 32 64 128 256 512 1024 2048",
+"saida": "1\n"
+},
+{
+"entrada": "8\n128522038 420057910 98281581 397434736 895333638 124603598 39075653 650155154",
+"saida": "4130\n"
+},
+{
+"entrada": "10\n16558315661998270 44370147701065584 43619439054426599 43122937646673661 15658318671065601 80824116637224164 69344239466432534 48578427205738090 17917093206396191 16718523034593817",
+"saida": "115975\n"
+},
+{
+"entrada": "2\n634 819",
+"saida": "2\n"
+},
+{
+"entrada": "2\n196 940",
+"saida": "2\n"
+},
+{
+"entrada": "10\n22800266291810145 23340041328508690 76305275214220146 16892150401534896 95923908862770694 1902860241533018 98182894282633590 93521170451328193 56009248406915816 94772485663290985",
+"saida": "115970\n"
+}
+]
+},
+{
+"id": "abc390_a",
+"titulo": "12435",
+"dificuldade": "easy",
+"enunciado": "You are given an integer sequence A=(A_1,A_2,A_3,A_4,A_5) obtained by permuting (1,2,3,4,5).\nDetermine whether A can be sorted in ascending order by performing exactly one operation of swapping two adjacent elements in A.\n\nInput\n\nThe input is given from Standard Input in the following format:\nA_1 A_2 A_3 A_4 A_5\n\nOutput\n\nIf A can be sorted in ascending order by exactly one operation, print Yes; otherwise, print No.\n\nConstraints\n\n\n- A is an integer sequence of length 5 obtained by permuting (1,2,3,4,5).\n\nSample Input 1\n\n1 2 4 3 5\n\nSample Output 1\n\nYes\r\n\nBy swapping A_3 and A_4, A becomes (1,2,3,4,5), so it can be sorted in ascending order. Therefore, print Yes.\n\nSample Input 2\n\n5 3 2 4 1\n\nSample Output 2\n\nNo\r\n\nNo matter what operation is performed, it is impossible to sort A in ascending order.\n\nSample Input 3\n\n1 2 3 4 5\n\nSample Output 3\n\nNo\r\n\nYou must perform exactly one operation.\n\nSample Input 4\n\n2 1 3 4 5\n\nSample Output 4\n\nYes",
+"testes": [
+{
+"entrada": "1 2 4 3 5",
+"saida": "Yes"
+},
+{
+"entrada": "5 3 2 4 1",
+"saida": "No"
+},
+{
+"entrada": "1 2 3 4 5",
+"saida": "No"
+},
+{
+"entrada": "2 1 3 4 5",
+"saida": "Yes"
+},
+{
+"entrada": "2 5 3 4 1",
+"saida": "No\n"
+},
+{
+"entrada": "2 3 5 1 4",
+"saida": "No\n"
+},
+{
+"entrada": "2 3 1 4 5",
+"saida": "No\n"
+},
+{
+"entrada": "1 5 4 2 3",
+"saida": "No\n"
+},
+{
+"entrada": "5 3 1 2 4",
+"saida": "No\n"
+},
+{
+"entrada": "2 1 3 5 4",
+"saida": "No\n"
+},
+{
+"entrada": "4 2 3 1 5",
+"saida": "No\n"
+},
+{
+"entrada": "2 1 4 5 3",
+"saida": "No\n"
+}
+]
+},
+{
+"id": "abc391_d",
+"titulo": "Gravity",
+"dificuldade": "medium",
+"enunciado": "There is a grid with 10^9 rows and W columns. The cell at the x-th column from the left and the y-th row from the bottom is denoted by (x,y).\nThere are N blocks. Each block is a 1 \\times 1 square, and block i-th (1 \\leq i \\leq N) is located at cell (X_i,Y_i) at time 0.\nAt times t=1,2,\\dots,10^{100}, the blocks are moved according to the following rules:\n\n- If the entire bottom row is filled with blocks, then all blocks in the bottom row are removed.\n- For each remaining block, in order from bottom to top, perform the following:\n- If the block is in the bottom row, or if there is a block in the cell immediately below it, do nothing.\n- Otherwise, move the block one cell downward.\n\n\n\nYou are given Q queries. For the j-th query (1 \\leq j \\leq Q), answer whether block A_j exists at time T_j+0.5.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN W\nX_1 Y_1\nX_2 Y_2\n\\vdots\nX_N Y_N\nQ\nT_1 A_1\nT_2 A_2\n\\vdots\nT_Q A_Q\n\nOutput\n\nPrint Q lines. The i-th line should contain Yes if block A_i exists at time T_i+0.5, and No otherwise.\n\nConstraints\n\n\n- 1 \\leq N \\leq 2 \\times 10^5\n- 1 \\leq W \\leq N\n- 1 \\leq X_i \\leq W\n- 1 \\leq Y_i \\leq 10^9\n- (X_i,Y_i) \\neq (X_j,Y_j) if i \\neq j.\n- 1 \\leq Q \\leq 2 \\times 10^5\n- 1 \\leq T_j \\leq 10^9\n- 1 \\leq A_j \\leq N\n- All input values are integers.\n\nSample Input 1\n\n5 3\n1 1\n1 2\n2 2\n3 2\n2 3\n6\n1 1\n1 2\n2 3\n2 5\n3 4\n3 5\n\nSample Output 1\n\nYes\nYes\nNo\nYes\nNo\nYes\n\nThe positions of the blocks change as follows: (\"時刻\" means \"time.\")\n\n\n- Query 1: At time 1.5, block 1 exists, so the answer is Yes.\n- Query 2: At time 1.5, block 2 exists, so the answer is Yes.\n- Query 3: Block 3 disappears at time 2, so it does not exist at time 2.5, and the answer is No.\n\nSample Input 2\n\n3 2\n1 1\n2 1\n1 2\n4\n1 1\n1 2\n1 3\n2 3\n\nSample Output 2\n\nNo\nNo\nYes\nYes",
+"testes": [
+{
+"entrada": "5 3\n1 1\n1 2\n2 2\n3 2\n2 3\n6\n1 1\n1 2\n2 3\n2 5\n3 4\n3 5",
+"saida": "Yes\nYes\nNo\nYes\nNo\nYes"
+},
+{
+"entrada": "3 2\n1 1\n2 1\n1 2\n4\n1 1\n1 2\n1 3\n2 3",
+"saida": "No\nNo\nYes\nYes"
+},
+{
+"entrada": "6 4\n1 6\n2 5\n3 4\n3 1\n4 2\n4 1\n6\n1 1\n2 2\n10 6\n999999999 3\n1000000000 2\n1000000000 5",
+"saida": "Yes\nYes\nNo\nYes\nNo\nYes\n"
+},
+{
+"entrada": "5 4\n4 45\n2 41\n2 50\n4 48\n1 4\n8\n22 4\n15 1\n41 1\n31 1\n7 2\n10 5\n13 5\n34 3",
+"saida": "Yes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\n"
+},
+{
+"entrada": "8 7\n3 13\n5 17\n2 41\n1 21\n1 30\n6 43\n5 45\n7 32\n7\n36 1\n40 1\n42 6\n24 3\n23 7\n12 1\n10 3",
+"saida": "Yes\nYes\nYes\nYes\nYes\nYes\nYes\n"
+},
+{
+"entrada": "10 3\n1 25\n1 44\n1 3\n2 31\n1 41\n1 17\n2 50\n1 45\n1 42\n2 13\n2\n1 3\n4 3",
+"saida": "Yes\nYes\n"
+},
+{
+"entrada": "4 4\n2 27\n2 6\n2 14\n2 15\n1\n25 1",
+"saida": "Yes\n"
+},
+{
+"entrada": "3 1\n1 13\n1 10\n1 5\n4\n5 3\n21 2\n43 1\n1 2",
+"saida": "No\nNo\nNo\nYes\n"
+},
+{
+"entrada": "8 1\n1 6\n1 41\n1 19\n1 35\n1 34\n1 37\n1 32\n1 47\n4\n44 6\n2 1\n8 5\n14 8",
+"saida": "No\nYes\nYes\nYes\n"
+},
+{
+"entrada": "54 49\n35 55895\n48 50413\n21 11574\n31 28235\n16 34128\n29 23669\n34 61990\n36 52148\n25 50967\n38 61664\n1 13967\n22 25675\n42 38047\n27 3204\n47 36057\n12 85656\n31 49913\n48 88763\n7 7772\n6 32787\n43 38436\n16 66754\n2 13156\n22 95038\n45 46150\n4 492\n11 84441\n44 14612\n4 97471\n3 90678\n20 16885\n26 38679\n15 3420\n3 7291\n3 31254\n2 54716\n21 44402\n11 95599\n10 98465\n38 92402\n17 16433\n33 86657\n32 53623\n10 8541\n18 16735\n27 22395\n22 28560\n4 40308\n49 8161\n7 8786\n5 64163\n8 47186\n19 2556\n13 78133\n147\n7038 44\n56573 1\n74083 40\n5308 39\n22987 1\n5153 48\n68891 40\n92803 30\n42637 29\n69484 38\n77166 4\n88881 3\n911 47\n25198 18\n74236 38\n4781 22\n28812 21\n78128 36\n83596 24\n6956 30\n51812 10\n87728 35\n34081 26\n68665 19\n92074 54\n18403 3\n70397 30\n16516 39\n19146 5\n80187 2\n23886 26\n65050 33\n89440 29\n16715 16\n81726 17\n64936 37\n57200 52\n75061 37\n37774 26\n613 50\n80993 19\n49644 54\n4499 18\n37846 9\n40500 16\n41747 24\n2597 1\n57043 38\n15812 33\n8339 22\n49409 21\n25830 33\n19518 44\n36329 31\n83563 5\n9916 22\n80246 18\n32856 46\n69246 46\n97082 6\n90533 48\n76263 7\n45077 26\n70532 20\n12844 31\n94520 54\n20853 26\n50382 40\n18612 54\n28043 6\n39230 28\n75072 45\n54690 16\n39713 25\n82813 36\n52050 2\n28495 52\n8979 51\n60770 50\n98563 25\n99588 14\n13251 32\n36524 30\n62026 38\n66367 19\n70911 49\n54672 39\n44293 1\n75173 8\n45422 46\n8173 30\n75682 43\n7419 27\n34157 31\n44555 37\n72719 16\n33807 37\n56399 9\n46312 50\n93028 10\n85298 3\n96359 5\n62919 38\n87048 14\n43127 6\n50991 1\n4819 40\n92238 9\n14503 17\n57345 37\n57509 5\n43353 15\n41175 38\n83599 53\n83987 45\n38913 1\n78993 15\n77637 11\n27238 46\n94244 13\n69807 22\n85419 39\n67862 4\n66772 35\n74479 52\n21954 5\n17364 54\n85421 12\n48128 35\n30060 31\n28485 28\n18833 29\n8845 25\n64825 25\n87018 26\n24998 11\n20867 53\n44721 26\n1600 1\n93185 13\n18317 53\n16604 30\n70993 47\n31247 9\n12519 31\n68249 37\n28443 38",
+"saida": "Yes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\n"
+}
+]
+},
+{
+"id": "abc390_b",
+"titulo": "Geometric Sequence",
+"dificuldade": "easy",
+"enunciado": "You are given a length-N sequence A=(A_1,A_2,\\ldots,A_N) of positive integers.\nDetermine whether A is a geometric progression.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\ldots A_N\n\nOutput\n\nIf A is a geometric progression, print Yes; otherwise, print No.\n\nConstraints\n\n\n- 2 \\leq N \\leq 100\n- 1 \\leq A_i \\leq 10^9\n- All input values are integers.\n\nSample Input 1\n\n5\r\n3 6 12 24 48\n\nSample Output 1\n\nYes\r\n\nA=(3,6,12,24,48).\nA is a geometric progression with first term 3, common ratio 2, and five terms.\r\nTherefore, print Yes.\n\nSample Input 2\n\n3\r\n1 2 3\n\nSample Output 2\n\nNo\r\n\nA=(1,2,3).\r\nSince A_1 : A_2 = 1 : 2 \\neq 2 : 3 = A_2 : A_3, A is not a geometric progression.\r\nTherefore, print No.\n\nSample Input 3\n\n2\r\n10 8\n\nSample Output 3\n\nYes\r\n\nA is a geometric progression with first term 10, common ratio 0.8, and two terms.\r\nTherefore, print Yes.",
+"testes": [
+{
+"entrada": "5\n3 6 12 24 48",
+"saida": "Yes"
+},
+{
+"entrada": "3\n1 2 3",
+"saida": "No"
+},
+{
+"entrada": "2\n10 8",
+"saida": "Yes"
+},
+{
+"entrada": "5\n1 2 4 8 17",
+"saida": "No\n"
+},
+{
+"entrada": "2\n333482348 858665105",
+"saida": "Yes\n"
+},
+{
+"entrada": "82\n526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397 526396397",
+"saida": "Yes\n"
+},
+{
+"entrada": "7\n964685383 964685383 964685383 964685383 964685383 964685383 964685383",
+"saida": "Yes\n"
+},
+{
+"entrada": "6\n54124 270620 1353100 6765500 33827500 169137500",
+"saida": "Yes\n"
+},
+{
+"entrada": "9\n41517 124551 373653 1120959 3362877 10088631 30265893 90797679 272393037",
+"saida": "Yes\n"
+},
+{
+"entrada": "2\n1000000000 1000000000",
+"saida": "Yes\n"
+},
+{
+"entrada": "3\n752791021 269807759 752791021",
+"saida": "No\n"
+}
+]
+},
+{
+"id": "abc392_c",
+"titulo": "Bib",
+"dificuldade": "medium",
+"enunciado": "There are N people numbered from 1 to N.\nPerson i is wearing a bib with the number Q_i and is staring at person P_i.\nFor each i = 1,2,\\ldots,N, find the number written on the bib of the person that the person wearing the bib with number i is staring at.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nP_1 P_2 \\dots P_N\r\nQ_1 Q_2 \\dots Q_N\n\nOutput\n\nLet S_i be the number written on the bib of the person that the person wearing the bib with number i is staring at.\r\nPrint S_1, S_2, \\ldots, S_N in this order, separated by a single space.\n\nConstraints\n\n\n- 2 \\leq N \\leq 3\\times 10^5\n- 1 \\leq P_i \\leq N\n- The values of P_i are distinct.\n- 1 \\leq Q_i \\leq N\n- The values of Q_i are distinct.\n- All input values are integers.\n\nSample Input 1\n\n4\r\n4 3 2 1\r\n2 3 1 4\n\nSample Output 1\n\n3 4 1 2\r\n\nPerson 3 is wearing the bib with the number 1, and the person that person 3 is staring at, person 2, is wearing the bib with the number 3.\r\nThus, the answer for i = 1 is 3.\n\nSample Input 2\n\n10\r\n2 6 4 3 7 8 9 10 1 5\r\n1 4 8 2 10 5 7 3 9 6\n\nSample Output 2\n\n4 8 6 5 3 10 9 2 1 7",
+"testes": [
+{
+"entrada": "4\n4 3 2 1\n2 3 1 4",
+"saida": "3 4 1 2"
+},
+{
+"entrada": "10\n2 6 4 3 7 8 9 10 1 5\n1 4 8 2 10 5 7 3 9 6",
+"saida": "4 8 6 5 3 10 9 2 1 7"
+},
+{
+"entrada": "2\n2 1\n2 1",
+"saida": "2 1 \n"
+},
+{
+"entrada": "11\n10 9 8 7 4 5 6 11 3 2 1\n6 9 3 11 4 8 2 10 1 5 7",
+"saida": "3 8 10 11 9 5 6 4 1 7 2 \n"
+},
+{
+"entrada": "7\n6 5 3 2 1 7 4\n1 3 4 5 2 7 6",
+"saida": "7 1 2 4 3 5 6 \n"
+},
+{
+"entrada": "3\n1 3 2\n2 3 1",
+"saida": "3 2 1 \n"
+},
+{
+"entrada": "2\n1 2\n1 2",
+"saida": "1 2 \n"
+},
+{
+"entrada": "7\n7 4 3 6 2 5 1\n2 7 4 6 3 5 1",
+"saida": "2 1 7 4 3 5 6 \n"
+},
+{
+"entrada": "2\n2 1\n1 2",
+"saida": "2 1 \n"
+},
+{
+"entrada": "14\n14 5 12 9 1 7 4 13 2 3 6 8 11 10\n12 6 2 5 11 7 3 1 8 9 13 4 10 14",
+"saida": "10 4 5 1 8 11 3 6 2 13 12 14 7 9 \n"
+}
+]
+},
+{
+"id": "abc391_a",
+"titulo": "Lucky Direction",
+"dificuldade": "easy",
+"enunciado": "You are given a string D representing one of the eight directions (north, east, west, south, northeast, northwest, southeast, southwest). The correspondence between the directions and their representing strings is as follows.\n\n- North: N\n- East: E\n- West: W\n- South: S\n- Northeast: NE\n- Northwest: NW\n- Southeast: SE\n- Southwest: SW\n\nPrint the string representing the direction opposite to the direction denoted by D.\n\nInput\n\nThe input is given from Standard Input in the following format:\nD\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- D is one of N, E, W, S, NE, NW, SE, SW.\n\nSample Input 1\n\nN\n\nSample Output 1\n\nS\r\n\nPrint S, which represents south, the direction opposite to north.\n\nSample Input 2\n\nSE\n\nSample Output 2\n\nNW\r\n\nPrint NW, which represents northwest, the direction opposite to southeast.",
+"testes": [
+{
+"entrada": "N",
+"saida": "S"
+},
+{
+"entrada": "SE",
+"saida": "NW"
+},
+{
+"entrada": "S",
+"saida": "N\n"
+},
+{
+"entrada": "N",
+"saida": "S\n"
+},
+{
+"entrada": "NW",
+"saida": "SE\n"
+},
+{
+"entrada": "N",
+"saida": "S\n"
+},
+{
+"entrada": "NE",
+"saida": "SW\n"
+},
+{
+"entrada": "SW",
+"saida": "NE\n"
+},
+{
+"entrada": "NW",
+"saida": "SE\n"
+},
+{
+"entrada": "N",
+"saida": "S\n"
+}
+]
+},
+{
+"id": "abc394_c",
+"titulo": "Debug",
+"dificuldade": "medium",
+"enunciado": "You are given a string S consisting of uppercase English letters.\nApply the following procedure to S, and then output the resulting string:\n\nAs long as the string contains WA as a (contiguous) substring, repeat the following operation:\n\n- Among all occurrences of WA in the string, replace the leftmost one with AC.\n\n\nIt can be proved under the constraints of this problem that this operation is repeated at most a finite number of times.\n\nInput\n\nThe input is given from Standard Input in the following format:\nS\n\nOutput\n\nPrint the resulting string after performing the procedure described in the problem statement on S.\n\nConstraints\n\n\n- S is a string of uppercase English letters with length between 1 and 3\\times 10^5, inclusive.\n\nSample Input 1\n\nWACWA\n\nSample Output 1\n\nACCAC\n\nInitially, the string is S= WACWA.\nThis string contains WA as a substring in two places: from the 1st to the 2nd character, and from the 4th to the 5th character.\nIn the first operation, we replace the leftmost occurrence (the substring from the 1st to the 2nd character) with AC, resulting in ACCWA.\nAfter the first operation, the string contains WA as a substring in exactly one place: from the 4th to the 5th character.\nIn the second operation, we replace it with AC, resulting in ACCAC.\nSince ACCAC does not contain WA as a substring, the procedure ends. Therefore, we output ACCAC.\n\nSample Input 2\n\nWWA\n\nSample Output 2\n\nACC\n\nInitially, the string is S= WWA.\nThis string contains WA as a substring in exactly one place: from the 2nd to the 3rd character.\nIn the first operation, we replace it with AC, resulting in WAC.\nThen, after the first operation, the string contains WA in exactly one place: from the 1st to the 2nd character.\nIn the second operation, we replace it with AC, resulting in ACC.\nSince ACC does not contain WA as a substring, the procedure ends. Therefore, we output ACC.\n\nSample Input 3\n\nWWWWW\n\nSample Output 3\n\nWWWWW\n\nSince S does not contain WA as a substring from the start, no operations are performed and the procedure ends immediately. Therefore, we output WWWWW.",
+"testes": [
+{
+"entrada": "WACWA",
+"saida": "ACCAC"
+},
+{
+"entrada": "WWA",
+"saida": "ACC"
+},
+{
+"entrada": "WWWWW",
+"saida": "WWWWW"
+},
+{
+"entrada": "FFOTXACEICDALKSSKZUHYWOTAEFMDSZLOXKPWLFUXQQBDQBNRFDEQMFOTGSMWUVZ",
+"saida": "FFOTXACEICDALKSSKZUHYWOTAEFMDSZLOXKPWLFUXQQBDQBNRFDEQMFOTGSMWUVZ\n"
+},
+{
+"entrada": "SDFVCKF",
+"saida": "SDFVCKF\n"
+},
+{
+"entrada": "WA",
+"saida": "AC\n"
+},
+{
+"entrada": "MFLDVAUJSEHBPKOHOOKMNPPNFJXBZZAOGCHVNMJPJPCNNNJDMQOSJHPTUKSIKHCNZOYBIHJUBSKEFCFWSDEXVKJKAUL",
+"saida": "MFLDVAUJSEHBPKOHOOKMNPPNFJXBZZAOGCHVNMJPJPCNNNJDMQOSJHPTUKSIKHCNZOYBIHJUBSKEFCFWSDEXVKJKAUL\n"
+},
+{
+"entrada": "NVDDMOMH",
+"saida": "NVDDMOMH\n"
+},
+{
+"entrada": "U",
+"saida": "U\n"
+},
+{
+"entrada": "XVOKWJXOCIWBQGQNIWMFFOULCJPWOJYQMCGROTOAOLTTYYUPPCHCKUEMRNNCWJNT",
+"saida": "XVOKWJXOCIWBQGQNIWMFFOULCJPWOJYQMCGROTOAOLTTYYUPPCHCKUEMRNNCWJNT\n"
+},
+{
+"entrada": "QCS",
+"saida": "QCS\n"
+}
+]
+},
+{
+"id": "abc391_b",
+"titulo": "Seek Grid",
+"dificuldade": "easy",
+"enunciado": "You are given an N \\times N grid S and an M \\times M grid T. The cell at the i-th row from the top and the j-th column from the left is denoted by (i,j).\nThe colors of the cells in S and T are represented by N^2 characters S_{i,j} (1\\leq i,j\\leq N) and M^2 characters T_{i,j} (1\\leq i,j\\leq M), respectively. In grid S, cell (i,j) is white if S_{i,j} is ., and black if S_{i,j} is #. The same applies for grid T.\nFind T within S. More precisely, output integers a and b (1 \\leq a,b \\leq N-M+1) that satisfy the following condition:\n\n- S_{a+i-1,b+j-1} = T_{i,j} for every i,j (1\\leq i,j \\leq M).\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M\r\nS_{1,1}S_{1,2}\\dots S_{1,N}\r\nS_{2,1}S_{2,2}\\dots S_{2,N}\r\n\\vdots\r\nS_{N,1}S_{N,2}\\dots S_{N,N}\r\nT_{1,1}T_{1,2}\\dots T_{1,M}\r\nT_{2,1}T_{2,2}\\dots T_{2,M}\r\n\\vdots\r\nT_{M,1}T_{M,2}\\dots T_{M,M}\n\nOutput\n\nPrint a and b in this order, separated by a space on one line.\n\nConstraints\n\n\n- 1 \\leq M \\leq N \\leq 50\n- N and M are integers.\n- Each of S_{i,j} and T_{i,j} is . or #.\n- There is exactly one pair (a,b) satisfying the condition.\n\nSample Input 1\n\n3 2\r\n#.#\r\n..#\r\n##.\r\n.#\r\n#.\n\nSample Output 1\n\n2 2\r\n\nThe 2 \\times 2 subgrid of S from the 2nd to the 3rd row and from the 2nd to the 3rd column matches T.\n\nSample Input 2\n\n2 1\r\n#.\r\n##\r\n.\n\nSample Output 2\n\n1 2",
+"testes": [
+{
+"entrada": "3 2\n#.#\n..#\n##.\n.#\n#.",
+"saida": "2 2"
+},
+{
+"entrada": "2 1\n#.\n##\n.",
+"saida": "1 2"
+},
+{
+"entrada": "9 2\n#....####\n#..#..###\n#.#####..\n##...####\n##..##.##\n#..##.#..\n#..##...#\n..####...\n.#...#...\n#.\n.#",
+"saida": "5 6\n"
+},
+{
+"entrada": "14 12\n#..##.#.#..##.\n#...#..####..#\n..#..##.#..#.#\n..#..#..#...##\n#..##....##...\n.##.########.#\n##...#.##..#..\n.##...#..#####\n##.#...#.##...\n.#..##....##..\n##....#.##.#..\n##.#.##.##.##.\n#.#..........#\n.#.#########..\n.##.#.#..##.\n..#..####..#\n#..##.#..#.#\n#..#..#...##\n.##....##...\n#.########.#\n...#.##..#..\n#...#..#####\n.#...#.##...\n..##....##..\n....#.##.#..\n.#.##.##.##.",
+"saida": "1 3\n"
+},
+{
+"entrada": "13 1\n.#...........\n.............\n.............\n.............\n.............\n.............\n.............\n.............\n.............\n.............\n.............\n.............\n.............\n#",
+"saida": "1 2\n"
+},
+{
+"entrada": "3 3\n#.#\n.#.\n###\n#.#\n.#.\n###",
+"saida": "1 1\n"
+},
+{
+"entrada": "5 4\n####.\n####.\n####.\n####.\n.####\n####\n####\n####\n####",
+"saida": "1 1\n"
+},
+{
+"entrada": "39 28\n####.##.##.###..#....#.###.#...#.#.##..\n..##....#.#.#.#..###......#.##.#.#.####\n..####....#..#.#.#.#..####...#####..#.#\n.#...#.#####..#.##.##..##.##.#.#..#####\n.#..#..###.###.#.##.#####...#.##.##....\n##.##.#...#.#.##.###..##.....#......#.#\n#.#.#..######.....#.##.####..#..##..#.#\n#..##...#...##....#.#....#....#..#..#.#\n..##.##.#.##...........#..#.##.##.#..##\n#.#...##..#.#........#####..#....#.#.##\n#.....###..####.....#####..##.#.#..##.#\n#####.#.###.#...##.###.##..##..##.##.##\n#.##.#..###.####.#...#...##.###....#.##\n..#.#...##.##.#..#.##....#...#...##..#.\n.#....##........###....##...#...##.#.##\n..#.###.#.##.####..##..#.##.#.##.....##\n##....#.##..#.#.####.####.###..##.#.#..\n####..#.........#.##..#.#.#.#..#.#.#..#\n.###.#..#.##...#.##.#.###....#.....#.#.\n#..#.###.#.#...#######.#..####.#.#...##\n#...###.##...##.##..###.#.###...##..###\n.#.###.##.##..#.#....#...##.#.##....#..\n#.#....#.###...#.#.##.#.#...#....#.#.#.\n.##.###...#.#....#...##.###.#.###..###.\n..###....#..#..####.#....#..###########\n####...###.#.#..#..##.#.###.....#......\n##.##.#####.#.##..#..##..#.#.#........#\n.#..##..#....##.#.....#.##...#.#...#..#\n..#.#.......##.##..#.##..##..##.##.#...\n.#...#.......###.#..##..#....#.#..##.##\n#...#.....##.##.#......#..##....#.###..\n..####.#.......#....##..#..##..#..#..##\n.###.##..##.#..#..###..#.##...####.#.#.\n##.##..##..##..#####.###.#..#...#.###.#\n..#.#.###.##.##.#.#.#.#.##.####..###..#\n.#.##...#.#.....#..#.#.##.##.#...###.##\n....#..#######..#####..#.###.....###...\n..##.##.#.....####.###.#.###.#.#####...\n.#.#...#..######.##..###.#...#.#..#...#\n#####.#.###.#...##.###.##..#\n#.##.#..###.####.#...#...##.\n..#.#...##.##.#..#.##....#..\n.#....##........###....##...\n..#.###.#.##.####..##..#.##.\n##....#.##..#.#.####.####.##\n####..#.........#.##..#.#.#.\n.###.#..#.##...#.##.#.###...\n#..#.###.#.#...#######.#..##\n#...###.##...##.##..###.#.##\n.#.###.##.##..#.#....#...##.\n#.#....#.###...#.#.##.#.#...\n.##.###...#.#....#...##.###.\n..###....#..#..####.#....#..\n####...###.#.#..#..##.#.###.\n##.##.#####.#.##..#..##..#.#\n.#..##..#....##.#.....#.##..\n..#.#.......##.##..#.##..##.\n.#...#.......###.#..##..#...\n#...#.....##.##.#......#..##\n..####.#.......#....##..#..#\n.###.##..##.#..#..###..#.##.\n##.##..##..##..#####.###.#..\n..#.#.###.##.##.#.#.#.#.##.#\n.#.##...#.#.....#..#.#.##.##\n....#..#######..#####..#.###\n..##.##.#.....####.###.#.###\n.#.#...#..######.##..###.#..",
+"saida": "12 1\n"
+},
+{
+"entrada": "10 5\n#..#.#...#\n..#...#.##\n..#....#.#\n##..##....\n#...##.###\n..######.#\n..##.#..##\n##.###.#.#\n..#.......\n##..#.....\n#..#.\n..#..\n..#..\n##..#\n#...#",
+"saida": "1 1\n"
+},
+{
+"entrada": "8 5\n##.##.##\n#..#.###\n#..#..##\n#..##.##\n.#.#..#.\n#.####..\n#####..#\n.#.#.##.\n#..#.\n#..#.\n#..##\n.#.#.\n#.###",
+"saida": "2 1\n"
+}
+]
+},
+{
+"id": "abc394_d",
+"titulo": "Colorful Bracket Sequence",
+"dificuldade": "medium",
+"enunciado": "You are given a string S consisting of six types of characters: (, ), [, ], <, >.\nA string T is called a colorful bracket sequence if it satisfies the following condition:\n\nIt is possible to turn T into an empty string by repeating the following operation any number of times (possibly zero):\n\n- If there exists a contiguous substring of T that is one of (), [], or <>, choose one such substring and delete it.\n- If the deleted substring was at the beginning or end of T, the remainder becomes the new T.\n- Otherwise, concatenate the part before the deleted substring and the part after the deleted substring, and that becomes the new T.\n\n\nDetermine whether S is a colorful bracket sequence.\n\nInput\n\nThe input is given from Standard Input in the following format:\nS\n\nOutput\n\nIf S is a colorful bracket sequence, print Yes; otherwise, print No.\n\nConstraints\n\n\n- S is a string of length between 1 and 2\\times 10^5, inclusive.\n- S consists of (, ), [, ], <, >.\n\nSample Input 1\n\n([])<>()\n\nSample Output 1\n\nYes\n\nFor S=([])<>(), it is possible to turn it into an empty string by repeating the operation as follows:\n\n- Delete the substring [] from the 2nd to the 3rd character in ([])<>(), then concatenate the parts before and after it. The string becomes ()<>().\n- Delete the substring () from the 1st to the 2nd character in ()<>(). The string becomes <>().\n- Delete the substring <> from the 1st to the 2nd character in <>(). The string becomes ().\n- Delete the substring () from the 1st to the 2nd character in (). The string becomes empty.\n\nThus, S=([])<>() is a colorful bracket sequence, so print Yes.\n\nSample Input 2\n\n([<)]>\n\nSample Output 2\n\nNo\n\nSince S=([<)]> does not contain (), [], or <> as a contiguous substring, we cannot perform the 1st operation, and in particular S is not a colorful bracket sequence. Therefore, print No.\n\nSample Input 3\n\n())\n\nSample Output 3\n\nNo\n\nIt is impossible to turn S into an empty string by repeating the operations.\nTherefore, S is not a colorful bracket sequence, so print No.",
+"testes": [
+{
+"entrada": "([])<>()",
+"saida": "Yes"
+},
+{
+"entrada": "([<)]>",
+"saida": "No"
+},
+{
+"entrada": "())",
+"saida": "No"
+},
+{
+"entrada": "(<>)",
+"saida": "Yes\n"
+},
+{
+"entrada": "[[>[[]]<])()<(])[(>]>>[><)(<][)<)(>>)<(<><<]][[[(]>[[<<<[[)>])(<)>><][](",
+"saida": "No\n"
+},
+{
+"entrada": "<><()[()]>",
+"saida": "Yes\n"
+},
+{
+"entrada": "[[]<<>>]",
+"saida": "Yes\n"
+},
+{
+"entrada": "[]<>()[]<(<>)>",
+"saida": "Yes\n"
+},
+{
+"entrada": ")[]>)]>[(<<[)))](][<(][<<([)(<(<[[<]]((<[<<<([]])>)(]([>])(()>])(]])>)[)(>()<)<[)<)[)((](<<[))(<([>>([<[()[<<)[[[>](<<[[[<)(]>>><()[<]>([<(()]((<])[]]]>(])<<<((<[>(]>([(>)()()(<]<>>]])[<<)><<)]]<)((><>()](>>)(>)[>[)(][]<<)<>[[[[)<((]([>(>)))<<(<([[)<[>[>([]][))><<)]>))(<<<)]<>[()<()[]))>><<[<()<]<](>><(>>>>()(([)(>](<>>)[>)[[)]((<<[][]][[((([]>])>)(()[]>((<][<<<>[)>(>)>>)<>>()(<(>><<[<]]())<)]]<<][)<><(>]])>[()()[])>)((]([(](]<(>)([<<[>]>[[>)(][([<[])()[)<<>>([(]>>><<>(]>>)<(])>[[(>]]((]<()[<[][()>](]>>>[)][([]<)<([>)(](([)>>(][](<[)[(((])<[])(>>))]>][<<)>[)](>><[><><(>([(>]><<>]<<[>((<(<](<[(()([(>>[]<>][<(]>[]<]]]]<<)[][[<)><[)((<([)[<><>[]>>]]](><>(>](><<[[[]((>[)[][)<)<<((<<<[<)>>><]]><<<>))]<>]>()](<))>[>](<<<)<[>]][[]>>[)><>][[(]>))[<>[])>))][>)<((<<>(>(]<])]<((])][<<[]>[]<(>([])]]>((>>)((<()(>()((()()<[<<>]<)<<[))(>[><>)][(]][(<)()>]>)(>]<(>(()(]()[>[)(([))[<]<>[><))(<<<<)[<<][[>>])[>>>[]<(>)>]>>][][(<(>[>)<><>>([][)>)>(<<]>)><])<<[)(><<]](<>])<]((((>)>)<<>[[]>>)>[[>>[)[[((]<<]]<)<(](>[]<)<]<[]<><[(([)<>)(())<><><]]<([([)](((>]>)][(])<<[<)><)>((>([[>])]<<)[>])]<<)(<)>][)[))[[()[>><]()[]))][<>)([>>([][<)><)>(>()(]<[]](((>>)()]))>])()>)(])(<[]([]>(]][[[>][[]>[(><<<(<><]>()([([[)]<)[(<][><>((>[()[)>[<>[>)<>(<><]][)](]]>(()][<[]>>]((><()[[)>)]]>(<[(([<)(]><][]))[(>[])>))<)[>[>[][)([]))]]<)>[(>([>[<)()>]>>[><])[([(<[()<<><(])]]))><>>)<)](<>)>>)]][<>](<<<[()]((>]()])()]<<<()][[<><[>(>)>[)[)[[]<(([]><(<)[)[><<[(<()[<)[<)([<[[)([([(>(<>]([<<([][<<>)(>)>[[(>[>[]<>[<))])[<((((]<)>](]])(><])<<[[>)>[(><>([]()[(]])<[])<()[>)>]()]<((<)<)<<<[)>)(]<<]<[<[>](]]]<]]<)]>](][([)(<[[[<[)))[<<]((])>][>>(<[(](([[([)[([[[>]])[))><<[>()[][>([)](>](<[<))([([<(>((>))()>(<(<<](<(]]](])]>(><][[]<(<[<]])<>)>([[([([]<))>)<(]>)[[<))><<()<)><))))<)]<]<[)(])[>(](<<(<><[>)<)>(((>>[][((((([[<<>[[(()[[<><(]><)([>(>(>)><)(]([([>[(]([<][](<<[[[[]<>)>)>>]]]]]<>[<()))<(<>][<])>)[[[>)]<[[)([(()[<><)>((>)(>((][(([[>]()<>][(<[(]))][]>>](])[<>])[>[(])<[((([([<]](<<((>><>](]><)<)((<>])][[[><(])[(>)<<)[(]",
+"saida": "No\n"
+},
+{
+"entrada": ">",
+"saida": "No\n"
+},
+{
+"entrada": ")<>)>]>]<[>([)<]>)[[]()([>>)[]>>>>)[[>)[([<<(>>)[(",
+"saida": "No\n"
+}
+]
+},
+{
+"id": "abc392_a",
+"titulo": "Shuffled Equation",
+"dificuldade": "easy",
+"enunciado": "You are given a sequence of integers A = (A_1, A_2, A_3).\r\nLet B = (B_1, B_2, B_3) be any permutation of A.\r\nDetermine whether it is possible that B_1 \\times B_2 = B_3.\n\nInput\n\nThe input is given from Standard Input in the following format:\nA_1 A_2 A_3\n\nOutput\n\nIf it is possible that B_1 \\times B_2 = B_3, print Yes; otherwise, print No.\n\nConstraints\n\n\n- All input values are integers.\n- 1 \\le A_1, A_2, A_3 \\le 100\n\nSample Input 1\n\n3 15 5\n\nSample Output 1\n\nYes\r\n\nHere, A=(3,15,5).\r\nBy rearranging it as B=(3,5,15), we can satisfy B_1 \\times B_2 = B_3.\n\nSample Input 2\n\n5 3 2\n\nSample Output 2\n\nNo\r\n\nNo permutation of B satisfies B_1 \\times B_2 = B_3.",
+"testes": [
+{
+"entrada": "3 15 5",
+"saida": "Yes"
+},
+{
+"entrada": "5 3 2",
+"saida": "No"
+},
+{
+"entrada": "2 16 9",
+"saida": "No\n"
+},
+{
+"entrada": "59 22 46",
+"saida": "No\n"
+},
+{
+"entrada": "4 5 14",
+"saida": "No\n"
+},
+{
+"entrada": "1 17 19",
+"saida": "No\n"
+},
+{
+"entrada": "87 70 98",
+"saida": "No\n"
+},
+{
+"entrada": "29 35 41",
+"saida": "No\n"
+},
+{
+"entrada": "14 1 16",
+"saida": "No\n"
+},
+{
+"entrada": "1 1 2",
+"saida": "No\n"
+}
+]
+},
+{
+"id": "abc395_c",
+"titulo": "Shortest Duplicate Subarray",
+"dificuldade": "medium",
+"enunciado": "You are given a positive integer N and an integer sequence A = (A_1,A_2,\\dots,A_N) of length N.\nDetermine whether there exists a non-empty (contiguous) subarray of A that has a repeated value, occurring multiple times in A. If such a subarray exists, find the length of the shortest such subarray.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\dots A_N\n\nOutput\n\nIf there is no (contiguous) subarray satisfying the condition in the problem statement, print -1. Otherwise, print the length of the shortest such subarray.\n\nConstraints\n\n\n- 1 \\leq N \\leq 2 \\times 10^5\n- 1 \\leq A_i \\leq 10^6 \\ (1 \\leq i \\leq N)\n- All input values are integers.\n\nSample Input 1\n\n5\r\n3 9 5 3 1\n\nSample Output 1\n\n4\r\n\n(3,9,5,3) and (3,9,5,3,1) satisfy the condition. The shorter one is (3,9,5,3), which has length 4.\n\nSample Input 2\n\n4\r\n2 5 3 1\n\nSample Output 2\n\n-1\r\n\nThere is no subarray that satisfies the condition.\n\nSample Input 3\n\n10\r\n1 1 2 3 5 8 13 21 34 55\n\nSample Output 3\n\n2",
+"testes": [
+{
+"entrada": "5\n3 9 5 3 1",
+"saida": "4"
+},
+{
+"entrada": "4\n2 5 3 1",
+"saida": "-1"
+},
+{
+"entrada": "10\n1 1 2 3 5 8 13 21 34 55",
+"saida": "2"
+},
+{
+"entrada": "2\n7 7",
+"saida": "2\n"
+},
+{
+"entrada": "1\n500000",
+"saida": "-1\n"
+},
+{
+"entrada": "27\n588573 648925 836543 14236 489631 792178 776105 394813 44482 847088 401954 406522 185089 105854 725629 134688 442683 233492 404968 188045 129295 503581 692123 158290 657928 956669 206492",
+"saida": "-1\n"
+},
+{
+"entrada": "17\n74680 139294 790275 42702 769414 632737 365522 183777 897539 358522 123844 838646 566188 426429 215546 911167 549643",
+"saida": "-1\n"
+},
+{
+"entrada": "25\n310978 726639 623066 510046 985843 682077 128592 335299 210156 291156 295666 279612 758264 841672 29996 62544 34235 332701 374191 696621 477221 33359 91663 911540 630064",
+"saida": "-1\n"
+},
+{
+"entrada": "23\n183691 13266 651250 963842 615201 439573 784890 370499 856631 255479 925893 679995 920094 659654 801459 620806 560165 433237 500454 599529 567472 292596 760096",
+"saida": "-1\n"
+},
+{
+"entrada": "5\n2 2 2 2 2",
+"saida": "2\n"
+},
+{
+"entrada": "9\n894622 163259 578124 434776 118916 352838 266907 400685 457087",
+"saida": "-1\n"
+}
+]
+},
+{
+"id": "abc392_b",
+"titulo": "Who is Missing?",
+"dificuldade": "easy",
+"enunciado": "You are given a sequence of M integers A = (A_1, A_2, \\dots, A_M).\nEach element of A is an integer between 1 and N, inclusive, and all elements are distinct.\nList all integers between 1 and N that do not appear in A in ascending order.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M\nA_1 A_2 \\dots A_M\n\nOutput\n\nLet (X_1, X_2, \\dots, X_C) be the sequence of all integers between 1 and N, inclusive, that do not appear in A, listed in ascending order.\nThe output should be in the following format:\nC\nX_1 X_2 \\dots X_C\n\nConstraints\n\n\n- All input values are integers.\n- 1 \\le M \\le N \\le 1000\n- 1 \\le A_i \\le N\n- The elements of A are distinct.\n\nSample Input 1\n\n10 3\n3 9 2\n\nSample Output 1\n\n7\n1 4 5 6 7 8 10\n\nHere, A=(3,9,2).\nThe integers between 1 and 10 that do not appear in A, listed in ascending order, are 1,4,5,6,7,8,10.\n\nSample Input 2\n\n6 6\n1 3 5 2 4 6\n\nSample Output 2\n\n0\n\n\nNo integer between 1 and 6 is missing from A.\nIn this case, print 0 on the first line and leave the second line empty.\n\nSample Input 3\n\n9 1\n9\n\nSample Output 3\n\n8\n1 2 3 4 5 6 7 8",
+"testes": [
+{
+"entrada": "10 3\n3 9 2",
+"saida": "7\n1 4 5 6 7 8 10"
+},
+{
+"entrada": "6 6\n1 3 5 2 4 6",
+"saida": "0"
+},
+{
+"entrada": "9 1\n9",
+"saida": "8\n1 2 3 4 5 6 7 8"
+},
+{
+"entrada": "115 46\n57 113 66 82 23 51 70 45 10 17 89 13 91 95 54 35 11 6 84 72 58 43 97 92 39 102 77 49 105 27 37 18 34 65 62 47 5 36 79 87 2 101 99 75 81 71",
+"saida": "69\n1 3 4 7 8 9 12 14 15 16 19 20 21 22 24 25 26 28 29 30 31 32 33 38 40 41 42 44 46 48 50 52 53 55 56 59 60 61 63 64 67 68 69 73 74 76 78 80 83 85 86 88 90 93 94 96 98 100 103 104 106 107 108 109 110 111 112 114 115\n"
+},
+{
+"entrada": "9 3\n8 3 4",
+"saida": "6\n1 2 5 6 7 9\n"
+},
+{
+"entrada": "5 4\n1 2 3 4",
+"saida": "1\n5\n"
+},
+{
+"entrada": "5 1\n2",
+"saida": "4\n1 3 4 5\n"
+},
+{
+"entrada": "809 424\n268 646 426 240 465 254 163 321 761 308 406 141 169 481 792 313 472 56 237 199 325 702 542 696 19 117 756 668 303 452 693 462 521 137 107 773 120 213 72 77 66 182 649 449 480 652 323 523 373 731 110 657 147 760 261 631 498 136 311 192 88 122 677 621 188 16 717 200 705 193 378 626 425 344 678 434 618 68 807 524 518 383 154 571 656 51 740 444 41 381 505 476 725 764 175 625 651 781 340 60 655 499 530 553 688 252 563 548 86 488 508 685 123 184 125 372 566 612 281 280 353 581 768 49 145 33 706 129 522 431 423 126 351 234 73 31 395 47 197 111 708 255 291 279 682 38 385 468 736 712 666 512 726 134 750 61 83 309 438 525 477 763 664 185 48 803 451 258 645 776 301 100 376 247 546 795 679 541 312 641 728 94 79 249 574 278 709 78 29 14 271 732 211 55 267 328 466 448 239 675 710 253 317 463 531 798 683 173 609 742 142 115 720 808 616 421 180 550 429 605 552 37 779 549 275 770 206 805 583 495 663 369 363 392 223 398 701 486 2 46 639 408 636 87 640 112 752 306 482 368 529 703 676 219 242 784 32 44 507 28 632 366 327 660 623 319 517 63 23 744 314 397 724 387 361 364 471 587 782 714 487 568 535 177 168 359 59 245 243 622 174 272 414 599 537 759 179 187 345 248 492 292 140 347 93 233 738 697 105 483 326 586 734 171 545 595 766 302 229 225 516 172 778 504 617 53 428 470 735 6 133 526 514 464 236 424 348 642 635 58 222 75 422 519 719 745 357 40 589 762 391 690 467 684 221 231 515 167 91 307 473 360 396 196 628 215 441 12 753 404 266 485 650 416 127 722 121 560 604 244 39 551 9 547 305 124 201 540 331 1 322 356 289 439 362 751 797 743 610 370 430 450 490 334 82 729 801 342 582 27 150 575 159 217 295 350 333 164 456 620 203 758 226 527",
+"saida": "385\n3 4 5 7 8 10 11 13 15 17 18 20 21 22 24 25 26 30 34 35 36 42 43 45 50 52 54 57 62 64 65 67 69 70 71 74 76 80 81 84 85 89 90 92 95 96 97 98 99 101 102 103 104 106 108 109 113 114 116 118 119 128 130 131 132 135 138 139 143 144 146 148 149 151 152 153 155 156 157 158 160 161 162 165 166 170 176 178 181 183 186 189 190 191 194 195 198 202 204 205 207 208 209 210 212 214 216 218 220 224 227 228 230 232 235 238 241 246 250 251 256 257 259 260 262 263 264 265 269 270 273 274 276 277 282 283 284 285 286 287 288 290 293 294 296 297 298 299 300 304 310 315 316 318 320 324 329 330 332 335 336 337 338 339 341 343 346 349 352 354 355 358 365 367 371 374 375 377 379 380 382 384 386 388 389 390 393 394 399 400 401 402 403 405 407 409 410 411 412 413 415 417 418 419 420 427 432 433 435 436 437 440 442 443 445 446 447 453 454 455 457 458 459 460 461 469 474 475 478 479 484 489 491 493 494 496 497 500 501 502 503 506 509 510 511 513 520 528 532 533 534 536 538 539 543 544 554 555 556 557 558 559 561 562 564 565 567 569 570 572 573 576 577 578 579 580 584 585 588 590 591 592 593 594 596 597 598 600 601 602 603 606 607 608 611 613 614 615 619 624 627 629 630 633 634 637 638 643 644 647 648 653 654 658 659 661 662 665 667 669 670 671 672 673 674 680 681 686 687 689 691 692 694 695 698 699 700 704 707 711 713 715 716 718 721 723 727 730 733 737 739 741 746 747 748 749 754 755 757 765 767 769 771 772 774 775 777 780 783 785 786 787 788 789 790 791 793 794 796 799 800 802 804 806 809\n"
+},
+{
+"entrada": "3 1\n3",
+"saida": "2\n1 2\n"
+},
+{
+"entrada": "184 94\n6 59 17 165 23 163 88 108 67 41 147 2 93 172 161 101 166 134 114 19 55 121 84 135 102 47 58 97 138 176 137 49 13 42 120 124 83 14 100 167 87 103 156 29 148 171 116 128 173 169 98 127 51 132 4 86 43 16 105 46 82 9 5 8 3 52 44 28 72 175 115 170 24 27 145 109 111 74 48 125 39 76 153 91 85 117 77 63 22 106 31 110 104 34",
+"saida": "90\n1 7 10 11 12 15 18 20 21 25 26 30 32 33 35 36 37 38 40 45 50 53 54 56 57 60 61 62 64 65 66 68 69 70 71 73 75 78 79 80 81 89 90 92 94 95 96 99 107 112 113 118 119 122 123 126 129 130 131 133 136 139 140 141 142 143 144 146 149 150 151 152 154 155 157 158 159 160 162 164 168 174 177 178 179 180 181 182 183 184\n"
+},
+{
+"entrada": "13 7\n5 12 1 4 9 6 11",
+"saida": "6\n2 3 7 8 10 13\n"
+}
+]
+},
+{
+"id": "abc396_c",
+"titulo": "Buy Balls",
+"dificuldade": "medium",
+"enunciado": "There are N black balls and M white balls.\r\nEach ball has a value. The value of the i-th black ball (1 \\le i \\le N) is B_i, and the value of the j-th white ball (1 \\le j \\le M) is W_j.\nChoose zero or more balls so that the number of black balls chosen is at least the number of white balls chosen. Among all such choices, find the maximum possible sum of the values of the chosen balls.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M\r\nB_1 B_2 \\ldots B_N\r\nW_1 W_2 \\ldots W_M\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 1 \\leq N,M \\leq 2\\times 10^5\n- -10^9 \\leq B_i, W_j \\leq 10^9\n- All input values are integers.\n\nSample Input 1\n\n4 3\r\n8 5 -1 3\r\n3 -2 -4\n\nSample Output 1\n\n19\r\n\nIf you choose the 1st, 2nd, and 4th black balls, and the 1st white ball, the sum of their values is 8+5+3+3=19, which is the maximum.\n\nSample Input 2\n\n4 3\r\n5 -10 -2 -5\r\n8 1 4\n\nSample Output 2\n\n15\r\n\nIf you choose the 1st and 3rd black balls, and the 1st and 3rd white balls, the sum of their values is 5+(-2)+8+4=15, which is the maximum.\n\nSample Input 3\n\n3 5\r\n-36 -33 -31\r\n12 12 28 24 27\n\nSample Output 3\n\n0\r\n\nIt is possible to choose no balls.",
+"testes": [
+{
+"entrada": "4 3\n8 5 -1 3\n3 -2 -4",
+"saida": "19"
+},
+{
+"entrada": "4 3\n5 -10 -2 -5\n8 1 4",
+"saida": "15"
+},
+{
+"entrada": "3 5\n-36 -33 -31\n12 12 28 24 27",
+"saida": "0"
+},
+{
+"entrada": "83 88\n-247932 25924 -44532 -352611 -973502 -538473 165015 368944 -658087 385901 843561 37458 697092 999269 546380 8552 145105 -341613 476864 777925 -834803 -456506 -711759 267321 -157251 475176 -599305 723222 -336418 647037 -388202 -194501 979240 -875890 -562402 -919705 -339068 523497 566723 -476533 -280331 809764 -74747 401804 522108 383636 379572 -526218 -454517 -278220 408415 -659565 -360574 -964398 -252664 202911 131441 -877982 535773 322123 -682877 -258826 -953890 29926 316654 -871397 -948485 -493607 -905706 -973909 -526515 982929 371279 -314928 -860445 721671 -869126 -276633 392457 -113633 -715101 871559 933539\n-545916 -58449 -87292 -702090 -249146 -345790 -628940 361210 -310429 526861 646858 567220 -143040 -197487 -979798 -141669 868402 -446896 119261 114293 687369 542742 440002 478355 -29753 591918 -912048 184321 932541 -742899 -142404 -181484 -640726 -993478 49738 -710117 304101 822117 388265 77798 761716 536027 467170 -689270 -832968 -307833 -502178 761894 736977 721045 -630327 -482435 983817 -953915 691283 879733 -645909 557789 651887 758134 433737 177359 -647019 505320 -835398 -104145 945421 813333 253841 -782613 301304 318126 -40529 489203 -685279 289616 262422 -916012 -470526 -286444 690083 547731 536623 -210386 -942817 312322 955432 865371",
+"saida": "43172922\n"
+},
+{
+"entrada": "54 58\n-118711 -372141 155063 -126014 553735 942794 -701610 239577 -114607 -374990 335814 -256426 -822674 -479784 -67164 327033 -225614 335979 990054 109828 -878665 -210566 -143049 -982327 -125015 527105 890084 -327505 -74533 -572202 -220706 -384881 997203 -12478 -809041 992857 -611066 670417 -772218 -419152 -764787 170591 269921 443260 -677293 668613 473454 -64326 946719 -163705 -611229 609859 -115622 -94625\n-633550 -479996 -49053 -286155 965250 97541 -701015 -254741 -30203 324386 336522 -818598 13528 583423 -572937 -381910 -996135 741000 465891 -58194 297582 -31094 -983692 -541282 -373875 -759966 611942 318941 -368424 143384 277502 -672381 -110370 481205 575700 -11330 -805903 422243 43709 594023 -512701 140307 598019 -150014 -412613 325537 -954661 -746598 -433605 853291 401922 -914967 -999469 -461922 -164435 103315 867643 219737",
+"saida": "22252298\n"
+},
+{
+"entrada": "1 1\n-90\n-48",
+"saida": "0\n"
+},
+{
+"entrada": "9 10\n74 -82 -94 -69 62 -52 55 47 -70\n0 -77 -6 -71 -91 55 -95 -51 -53 83",
+"saida": "376\n"
+},
+{
+"entrada": "8 7\n45 30 -21 66 -9 -1 68 -36\n-61 43 76 -97 17 89 -80",
+"saida": "434\n"
+},
+{
+"entrada": "2 2\n-722098850 -155650264\n-726609487 -6566647",
+"saida": "0\n"
+},
+{
+"entrada": "5 5\n0 0 0 0 0\n0 0 0 0 0",
+"saida": "0\n"
+},
+{
+"entrada": "2 8\n-47 86\n-85 73 -95 39 8 58 -75 -34",
+"saida": "170\n"
+}
+]
+},
+{
+"id": "abc393_a",
+"titulo": "Poisonous Oyster",
+"dificuldade": "easy",
+"enunciado": "There are four types of oysters, labeled 1, 2, 3, and 4. Exactly one of these types causes stomach trouble if eaten. The other types do not cause stomach trouble when eaten.\nTakahashi ate oysters 1 and 2, and Aoki ate oysters 1 and 3. The information on whether each person got sick is given as two strings S_1 and S_2. Specifically, S_1 = sick means Takahashi got sick, and S_1 = fine means Takahashi did not get sick. Likewise, S_2 = sick means Aoki got sick, and S_2 = fine means Aoki did not get sick.\nBased on the given information, find which type of oyster causes stomach trouble.\n\nInput\n\nThe input is given from Standard Input in the following format:\nS_1 S_2\n\nOutput\n\nPrint the label of the oyster that causes stomach trouble if eaten.\n\nConstraints\n\n\n- Each of S_1 and S_2 is sick or fine.\n\nSample Input 1\n\nsick fine\n\nSample Output 1\n\n2\r\n\nTakahashi (who ate oysters 1 and 2) got sick, and Aoki (who ate oysters 1 and 3) did not get sick, so it can be concluded that oyster 2 causes stomach trouble.\n\nSample Input 2\n\nfine fine\n\nSample Output 2\n\n4\r\n\nNeither Takahashi (who ate oysters 1 and 2) nor Aoki (who ate oysters 1 and 3) got sick, so it can be concluded that oyster 4 causes stomach trouble.",
+"testes": [
+{
+"entrada": "sick fine",
+"saida": "2"
+},
+{
+"entrada": "fine fine",
+"saida": "4"
+},
+{
+"entrada": "sick fine",
+"saida": "2\n"
+},
+{
+"entrada": "sick fine",
+"saida": "2\n"
+},
+{
+"entrada": "sick fine",
+"saida": "2\n"
+},
+{
+"entrada": "sick fine",
+"saida": "2\n"
+},
+{
+"entrada": "fine fine",
+"saida": "4\n"
+},
+{
+"entrada": "fine sick",
+"saida": "3\n"
+},
+{
+"entrada": "sick fine",
+"saida": "2\n"
+},
+{
+"entrada": "sick sick",
+"saida": "1\n"
+}
+]
+},
+{
+"id": "abc396_d",
+"titulo": "Minimum XOR Path",
+"dificuldade": "medium",
+"enunciado": "You are given a simple connected undirected graph with N vertices numbered 1 through N and M edges numbered 1 through M. Edge i connects vertices u_i and v_i, and has a label w_i.\nAmong all simple paths (paths that do not pass through the same vertex more than once) from vertex 1 to vertex N, find the minimum XOR of the labels of the edges on the path.\n\nNotes on XOR\r\n\r\nFor non-negative integers A and B, their XOR A \\oplus B is defined as follows:\r\n\r\n\n- In the binary representation of A \\oplus B, the digit in the place corresponding to 2^k \\,(k \\ge 0) is 1 if and only if exactly one of the digits in the same place of A and B is 1; otherwise, it is 0.\n\r\n\r\nFor example, 3 \\oplus 5 = 6 (in binary: 011 \\oplus 101 = 110).\r\n\r\nIn general, the XOR of k integers p_1, \\dots, p_k is defined as (\\cdots ((p_1 \\oplus p_2) \\oplus p_3) \\oplus \\cdots \\oplus p_k). It can be proved that it does not depend on the order of p_1, \\dots, p_k.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M\r\nu_1 v_1 w_1\r\nu_2 v_2 w_2\r\n\\vdots\r\nu_M v_M w_M\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq N \\leq 10\n- N-1 \\leq M \\leq \\frac{N(N-1)}{2}\n- 1 \\leq u_i < v_i \\leq N\n- 0 \\leq w_i < 2^{60}\n- The given graph is a simple connected undirected graph.\n- All input values are integers.\n\nSample Input 1\n\n4 4\r\n1 2 3\r\n2 4 5\r\n1 3 4\r\n3 4 7\n\nSample Output 1\n\n3\r\n\nThere are two simple paths from vertex 1 to vertex 4:\n\n- 1 \\to 2 \\to 4\n- 1 \\to 3 \\to 4\n\nThe XOR of the labels on the edges of the first path is 6, and that of the second path is 3. Therefore, the answer is 3.\n\nSample Input 2\n\n4 3\r\n1 2 1\r\n2 3 2\r\n3 4 4\n\nSample Output 2\n\n7\n\nSample Input 3\n\n7 10\r\n1 2 726259430069220777\r\n1 4 988687862609183408\r\n1 5 298079271598409137\r\n1 6 920499328385871537\r\n1 7 763940148194103497\r\n2 4 382710956291350101\r\n3 4 770341659133285654\r\n3 5 422036395078103425\r\n3 6 472678770470637382\r\n5 7 938201660808593198\n\nSample Output 3\n\n186751192333709144",
+"testes": [
+{
+"entrada": "4 4\n1 2 3\n2 4 5\n1 3 4\n3 4 7",
+"saida": "3"
+},
+{
+"entrada": "4 3\n1 2 1\n2 3 2\n3 4 4",
+"saida": "7"
+},
+{
+"entrada": "7 10\n1 2 726259430069220777\n1 4 988687862609183408\n1 5 298079271598409137\n1 6 920499328385871537\n1 7 763940148194103497\n2 4 382710956291350101\n3 4 770341659133285654\n3 5 422036395078103425\n3 6 472678770470637382\n5 7 938201660808593198",
+"saida": "186751192333709144"
+},
+{
+"entrada": "3 2\n2 3 1003655606664665769\n1 2 844602949089482",
+"saida": "1003936981560992355\n"
+},
+{
+"entrada": "10 45\n1 2 0\n1 3 0\n1 4 0\n1 5 0\n1 6 0\n1 7 0\n1 8 0\n1 9 0\n1 10 0\n2 3 0\n2 4 0\n2 5 0\n2 6 0\n2 7 0\n2 8 0\n2 9 0\n2 10 0\n3 4 0\n3 5 0\n3 6 0\n3 7 0\n3 8 0\n3 9 0\n3 10 0\n4 5 0\n4 6 0\n4 7 0\n4 8 0\n4 9 0\n4 10 0\n5 6 0\n5 7 0\n5 8 0\n5 9 0\n5 10 0\n6 7 0\n6 8 0\n6 9 0\n6 10 0\n7 8 0\n7 9 0\n7 10 0\n8 9 0\n8 10 0\n9 10 0",
+"saida": "0\n"
+},
+{
+"entrada": "5 5\n2 5 909422651429558949\n2 4 405594305044539064\n1 5 543757562831803375\n2 3 711616998615283932\n4 5 218229840033497443",
+"saida": "543757562831803375\n"
+},
+{
+"entrada": "9 16\n1 4 868855283268581094\n4 6 673377747333892462\n3 8 1046333285822179044\n7 9 179929172639024162\n1 3 347198478085918757\n1 9 163129783358083218\n3 6 989237882111826196\n2 6 735864614872209110\n4 9 59028560748511626\n3 4 799823362036444046\n6 9 226599037041501266\n3 7 908208371196304018\n2 5 729780071681019186\n6 7 503891452183939424\n5 8 365399641216713868\n6 8 714820927289786211",
+"saida": "14254463016147124\n"
+},
+{
+"entrada": "8 23\n3 6 674188241156505831\n3 5 484655071586450544\n1 4 809631514759575004\n2 7 705889826817986381\n4 6 1077470660135202155\n3 8 1144143548150510658\n3 4 317259060754297295\n2 3 1142670968565827217\n1 5 1021085355945762012\n2 8 386468824668243292\n1 8 710504700804480650\n5 7 400520920679918966\n5 8 223684795978057166\n4 7 716922567252551813\n7 8 1117999667091350701\n3 7 449247415611577833\n1 6 817738811756400639\n2 5 741676569531167516\n6 8 520407100321103917\n5 6 761573322559209941\n1 7 986323050972208676\n4 5 266831926988363885\n6 7 238377849047642664",
+"saida": "1012500540774998\n"
+},
+{
+"entrada": "6 15\n2 4 336152179193999509\n3 4 768077213959075382\n5 6 665742309367753652\n2 5 1084333752701534826\n1 5 665536089744610699\n1 6 564564202676001667\n2 6 382603451143807890\n1 2 311864865878242432\n1 4 109493863174725136\n3 5 593104839769517857\n2 3 96943144467779964\n3 6 123904273059026400\n4 5 317736872408130301\n4 6 702679198614556231\n1 3 135465369534053890",
+"saida": "356887149035071\n"
+},
+{
+"entrada": "10 42\n1 10 588081643371384344\n2 3 518438048709511589\n2 10 341583313120568334\n6 10 572445272507180611\n2 5 523550027574590132\n5 7 825042580769109040\n2 7 908328115824528490\n3 6 581635222661555798\n4 7 44165651153295463\n4 9 557236061356928519\n9 10 525551395278263519\n2 8 973632552665657198\n4 6 131191242506797045\n5 10 636353168785657602\n3 9 120224144693157324\n1 3 498145182565653999\n4 10 401392638399920674\n5 9 455086810497551054\n2 9 875126876493784828\n1 6 383673497262726221\n1 9 597461466759061330\n1 7 678404184520409187\n2 4 618367923058677646\n6 9 398214979980115326\n8 10 591061050483382050\n1 5 446474684743237965\n5 8 597483446638131994\n1 8 838152712277200344\n2 6 1084781521541352886\n3 8 1075357922593360961\n6 8 836583375237237661\n3 5 678356268803750015\n3 10 120540964959277040\n1 4 607258579272099589\n8 9 717345005439957051\n6 7 932763218142983218\n7 8 312800925813980336\n1 2 269340099195621461\n4 5 72353422620170110\n4 8 55543942185312624\n3 4 770090643797227794\n7 9 956677184325337581",
+"saida": "44670684050589\n"
+},
+{
+"entrada": "9 24\n4 9 713430216521236689\n5 6 757040648565191341\n5 7 948106644218408728\n1 2 627927832043242604\n1 9 912320224594045641\n2 8 1016864736036777980\n2 5 571742800673375952\n2 6 1151127683480393947\n4 5 975231191645992730\n2 3 739489696282347915\n3 5 375272669234785534\n5 9 992058260196876380\n2 9 1108856041023604516\n7 9 386600182407912226\n4 7 672880072227222553\n2 4 831433760357385195\n3 8 989271078876122546\n1 4 681373351246184418\n8 9 663481515043158993\n6 9 434874725183791469\n6 7 666876077450710412\n1 3 107971276648263990\n3 9 587501453801532881\n1 8 106975294047348200",
+"saida": "1089411227487536\n"
+}
+]
+},
+{
+"id": "abc393_b",
+"titulo": "A..B..C",
+"dificuldade": "easy",
+"enunciado": "A string S is given.\nFind how many places in S have A, B, and C in this order at even intervals.\nSpecifically, find the number of triples of integers (i,j,k) that satisfy all of the following conditions. Here, |S| denotes the length of S, and S_x denotes the x-th character of S.\n\n- 1 \\leq i < j < k \\leq |S|\n- j - i = k - j\n- S_i = A\n- S_j = B\n- S_k = C\n\nInput\n\nThe input is given from Standard Input in the following format:\nS\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- S is an uppercase English string with length between 3 and 100, inclusive.\n\nSample Input 1\n\nAABCC\n\nSample Output 1\n\n2\r\n\nThere are two triples (i,j,k) = (1,3,5) and (2,3,4) that satisfy the conditions.\n\nSample Input 2\n\nARC\n\nSample Output 2\n\n0\n\nSample Input 3\n\nAABAAABBAEDCCCD\n\nSample Output 3\n\n4",
+"testes": [
+{
+"entrada": "AABCC",
+"saida": "2"
+},
+{
+"entrada": "ARC",
+"saida": "0"
+},
+{
+"entrada": "AABAAABBAEDCCCD",
+"saida": "4"
+},
+{
+"entrada": "CGDVMHIAJMFEJSIVWGXIHTFC",
+"saida": "0\n"
+},
+{
+"entrada": "EDEPCRAQFHMZR",
+"saida": "0\n"
+},
+{
+"entrada": "KABPBTUJ",
+"saida": "0\n"
+},
+{
+"entrada": "PWEAHTDNMAMTDPTDIIEAPDGBDQPKTBTXDPHJPHPHGXKQBVZYLAYVISBIQYGKVMLYAVTRRBDJUVXXQVAPICOSHIWO",
+"saida": "0\n"
+},
+{
+"entrada": "ZPZUF",
+"saida": "0\n"
+},
+{
+"entrada": "UUCUB",
+"saida": "0\n"
+},
+{
+"entrada": "APWSEQWRMCFX",
+"saida": "0\n"
+},
+{
+"entrada": "ARC",
+"saida": "0\n"
+}
+]
+},
+{
+"id": "abc397_b",
+"titulo": "Ticket Gate Log",
+"dificuldade": "medium",
+"enunciado": "Takahashi aggregated usage records from ticket gates.\r\nHowever, he accidentally erased some records of entering and exiting stations.\r\nHe is trying to restore the erased records.\n\nYou are given a string S consisting of i and o. We want to insert zero or more characters at arbitrary positions in S so that the resulting string satisfies the following conditions:\n\n- Its length is even, and every odd-numbered (1st, 3rd, ...) character is i while every even-numbered (2nd, 4th, ...) character is o.\n\nFind the minimum number of characters that need to be inserted. It can be proved under the constraints of this problem that by inserting an appropriate finite number of characters, S can be made to satisfy the conditions.\n\nInput\n\nThe input is given from Standard Input in the following format:\nS\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- S is a string of length between 1 and 100, consisting of i and o.\n\nSample Input 1\n\nioi\n\nSample Output 1\n\n1\r\n\nWe can insert o after the 3rd character to form ioio to satisfy the conditions. The conditions cannot be satisfied by inserting zero or fewer characters.\n\nSample Input 2\n\niioo\n\nSample Output 2\n\n2\r\n\nWe can insert o after the 1st character and i after the 3rd character to satisfy the conditions. The conditions cannot be satisfied by inserting one or fewer characters.\n\nSample Input 3\n\nio\n\nSample Output 3\n\n0\r\n\nS already satisfies the conditions.",
+"testes": [
+{
+"entrada": "ioi",
+"saida": "1"
+},
+{
+"entrada": "iioo",
+"saida": "2"
+},
+{
+"entrada": "io",
+"saida": "0"
+},
+{
+"entrada": "i",
+"saida": "1\n"
+},
+{
+"entrada": "ioiiooiooiiooiooioioiooiioioiooioiooiioiiooooioooiiiioooiiiioo",
+"saida": "26\n"
+},
+{
+"entrada": "oiooooo",
+"saida": "5\n"
+},
+{
+"entrada": "ioiiooioo",
+"saida": "3\n"
+},
+{
+"entrada": "iiiooiiooioiio",
+"saida": "6\n"
+},
+{
+"entrada": "ooiiiiooiiooiioiioiioooioooioiioiooiiioiiiiiiiooiiiio",
+"saida": "29\n"
+},
+{
+"entrada": "oooiooooiiooiiiooooioiio",
+"saida": "14\n"
+},
+{
+"entrada": "iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+"saida": "100\n"
+}
+]
+},
+{
+"id": "abc394_a",
+"titulo": "22222",
+"dificuldade": "easy",
+"enunciado": "You are given a string S consisting of digits.\nRemove all characters from S except for 2, and then concatenate the remaining characters in their original order to form a new string.\n\nInput\n\nThe input is given from Standard Input in the following format:\nS\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- S is a string consisting of digits with length between 1 and 100, inclusive.\n- S contains at least one 2.\n\nSample Input 1\n\n20250222\n\nSample Output 1\n\n22222\r\n\nBy removing 0, 5, and 0 from 20250222 and then concatenating the remaining characters in their original order, the string 22222 is obtained.\n\nSample Input 2\n\n2\n\nSample Output 2\n\n2\n\nSample Input 3\n\n22222000111222222\n\nSample Output 3\n\n22222222222",
+"testes": [
+{
+"entrada": "20250222",
+"saida": "22222"
+},
+{
+"entrada": "2",
+"saida": "2"
+},
+{
+"entrada": "22222000111222222",
+"saida": "22222222222"
+},
+{
+"entrada": "7003003510562376254256606488709166208298215323028216",
+"saida": "222222222\n"
+},
+{
+"entrada": "926947118013204075227586880",
+"saida": "2222\n"
+},
+{
+"entrada": "23",
+"saida": "2\n"
+},
+{
+"entrada": "824173042814654611877551717604522961",
+"saida": "2222\n"
+},
+{
+"entrada": "1413145620",
+"saida": "2\n"
+},
+{
+"entrada": "4711220186",
+"saida": "22\n"
+},
+{
+"entrada": "0225",
+"saida": "22\n"
+},
+{
+"entrada": "24",
+"saida": "2\n"
+}
+]
+},
+{
+"id": "abc397_c",
+"titulo": "Variety Split Easy",
+"dificuldade": "medium",
+"enunciado": "This problem is a simplified version of Problem F.\n\nYou are given an integer sequence of length N: A = (A_1, A_2, \\ldots, A_N).\nWhen splitting A at one position into two non-empty (contiguous) subarrays, find the maximum possible sum of the counts of distinct integers in those subarrays.\nMore formally, find the maximum sum of the following two values for an integer i such that 1 \\leq i \\leq N-1: the count of distinct integers in (A_1, A_2, \\ldots, A_i), and the count of distinct integers in (A_{i+1}, A_{i+2}, \\ldots, A_N).\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\nA_1 A_2 \\ldots A_N\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq N \\leq 3 \\times 10^5\n- 1 \\leq A_i \\leq N (1 \\leq i \\leq N)\n- All input values are integers.\n\nSample Input 1\n\n5\n3 1 4 1 5\n\nSample Output 1\n\n5\n\n\n- For i=1, (3) contains 1 distinct integer, and (1,4,1,5) contains 3 distinct integers, for a total of 4.\n- For i=2, (3,1) contains 2 distinct integers, and (4,1,5) contains 3 distinct integers, for a total of 5.\n- For i=3, (3,1,4) contains 3 distinct integers, and (1,5) contains 2 distinct integers, for a total of 5.\n- For i=4, (3,1,4,1) contains 3 distinct integers, and (5) contains 1 distinct integer, for a total of 4.\n\nTherefore, the maximum sum is 5 for i=2,3.\n\nSample Input 2\n\n10\n2 5 6 5 2 1 7 9 7 2\n\nSample Output 2\n\n8",
+"testes": [
+{
+"entrada": "5\n3 1 4 1 5",
+"saida": "5"
+},
+{
+"entrada": "10\n2 5 6 5 2 1 7 9 7 2",
+"saida": "8"
+},
+{
+"entrada": "14\n4 5 6 12 8 14 10 3 12 11 4 13 1 13",
+"saida": "13\n"
+},
+{
+"entrada": "10\n8 2 2 3 3 1 2 9 7 9",
+"saida": "8\n"
+},
+{
+"entrada": "20\n14 2 13 19 14 2 6 15 3 9 6 15 17 16 18 20 1 2 16 11",
+"saida": "17\n"
+},
+{
+"entrada": "15\n6 1 4 1 12 13 1 14 11 9 10 2 4 2 10",
+"saida": "13\n"
+},
+{
+"entrada": "10\n8 2 5 3 9 6 2 3 5 1",
+"saida": "10\n"
+},
+{
+"entrada": "3\n1 1 3",
+"saida": "3\n"
+},
+{
+"entrada": "19\n16 15 17 9 2 18 1 3 13 1 16 11 8 11 3 7 19 8 8",
+"saida": "16\n"
+},
+{
+"entrada": "15\n14 1 2 13 3 14 12 4 1 14 10 11 15 15 9",
+"saida": "13\n"
+}
+]
+},
+{
+"id": "abc394_b",
+"titulo": "cat",
+"dificuldade": "easy",
+"enunciado": "You are given N strings S_1, S_2, \\ldots, S_N, each consisting of lowercase English letters. The lengths of these strings are all distinct.\nSort these strings in ascending order of length, and then concatenate them in that order to form a single string.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nS_1\r\nS_2\r\n\\vdots\r\nS_N\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 2 \\leq N \\leq 50\n- N is an integer.\n- Each S_i is a string consisting of lowercase English letters with length between 1 and 50, inclusive.\n- If i \\neq j, the length of S_i is different from the length of S_j.\n\nSample Input 1\n\n3\r\ntc\r\noder\r\na\n\nSample Output 1\n\natcoder\r\n\nWhen we sort (tc, oder, a) in ascending order of length, we get (a, tc, oder). Concatenating them in this order yields the string atcoder.\n\nSample Input 2\n\n4\r\ncat\r\nenate\r\non\r\nc\n\nSample Output 2\n\nconcatenate",
+"testes": [
+{
+"entrada": "3\ntc\noder\na",
+"saida": "atcoder"
+},
+{
+"entrada": "4\ncat\nenate\non\nc",
+"saida": "concatenate"
+},
+{
+"entrada": "3\nsakwkyspe\ni\nkpz",
+"saida": "ikpzsakwkyspe\n"
+},
+{
+"entrada": "17\nu\ntnzumy\nnvbdfgdbopspllaqqqzsfporptlo\nygrtvozznlcpirswtvvzipooryaimn\nxmgwnugyklmitopphickgjqrtfezm\nmcrebgzibrehmohytqb\nvvvvexhgaejgwbljwvirlg\nsm\nsto\ngdalrvhbmiib\nnlsrjbzftoatzdsoollejrw\ntqfawtyd\nzioauyyedokahutgxjuizrjbe\nyoufnpynyipqcegg\nekcdwelcu\ngrvkf\nelprpgadlz",
+"saida": "usmstogrvkftnzumytqfawtydekcdwelcuelprpgadlzgdalrvhbmiibyoufnpynyipqceggmcrebgzibrehmohytqbvvvvexhgaejgwbljwvirlgnlsrjbzftoatzdsoollejrwzioauyyedokahutgxjuizrjbenvbdfgdbopspllaqqqzsfporptloxmgwnugyklmitopphickgjqrtfezmygrtvozznlcpirswtvvzipooryaimn\n"
+},
+{
+"entrada": "5\niyd\nzjmhyyqezc\npexyuigt\nh\nkbda",
+"saida": "hiydkbdapexyuigtzjmhyyqezc\n"
+},
+{
+"entrada": "16\nkmhkkczdpqzwcusppngtecadj\nsirjsrvfeoxunxaqezkrlrgpxelb\njuqkgwbqg\nnokgfj\nhpxlzmokcmv\nhjcrbrpfakspscmjuwrgm\nzhajyychktzwdhfur\nuhpvdjwfsqjhztshcxdeytyifr\nzmmyzvfkignamkyvlb\nukgse\nesayandvpxcmw\nnqknyfkmafzbyajjildngc\ncadudfzikn\nosmnleod\ngcnvwljuklxoyufgmdlj\nmydvreyqdbiiqexkemebyuitvei",
+"saida": "ukgsenokgfjosmnleodjuqkgwbqgcadudfziknhpxlzmokcmvesayandvpxcmwzhajyychktzwdhfurzmmyzvfkignamkyvlbgcnvwljuklxoyufgmdljhjcrbrpfakspscmjuwrgmnqknyfkmafzbyajjildngckmhkkczdpqzwcusppngtecadjuhpvdjwfsqjhztshcxdeytyifrmydvreyqdbiiqexkemebyuitveisirjsrvfeoxunxaqezkrlrgpxelb\n"
+},
+{
+"entrada": "8\nx\nkkadwnt\ndivvg\naueurecy\npqldpguta\nyach\ndgjtkhmkix\nozu",
+"saida": "xozuyachdivvgkkadwntaueurecypqldpgutadgjtkhmkix\n"
+},
+{
+"entrada": "2\nudgqv\nqcewbfgi",
+"saida": "udgqvqcewbfgi\n"
+},
+{
+"entrada": "16\njyncmwpbhsbaueekpv\nxaowewrpz\nzjdukewfrwutxxkprypmterjl\nystgseohzezgknqismdpgsjnmq\nyfhrka\naoyhvarknonotxputpflfepqzmvwz\nmy\nginufbxgvqphddbibmcndmdghxwx\nbcc\nrhipeatkqcw\nylmjlflugvmjul\ng\nldifenpsereyrzciiitarhe\nweycngsb\ntkmddxddkxhocwxvkelgievgxxv\ncqvtr",
+"saida": "gmybcccqvtryfhrkaweycngsbxaowewrpzrhipeatkqcwylmjlflugvmjuljyncmwpbhsbaueekpvldifenpsereyrzciiitarhezjdukewfrwutxxkprypmterjlystgseohzezgknqismdpgsjnmqtkmddxddkxhocwxvkelgievgxxvginufbxgvqphddbibmcndmdghxwxaoyhvarknonotxputpflfepqzmvwz\n"
+},
+{
+"entrada": "2\ndvulsdonstdtakexkrgxzyxjkyamxtozrztwdatpevszpezch\nmyuticmirywknaclqioclkexgopqehiakxbauwvtuyoawjomer",
+"saida": "dvulsdonstdtakexkrgxzyxjkyamxtozrztwdatpevszpezchmyuticmirywknaclqioclkexgopqehiakxbauwvtuyoawjomer\n"
+}
+]
+},
+{
+"id": "abc398_b",
+"titulo": "Full House 3",
+"dificuldade": "medium",
+"enunciado": "We have seven cards.  The i-th card (i=1,\\ldots,7) has an integer A_i written on it.\nDetermine whether it is possible to choose five of them so that the chosen cards form a full house.\nA set of five cards is called a full house if and only if the following conditions are satisfied:\n\n- For different integers x and y, there are three cards with x and two cards with y.\n\nInput\n\nThe input is given from Standard Input in the following format:\nA_1 A_2 A_3 A_4 A_5 A_6 A_7\n\nOutput\n\nIf a full house can be formed by choosing five cards, print Yes; otherwise, print No.\n\nConstraints\n\n\n- A_i is an integer between 1 and 13, inclusive.\n\nSample Input 1\n\n1 4 1 4 2 1 3\n\nSample Output 1\n\nYes\n\nFor example, by choosing the cards (1,1,1,4,4), we can form a full house.\n\nSample Input 2\n\n11 12 13 10 13 12 11\n\nSample Output 2\n\nNo\n\nNo five cards chosen from the seven cards form a full house.\n\nSample Input 3\n\n7 7 7 7 7 7 7\n\nSample Output 3\n\nNo\n\nNote that five identical cards do not form a full house.\n\nSample Input 4\n\n13 13 1 1 7 4 13\n\nSample Output 4\n\nYes",
+"testes": [
+{
+"entrada": "1 4 1 4 2 1 3",
+"saida": "Yes"
+},
+{
+"entrada": "11 12 13 10 13 12 11",
+"saida": "No"
+},
+{
+"entrada": "7 7 7 7 7 7 7",
+"saida": "No"
+},
+{
+"entrada": "13 13 1 1 7 4 13",
+"saida": "Yes"
+},
+{
+"entrada": "3 2 2 2 2 3 2",
+"saida": "Yes\n"
+},
+{
+"entrada": "4 2 4 5 4 2 4",
+"saida": "Yes\n"
+},
+{
+"entrada": "1 1 10 3 5 4 7",
+"saida": "No\n"
+},
+{
+"entrada": "1 1 2 2 2 2 3",
+"saida": "Yes\n"
+},
+{
+"entrada": "9 9 8 6 5 7 5",
+"saida": "No\n"
+},
+{
+"entrada": "2 5 3 1 4 2 1",
+"saida": "No\n"
+},
+{
+"entrada": "4 3 5 2 3 3 5",
+"saida": "Yes\n"
+},
+{
+"entrada": "4 1 1 5 4 3 2",
+"saida": "No\n"
+}
+]
+},
+{
+"id": "abc395_a",
+"titulo": "Strictly Increasing?",
+"dificuldade": "easy",
+"enunciado": "You are given a positive integer N and a sequence of positive integers A = (A_1,A_2,\\dots,A_N) of length N.\nDetermine whether A is strictly increasing, that is, whether A_i < A_{i+1} holds for every integer i with 1 \\leq i < N.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\nA_1 A_2 \\dots A_N\n\nOutput\n\nIf A is strictly increasing, print Yes; otherwise, print No.\nThe judge is case-insensitive. For example, if the correct answer is Yes, any of yes, YES, and yEs will be accepted.\n\nConstraints\n\n\n- 2 \\leq N \\leq 100\n- 1 \\leq A_i \\leq 1000 \\ (1 \\leq i \\leq N)\n- All input values are integers.\n\nSample Input 1\n\n3\n1 2 5\n\nSample Output 1\n\nYes\n\nA_1 < A_2 and A_2 < A_3, so A is strictly increasing.\n\nSample Input 2\n\n3\n3 9 5\n\nSample Output 2\n\nNo\n\nA_1 < A_2, but A_2 < A_3 does not hold, so A is not strictly increasing.\n\nSample Input 3\n\n10\n1 1 2 3 5 8 13 21 34 55\n\nSample Output 3\n\nNo\n\nA_1 < A_2 does not hold, so A is not strictly increasing.",
+"testes": [
+{
+"entrada": "3\n1 2 5",
+"saida": "Yes"
+},
+{
+"entrada": "3\n3 9 5",
+"saida": "No"
+},
+{
+"entrada": "10\n1 1 2 3 5 8 13 21 34 55",
+"saida": "No"
+},
+{
+"entrada": "100\n13 18 27 40 60 61 79 81 111 133 136 139 141 155 159 167 182 196 212 214 219 226 232 240 241 256 266 267 299 313 317 322 323 325 352 353 362 365 368 394 406 412 452 467 493 501 507 509 511 523 540 553 560 569 584 588 606 611 619 624 631 645 646 669 674 676 677 685 688 713 721 722 744 750 751 756 766 779 784 786 794 801 805 829 836 842 854 869 884 898 901 923 938 940 967 977 982 985 993 1000",
+"saida": "Yes\n"
+},
+{
+"entrada": "10\n1 2 3 4 5 6 7 8 9 10",
+"saida": "Yes\n"
+},
+{
+"entrada": "8\n311 415 498 524 803 850 941 989",
+"saida": "Yes\n"
+},
+{
+"entrada": "3\n328 521 897",
+"saida": "Yes\n"
+},
+{
+"entrada": "6\n398 858 674 257 158 575",
+"saida": "No\n"
+},
+{
+"entrada": "47\n225 10 349 723 986 765 921 326 838 330 37 538 152 896 264 618 803 160 863 389 597 302 736 724 827 482 68 820 87 529 890 938 41 68 231 134 42 308 16 778 865 460 339 883 165 820 153",
+"saida": "No\n"
+},
+{
+"entrada": "50\n1 21 35 68 79 93 187 212 240 261 297 310 341 381 392 398 428 437 494 506 515 518 520 531 543 549 584 588 601 613 615 623 673 695 759 765 773 777 811 814 818 825 846 866 872 886 907 923 928 996",
+"saida": "Yes\n"
+},
+{
+"entrada": "8\n41 104 205 401 479 516 611 717",
+"saida": "Yes\n"
+}
+]
+},
+{
+"id": "abc398_c",
+"titulo": "Uniqueness",
+"dificuldade": "medium",
+"enunciado": "There are N people, labeled 1 to N. Person i has an integer A_i.\nAmong the people who satisfy the condition \"None of the other N-1 people has the same integer as themselves,\" find the one with the greatest integer, and print that person's label.\nIf no person satisfies the condition, report that fact instead.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\ldots A_N\n\nOutput\n\nIf no person satisfies the condition \"None of the other N-1 people has the same integer as themselves,\" print -1.\nOtherwise, among those who satisfy it, print the label of the person whose integer is the largest.\n\nConstraints\n\n\n- 1 \\leq N \\leq 3\\times 10^5\n- 1 \\leq A_i \\leq 10^9\n- All input values are integers.\n\nSample Input 1\n\n9\r\n2 9 9 7 9 2 4 5 8\n\nSample Output 1\n\n9\r\n\nThose who satisfy the condition are the persons labeled 4, 7, 8, and 9.\r\nTheir integers are 7, 4, 5, and 8, respectively, and the person with the largest integer is the person labeled 9.\r\nThus, the answer is 9.\n\nSample Input 2\n\n4\r\n1000000000 1000000000 998244353 998244353\n\nSample Output 2\n\n-1\r\n\nIf no person satisfies the condition, print -1.",
+"testes": [
+{
+"entrada": "9\n2 9 9 7 9 2 4 5 8",
+"saida": "9"
+},
+{
+"entrada": "4\n1000000000 1000000000 998244353 998244353",
+"saida": "-1"
+},
+{
+"entrada": "99\n692499773 372645342 123597713 936156672 165828835 298940264 914011722 19944033 45416710 43661860 220907072 731214720 278817876 599529910 337920760 393949211 609313900 976945261 912076882 45102020 908772045 804377387 753041791 652401769 703689442 530949949 764888202 691643763 969277641 492487110 687346383 467550807 399914350 935670149 577596635 191435625 223170911 403274796 630421214 312496981 9553176 148667020 162159898 291385005 357994530 362399750 847851412 394279580 771482888 100617678 363199584 836892543 666297725 38295508 44241330 289504574 175943922 160434248 626475934 310881390 387520526 423904662 588930532 139200900 315043376 123369088 513318028 784391739 257382448 51814876 330583381 192829906 920236023 561620907 782393528 76088442 324990146 432899575 897175440 352746432 321290937 445303937 116663571 106730297 602186610 975663622 516654817 508958619 361937475 902854019 856711072 872231259 368993096 133492742 514415239 124562709 751184724 534438373 457988819",
+"saida": "18\n"
+},
+{
+"entrada": "14\n43665 31970 95720 42626 92228 8256 25044 74385 29060 31276 18678 71171 58717 11956",
+"saida": "3\n"
+},
+{
+"entrada": "4\n95310 8007 89044 2987",
+"saida": "1\n"
+},
+{
+"entrada": "3\n31381 29242 83546",
+"saida": "3\n"
+},
+{
+"entrada": "7\n11998 48515 15211 4770 79365 2836 25506",
+"saida": "5\n"
+},
+{
+"entrada": "14\n86196 32891 20109 73479 90548 1631 60025 97200 10365 44030 96865 5990 71346 36816",
+"saida": "8\n"
+},
+{
+"entrada": "14\n50495 99347 55126 5307 33937 67014 63692 53076 39756 62469 46931 76466 28632 66151",
+"saida": "2\n"
+},
+{
+"entrada": "2\n41951 66577",
+"saida": "2\n"
+}
+]
+},
+{
+"id": "abc395_b",
+"titulo": "Make Target",
+"dificuldade": "easy",
+"enunciado": "Overview: Create an N \\times N pattern as follows.\n\n###########\n#.........#\n#.#######.#\n#.#.....#.#\n#.#.###.#.#\n#.#.#.#.#.#\n#.#.###.#.#\n#.#.....#.#\n#.#######.#\n#.........#\n###########\n\n\nYou are given a positive integer N.\nConsider an N \\times N grid. Let (i,j) denote the cell at the i-th row from the top and the j-th column from the left. Initially, no cell is colored.\nThen, for i = 1,2,\\dots,N in order, perform the following operation:\n\n- Let j = N + 1 - i.\n- If i \\leq j, fill the rectangular region whose top-left cell is (i,i) and bottom-right cell is (j,j) with black if i is odd, or white if i is even. If some cells are already colored, overwrite their colors.  \n- If i > j, do nothing.\n\nAfter all these operations, it can be proved that there are no uncolored cells. Determine the final color of each cell.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\n\nOutput\n\nPrint N lines. The i-th line should contain a length-N string S_i representing the colors of the i-th row of the grid after all operations, as follows:\n\n- If cell (i,j) is finally colored black, the j-th character of S_i should be #.\n- If cell (i,j) is finally colored white, the j-th character of S_i should be ..\n\nConstraints\n\n\n- 1 \\leq N \\leq 50\n- All input values are integers.\n\nSample Input 1\n\n11\n\nSample Output 1\n\n###########\n#.........#\n#.#######.#\n#.#.....#.#\n#.#.###.#.#\n#.#.#.#.#.#\n#.#.###.#.#\n#.#.....#.#\n#.#######.#\n#.........#\n###########\n\nThis matches the pattern shown in the Overview.\n\nSample Input 2\n\n5\n\nSample Output 2\n\n#####\n#...#\n#.#.#\n#...#\n#####\n\nColors are applied as follows, where ? denotes a cell not yet colored:\n         i=1      i=2      i=3      i=4      i=5\n?????    #####    #####    #####    #####    #####\n?????    #####    #...#    #...#    #...#    #...#\n????? -> ##### -> #...# -> #.#.# -> #.#.# -> #.#.#\n?????    #####    #...#    #...#    #...#    #...#\n?????    #####    #####    #####    #####    #####\n\nSample Input 3\n\n8\n\nSample Output 3\n\n########\n#......#\n#.####.#\n#.#..#.#\n#.#..#.#\n#.####.#\n#......#\n########\n\nSample Input 4\n\n2\n\nSample Output 4\n\n##\n##",
+"testes": [
+{
+"entrada": "11",
+"saida": "###########\n#.........#\n#.#######.#\n#.#.....#.#\n#.#.###.#.#\n#.#.#.#.#.#\n#.#.###.#.#\n#.#.....#.#\n#.#######.#\n#.........#\n###########"
+},
+{
+"entrada": "5",
+"saida": "#####\n#...#\n#.#.#\n#...#\n#####"
+},
+{
+"entrada": "8",
+"saida": "########\n#......#\n#.####.#\n#.#..#.#\n#.#..#.#\n#.####.#\n#......#\n########"
+},
+{
+"entrada": "2",
+"saida": "##\n##"
+},
+{
+"entrada": "18",
+"saida": "##################\n#................#\n#.##############.#\n#.#............#.#\n#.#.##########.#.#\n#.#.#........#.#.#\n#.#.#.######.#.#.#\n#.#.#.#....#.#.#.#\n#.#.#.#.##.#.#.#.#\n#.#.#.#.##.#.#.#.#\n#.#.#.#....#.#.#.#\n#.#.#.######.#.#.#\n#.#.#........#.#.#\n#.#.##########.#.#\n#.#............#.#\n#.##############.#\n#................#\n##################\n"
+},
+{
+"entrada": "4",
+"saida": "####\n#..#\n#..#\n####\n"
+},
+{
+"entrada": "50",
+"saida": "##################################################\n#................................................#\n#.##############################################.#\n#.#............................................#.#\n#.#.##########################################.#.#\n#.#.#........................................#.#.#\n#.#.#.######################################.#.#.#\n#.#.#.#....................................#.#.#.#\n#.#.#.#.##################################.#.#.#.#\n#.#.#.#.#................................#.#.#.#.#\n#.#.#.#.#.##############################.#.#.#.#.#\n#.#.#.#.#.#............................#.#.#.#.#.#\n#.#.#.#.#.#.##########################.#.#.#.#.#.#\n#.#.#.#.#.#.#........................#.#.#.#.#.#.#\n#.#.#.#.#.#.#.######################.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#....................#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.##################.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#................#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.##############.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#............#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.##########.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#........#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.######.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#....#.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#.##.#.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#.##.#.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#....#.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.######.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#........#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.##########.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#............#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.##############.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#................#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.##################.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#....................#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.######################.#.#.#.#.#.#.#\n#.#.#.#.#.#.#........................#.#.#.#.#.#.#\n#.#.#.#.#.#.##########################.#.#.#.#.#.#\n#.#.#.#.#.#............................#.#.#.#.#.#\n#.#.#.#.#.##############################.#.#.#.#.#\n#.#.#.#.#................................#.#.#.#.#\n#.#.#.#.##################################.#.#.#.#\n#.#.#.#....................................#.#.#.#\n#.#.#.######################################.#.#.#\n#.#.#........................................#.#.#\n#.#.##########################################.#.#\n#.#............................................#.#\n#.##############################################.#\n#................................................#\n##################################################\n"
+},
+{
+"entrada": "8",
+"saida": "########\n#......#\n#.####.#\n#.#..#.#\n#.#..#.#\n#.####.#\n#......#\n########\n"
+},
+{
+"entrada": "5",
+"saida": "#####\n#...#\n#.#.#\n#...#\n#####\n"
+},
+{
+"entrada": "49",
+"saida": "#################################################\n#...............................................#\n#.#############################################.#\n#.#...........................................#.#\n#.#.#########################################.#.#\n#.#.#.......................................#.#.#\n#.#.#.#####################################.#.#.#\n#.#.#.#...................................#.#.#.#\n#.#.#.#.#################################.#.#.#.#\n#.#.#.#.#...............................#.#.#.#.#\n#.#.#.#.#.#############################.#.#.#.#.#\n#.#.#.#.#.#...........................#.#.#.#.#.#\n#.#.#.#.#.#.#########################.#.#.#.#.#.#\n#.#.#.#.#.#.#.......................#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#####################.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#...................#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#################.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#...............#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#############.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#...........#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#########.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.......#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#####.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#...#.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#...#.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.#####.#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#.......#.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#.#########.#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#...........#.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#.#############.#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#...............#.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#.#################.#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#...................#.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.#####################.#.#.#.#.#.#.#\n#.#.#.#.#.#.#.......................#.#.#.#.#.#.#\n#.#.#.#.#.#.#########################.#.#.#.#.#.#\n#.#.#.#.#.#...........................#.#.#.#.#.#\n#.#.#.#.#.#############################.#.#.#.#.#\n#.#.#.#.#...............................#.#.#.#.#\n#.#.#.#.#################################.#.#.#.#\n#.#.#.#...................................#.#.#.#\n#.#.#.#####################################.#.#.#\n#.#.#.......................................#.#.#\n#.#.#########################################.#.#\n#.#...........................................#.#\n#.#############################################.#\n#...............................................#\n#################################################\n"
+},
+{
+"entrada": "8",
+"saida": "########\n#......#\n#.####.#\n#.#..#.#\n#.#..#.#\n#.####.#\n#......#\n########\n"
+},
+{
+"entrada": "9",
+"saida": "#########\n#.......#\n#.#####.#\n#.#...#.#\n#.#.#.#.#\n#.#...#.#\n#.#####.#\n#.......#\n#########\n"
+}
+]
+},
+{
+"id": "abc399_c",
+"titulo": "Make it Forest",
+"dificuldade": "medium",
+"enunciado": "You are given a simple undirected graph with N vertices and M edges, where the vertices are labeled 1 to N. The i-th edge connects vertices u_i and v_i.\r\nWhat is the minimum number of edges that need to be deleted from this graph so that the graph becomes a forest?\n\nWhat is a forest?\r\n\r\nA simple undirected graph F is called a forest if and only if F does not contain any cycle.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN M\r\nu_1 v_1\r\nu_2 v_2\r\n\\vdots\r\nu_M v_M\n\nOutput\n\nPrint the answer.\n\nConstraints\n\n\n- 1 \\leq N \\leq 2 \\times 10^5\n- 0 \\leq M \\leq \\min \\left( \\frac{N(N-1)}{2}, 2 \\times 10^5\\right)\n- 1 \\leq u_i < v_i \\leq N\n- The given graph is simple.\n- All input values are integers.\n\nSample Input 1\n\n4 4\r\n1 2\r\n1 3\r\n2 4\r\n3 4\n\nSample Output 1\n\n1\r\n\nFor example, if you delete the first edge, the graph becomes a forest.\n\nSample Input 2\n\n5 0\n\nSample Output 2\n\n0\n\nSample Input 3\n\n10 10\r\n7 9\r\n4 6\r\n6 10\r\n2 5\r\n5 6\r\n5 9\r\n6 8\r\n4 8\r\n1 5\r\n1 4\n\nSample Output 3\n\n2",
+"testes": [
+{
+"entrada": "4 4\n1 2\n1 3\n2 4\n3 4",
+"saida": "1"
+},
+{
+"entrada": "5 0",
+"saida": "0"
+},
+{
+"entrada": "10 10\n7 9\n4 6\n6 10\n2 5\n5 6\n5 9\n6 8\n4 8\n1 5\n1 4",
+"saida": "2"
+},
+{
+"entrada": "3 2\n2 3\n1 3",
+"saida": "0\n"
+},
+{
+"entrada": "2 1\n1 2",
+"saida": "0\n"
+},
+{
+"entrada": "5 6\n2 4\n1 2\n3 4\n1 5\n1 4\n4 5",
+"saida": "2\n"
+},
+{
+"entrada": "10 29\n3 4\n3 7\n4 6\n5 7\n5 10\n8 9\n1 9\n2 8\n7 10\n6 8\n5 6\n3 6\n5 9\n9 10\n2 4\n2 7\n1 5\n2 10\n7 9\n6 7\n6 10\n4 7\n3 5\n3 8\n1 4\n2 9\n1 7\n1 10\n6 9",
+"saida": "20\n"
+},
+{
+"entrada": "6 8\n1 2\n3 4\n1 5\n4 6\n2 6\n1 6\n2 5\n1 3",
+"saida": "3\n"
+},
+{
+"entrada": "3 3\n1 2\n2 3\n1 3",
+"saida": "1\n"
+},
+{
+"entrada": "10 12\n9 10\n2 7\n6 8\n1 8\n3 10\n1 4\n1 7\n5 10\n3 9\n1 10\n4 7\n2 8",
+"saida": "3\n"
+},
+{
+"entrada": "4 5\n2 4\n1 2\n3 4\n2 3\n1 3",
+"saida": "2\n"
+}
+]
+},
+{
+"id": "abc396_a",
+"titulo": "Triple Four",
+"dificuldade": "easy",
+"enunciado": "You are given an integer sequence of length N: A = (A_1,A_2,\\ldots,A_N).\nDetermine whether there is a place in A where the same element appears three or more times in a row.\nMore formally, determine whether there exists an integer i with 1 \\le i \\le N-2 such that A_i = A_{i+1} = A_{i+2}.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\r\nA_1 A_2 \\ldots A_N\n\nOutput\n\nIf there is a place in A where the same element appears three or more times in a row, print Yes. Otherwise, print No.\n\nConstraints\n\n\n- 3 \\le N \\le 100\n- 1 \\le A_i \\le 100\n- All input values are integers.\n\nSample Input 1\n\n5\r\n1 4 4 4 2\n\nSample Output 1\n\nYes\r\n\nWe have A=(1,4,4,4,2). There is a place where 4 appears three times in a row, so print Yes.\n\nSample Input 2\n\n6\r\n2 4 4 2 2 4\n\nSample Output 2\n\nNo\r\n\nWe have A=(2,4,4,2,2,4). There is no place where the same element appears three or more times in a row, so print No.\n\nSample Input 3\n\n8\r\n1 4 2 5 7 7 7 2\n\nSample Output 3\n\nYes\n\nSample Input 4\n\n10\r\n1 2 3 4 5 6 7 8 9 10\n\nSample Output 4\n\nNo\n\nSample Input 5\n\n13\r\n1 1 1 1 1 1 1 1 1 1 1 1 1\n\nSample Output 5\n\nYes",
+"testes": [
+{
+"entrada": "5\n1 4 4 4 2",
+"saida": "Yes"
+},
+{
+"entrada": "6\n2 4 4 2 2 4",
+"saida": "No"
+},
+{
+"entrada": "8\n1 4 2 5 7 7 7 2",
+"saida": "Yes"
+},
+{
+"entrada": "10\n1 2 3 4 5 6 7 8 9 10",
+"saida": "No"
+},
+{
+"entrada": "13\n1 1 1 1 1 1 1 1 1 1 1 1 1",
+"saida": "Yes"
+},
+{
+"entrada": "20\n35 43 44 48 92 12 44 100 80 5 6 35 21 20 75 38 47 51 71 17",
+"saida": "No\n"
+},
+{
+"entrada": "6\n71 62 57 67 34 8",
+"saida": "No\n"
+},
+{
+"entrada": "9\n98 54 6 34 66 63 52 39 62",
+"saida": "No\n"
+},
+{
+"entrada": "9\n91 68 36 67 31 28 87 76 54",
+"saida": "No\n"
+},
+{
+"entrada": "6\n99 8 87 21 21 44",
+"saida": "No\n"
+},
+{
+"entrada": "3\n12 93 52",
+"saida": "No\n"
+},
+{
+"entrada": "7\n16 77 57 86 23 2 61",
+"saida": "No\n"
+},
+{
+"entrada": "3\n1 1 1",
+"saida": "Yes\n"
+}
+]
+},
+{
+"id": "abc400_c",
+"titulo": "2^a b^2",
+"dificuldade": "medium",
+"enunciado": "A positive integer X is called a good integer if and only if it satisfies the following condition:\n\n- There exists a pair of positive integers (a,b) such that X = 2^a \\times b^2.\n\nFor example, 400 is a good integer because 400 = 2^2 \\times 10^2.\nGiven a positive integer N, find the number of good integers between 1 and N, inclusive.\n\nInput\n\nThe input is given from Standard Input in the following format:\nN\n\nOutput\n\nPrint the number of good integers between 1 and N, inclusive.\n\nConstraints\n\n\n- 1 \\leq N \\leq 10^{18}\n- N is an integer.\n\nSample Input 1\n\n20\n\nSample Output 1\n\n5\r\n\nThere are five good integers between 1 and 20: 2, 4, 8, 16, and 18.\r\nThus, print 5.\n\nSample Input 2\n\n400\n\nSample Output 2\n\n24\n\nSample Input 3\n\n1234567890\n\nSample Output 3\n\n42413\r\n\nNote that the input might not fit in a 32-bit integer type.",
+"testes": [
+{
+"entrada": "20",
+"saida": "5"
+},
+{
+"entrada": "400",
+"saida": "24"
+},
+{
+"entrada": "1234567890",
+"saida": "42413"
+},
+{
+"entrada": "42451",
+"saida": "248\n"
+},
+{
+"entrada": "229054",
+"saida": "577\n"
+},
+{
+"entrada": "934974",
+"saida": "1166\n"
+},
+{
+"entrada": "933489",
+"saida": "1166\n"
+},
+{
+"entrada": "295529",
+"saida": "655\n"
+},
+{
+"entrada": "558434",
+"saida": "901\n"
+},
+{
+"entrada": "928134890243137027",
+"saida": "1162923747\n"
+},
+{
+"entrada": "885441",
+"saida": "1135\n"
+}
+]
+},
+{
+"id": "abc396_b",
+"titulo": "Card Pile",
+"dificuldade": "easy",
+"enunciado": "There is a stack of 100 cards, each labeled with the integer 0.\nProcess Q queries. Each query is of one of the following:\n\n- Type 1: Place a card labeled with an integer x on top of the stack.\n- Type 2: Remove the top card of the stack and output the integer written on that removed card. Under the constraints of this problem, the stack always has at least one card.\n\nInput\n\nThe input is given from Standard Input in the following format:\nQ\r\n\\text{query}_1\r\n\\text{query}_2\r\n\\vdots\r\n\\text{query}_Q\r\n\nThe i-th query \\text{query}_i starts with the query type c_i (1 or 2), followed by the integer x if c_i=1.\nThat is, each query is in one of the following two formats:\n1 x\r\n\n2\n\nOutput\n\nLet q be the number of queries with c_i=2. Print q lines.\nThe j-th line (1 \\le j \\le q) should contain the answer to the j-th such query.\n\nConstraints\n\n\n- 1 \\le Q \\le 100\n- 1 \\le x \\le 100\n- There is at least one query of type 2.\n- All input values are integers.\n\nSample Input 1\n\n6\r\n2\r\n1 4\r\n1 3\r\n2\r\n2\r\n2\n\nSample Output 1\n\n0\r\n3\r\n4\r\n0\r\n\nAfter processing each query, the stack is as follows:\n\n- Remove the top card of the stack. The integer on the removed card is 0, so output 0.\n- The stack then has 99 cards labeled with 0.\n\n\n- Add a card labeled 4 on top.\n- The stack then has 1 card labeled 4, and 99 cards labeled 0, from top to bottom.\n\n\n- Add a card labeled 3 on top.\n- The stack then has 1 card labeled 3, 1 card labeled 4, and 99 cards labeled 0, from top to bottom.\n\n\n- Remove the top card. The integer on that card is 3, so output 3.\n- The stack then has 1 card labeled 4, and 99 cards labeled 0, from top to bottom.\n\n\n- Remove the top card. The integer on that card is 4, so output 4.\n- The stack then has 99 cards labeled 0.\n\n\n- Remove the top card. The integer on that card is 0, so output 0.\n- The stack then has 98 cards labeled 0.\n\nSample Input 2\n\n5\r\n2\r\n2\r\n2\r\n2\r\n2\n\nSample Output 2\n\n0\r\n0\r\n0\r\n0\r\n0",
+"testes": [
+{
+"entrada": "6\n2\n1 4\n1 3\n2\n2\n2",
+"saida": "0\n3\n4\n0"
+},
+{
+"entrada": "5\n2\n2\n2\n2\n2",
+"saida": "0\n0\n0\n0\n0"
+},
+{
+"entrada": "96\n2\n2\n1 53\n1 98\n2\n1 28\n1 13\n2\n1 73\n2\n2\n1 96\n1 19\n2\n1 34\n1 20\n2\n2\n1 50\n1 66\n1 31\n2\n1 23\n1 51\n1 35\n1 87\n1 76\n2\n1 64\n1 50\n1 47\n2\n2\n1 42\n2\n1 5\n1 98\n1 93\n1 1\n2\n2\n1 99\n2\n2\n1 60\n2\n2\n2\n1 47\n2\n2\n2\n1 87\n1 84\n1 29\n2\n2\n2\n2\n2\n1 2\n1 15\n2\n2\n1 68\n1 78\n1 67\n1 45\n1 18\n1 41\n1 98\n2\n1 39\n1 10\n1 35\n2\n1 93\n2\n1 79\n2\n2\n2\n2\n2\n2\n2\n2\n1 36\n2\n2\n2\n1 52\n1 18\n1 99\n1 51\n2",
+"saida": "0\n0\n98\n13\n73\n28\n19\n20\n34\n31\n76\n47\n50\n42\n1\n93\n99\n98\n60\n5\n64\n47\n87\n35\n29\n84\n87\n51\n23\n15\n2\n98\n35\n93\n79\n10\n39\n41\n18\n45\n67\n78\n36\n68\n66\n51\n"
+},
+{
+"entrada": "10\n1 70\n2\n2\n1 75\n1 86\n1 29\n1 56\n2\n2\n2",
+"saida": "70\n0\n56\n29\n86\n"
+},
+{
+"entrada": "11\n1 86\n2\n1 19\n1 29\n2\n2\n2\n1 3\n1 49\n2\n1 91",
+"saida": "86\n29\n19\n0\n49\n"
+},
+{
+"entrada": "13\n1 83\n1 19\n1 52\n1 76\n2\n2\n1 20\n1 2\n2\n1 75\n1 6\n2\n2",
+"saida": "76\n52\n2\n6\n75\n"
+},
+{
+"entrada": "3\n1 69\n2\n1 90",
+"saida": "69\n"
+},
+{
+"entrada": "14\n1 70\n1 48\n2\n1 95\n1 91\n1 77\n2\n1 19\n1 97\n2\n2\n1 42\n2\n1 8",
+"saida": "48\n77\n97\n19\n42\n"
+},
+{
+"entrada": "100\n1 50\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2\n2",
+"saida": "50\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n0\n"
+},
+{
+"entrada": "12\n2\n2\n2\n1 25\n2\n2\n1 10\n2\n1 16\n2\n1 10\n2",
+"saida": "0\n0\n0\n25\n0\n10\n16\n10\n"
+}
+]
+},
+{
+"id": "abc400_d",
+"titulo": "Takahashi the Wall Breaker",
+"dificuldade": "medium",
+"enunciado": "Takahashi is about to go buy eel at a fish shop.\nThe town where he lives is divided into a grid of H rows and W columns. Each cell is either a road or a wall.\r\nLet us denote the cell at the i-th row from the top (1\\leq i \\leq H) and the j-th column from the left (1\\leq j \\leq W) as cell (i,j).\r\nInformation about each cell is given by H strings S_1,S_2,\\ldots,S_H, each of length W. Specifically, if the j-th character of S_i (1\\leq i \\leq H,1\\leq j\\leq W) is ., cell (i,j) is a road; if it is #, cell (i,j) is a wall.\nHe can repeatedly perform the following two types of actions in any order:\n\n- Move to an adjacent cell (up, down, left, or right) that is within the town and is a road.\n- Choose one of the four directions (up, down, left, or right) and perform a front kick in that direction.\r\n  When he performs a front kick, for each of the cells at most 2 steps away in that direction from the cell he is currently in, if that cell is a wall, it becomes a road.\r\n  If some of the cells at most 2 steps away are outside the town, a front kick can still be performed, but anything outside the town does not change.\n\nHe starts in cell (A,B), and he wants to move to the fish shop in cell (C,D).\r\nIt is guaranteed that both the cell where he starts and the cell with the fish shop are roads.\r\nFind the minimum number of front kicks he needs in order to reach the fish shop.\n\nInput\n\nThe input is given from Standard Input in the following format:\nH W\r\nS_1\r\nS_2\r\n\\vdots\r\nS_H\r\nA B C D\n\nOutput\n\nPrint the minimum number of front kicks needed for Takahashi to reach the fish shop.\n\nConstraints\n\n\n- 1\\leq H\\leq 1000\n- 1\\leq W\\leq 1000\n- Each S_i is a string of length W consisting of . and #.\n- 1\\leq A,C\\leq H\n- 1\\leq B,D\\leq W\n- (A,B)\\neq (C,D)\n- H, W, A, B, C, and D are integers.\n- The cell where Takahashi starts and the cell with the fish shop are roads.\n\nSample Input 1\n\n10 10\r\n..........\r\n#########.\r\n#.......#.\r\n#..####.#.\r\n##....#.#.\r\n#####.#.#.\r\n.##.#.#.#.\r\n###.#.#.#.\r\n###.#.#.#.\r\n#.....#...\r\n1 1 7 1\n\nSample Output 1\n\n1\r\n\nTakahashi starts in cell (1,1).\r\nBy repeatedly moving to adjacent road cells, he can reach cell (7,4).\r\nIf he performs a front kick to the left from cell (7,4), cells (7,3) and (7,2) turn from walls to roads.\r\nThen, by continuing to move through road cells (including those that have become roads), he can reach the fish shop in cell (7,1).\nIn this case, the number of front kicks performed is 1, and it is impossible to reach the fish shop without performing any front kicks, so print 1.\n\nSample Input 2\n\n2 2\r\n.#\r\n#.\r\n1 1 2 2\n\nSample Output 2\n\n1\r\n\nTakahashi starts in cell (1,1).\r\nWhen he performs a front kick to the right, cell (1,2) turns from a wall to a road.\r\nThe cell two steps to the right of (1,1) is outside the town, so it does not change.\r\nThen, he can move to cell (1,2) and then to the fish shop in cell (2,2).\nIn this case, the number of front kicks performed is 1, and it is impossible to reach the fish shop without performing any front kicks, so print 1.\n\nSample Input 3\n\n1 3\r\n.#.\r\n1 1 1 3\n\nSample Output 3\n\n1\r\n\nWhen performing a front kick, it is fine if the fish shop’s cell is within the cells that could be turned into a road. Specifically, the fish shop’s cell is a road from the beginning, so it remains unchanged; particularly, the shop is not destroyed by the front kick.\n\nSample Input 4\n\n20 20\r\n####################\r\n##...##....###...###\r\n#.....#.....#.....##\r\n#..#..#..#..#..#..##\r\n#..#..#....##..#####\r\n#.....#.....#..#####\r\n#.....#..#..#..#..##\r\n#..#..#.....#.....##\r\n#..#..#....###...###\r\n####################\r\n####################\r\n##..#..##...###...##\r\n##..#..#.....#.....#\r\n##..#..#..#..#..#..#\r\n##..#..#..#..#..#..#\r\n##.....#..#..#..#..#\r\n###....#..#..#..#..#\r\n#####..#.....#.....#\r\n#####..##...###...##\r\n####################\r\n3 3 18 18\n\nSample Output 4\n\n3",
+"testes": [
+{
+"entrada": "10 10\n..........\n#########.\n#.......#.\n#..####.#.\n##....#.#.\n#####.#.#.\n.##.#.#.#.\n###.#.#.#.\n###.#.#.#.\n#.....#...\n1 1 7 1",
+"saida": "1"
+},
+{
+"entrada": "2 2\n.#\n#.\n1 1 2 2",
+"saida": "1"
+},
+{
+"entrada": "1 3\n.#.\n1 1 1 3",
+"saida": "1"
+},
+{
+"entrada": "20 20\n####################\n##...##....###...###\n#.....#.....#.....##\n#..#..#..#..#..#..##\n#..#..#....##..#####\n#.....#.....#..#####\n#.....#..#..#..#..##\n#..#..#.....#.....##\n#..#..#....###...###\n####################\n####################\n##..#..##...###...##\n##..#..#.....#.....#\n##..#..#..#..#..#..#\n##..#..#..#..#..#..#\n##.....#..#..#..#..#\n###....#..#..#..#..#\n#####..#.....#.....#\n#####..##...###...##\n####################\n3 3 18 18",
+"saida": "3"
+},
+{
+"entrada": "2 2\n..\n..\n2 2 2 1",
+"saida": "0\n"
+},
+{
+"entrada": "8 5\n....#\n...#.\n.##.#\n###.#\n##...\n###.#\n.#..#\n.##..\n4 4 2 5",
+"saida": "1\n"
+},
+{
+"entrada": "6 4\n..##\n...#\n##..\n.#..\n..#.\n...#\n4 1 1 1",
+"saida": "1\n"
+},
+{
+"entrada": "2 5\n..#..\n..#.#\n1 5 1 2",
+"saida": "1\n"
+},
+{
+"entrada": "38 24\n.#####.#.#.###.#..#...#.\n...####.#..#######.#.##.\n#.##......#.#..#..#####.\n...#.#......##..##.###..\n##..###.#.##..#..#...#..\n#####...##..#.#####.####\n.##..####...#..###..###.\n#.####...##....#........\n.##..#..#....#.#...####.\n.#.#.....#...###.##.###.\n..##.....#.#####.#..##..\n.##.#####..##.#..#.#...#\n..#..#.########..#.#....\n#..#..###.##.#.##....###\n.#.......#....#####.#.#.\n.##.#.###..#.##.#.#....#\n..###.#.#.#..#.#...#..#.\n.......#.....#..###...#.\n.#..####..##...#.#...#.#\n.####.###.##.###...###.#\n.......##..##.#..#.#.#.#\n....####..#.##.#..#.#...\n######..##.######.#.#..#\n#.##.#.#...#.....###..##\n####.##..##.####...##.#.\n#.#..####.####.###.#####\n..##.#####.#.#..###...##\n.##...##.##..#.......#..\n...#..##...#.##.##.##.#.\n####..####..###.#..#.##.\n#..#.....###.#.#..###.##\n##.###.#.####.#..#.#...#\n#.##.##....##...##.#..##\n#.#..##.#.#.#.##...#####\n###..#..##....#####.#...\n..#.###.#...##..#.#.####\n#...#....#....#..#...#..\n##.#.#..#####.#.#.....##\n16 23 5 10",
+"saida": "2\n"
+},
+{
+"entrada": "5 3\n##.\n#.#\n.#.\n..#\n#..\n3 3 4 2",
+"saida": "1\n"
+},
+{
+"entrada": "4 4\n####\n#..#\n#..#\n###.\n2 2 4 4",
+"saida": "1\n"
+},
+{
+"entrada": "20 34\n...##..#.###.#..##.###...#..#..#..\n##.....#..#.#.#...#...#.#...###.#.\n..#.#.#..##..##..#######.##...####\n.####.##.###...#.#...###########..\n#..##.....#..####.##.#.#....#.#...\n#..#.....#.##.##.####.#..#....####\n.###..###..##..#......##..##.....#\n###..#####.#..##.#.#..###.##...#.#\n##..#.#...##..#.#....#.##..#.....#\n...#..##...####....###.##.###.###.\n######....#.....###.#..##...#.#..#\n.#....#.###....##.##.####.#.#..##.\n##.....#..#..######.....####.####.\n..#...#...#.#.##....#####.##.##...\n..#.#.##.#...####.########..####..\n#####.#.##.####...#.#.####.#.#..##\n.#...##############.###...#...#.#.\n#.##....####...#.##..##..##.##..#.\n..##..###..#..#.##.#.####.#..#..##\n#.....##...##...##....######...#..\n1 33 9 27",
+"saida": "2\n"
+}
+]
+}
+]
+}

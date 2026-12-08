@@ -293,22 +293,33 @@ _IMPORTS_OK = {"math", "re", "collections", "itertools", "typing", "heapq", "fun
 _NOMES_PROIBIDOS = {"open", "exec", "eval", "compile", "__import__", "input", "breakpoint", "exit", "quit", "globals", "setattr", "delattr"}
 
 
-def bloqueado(codigo: str) -> Optional[str]:
-    """Análise estática: não é um sandbox de verdade, só impede o óbvio (rede, disco, processos)."""
+# programa de entrada/saída padrão (LiveCodeBench): pode ler o stdin, e do `sys` só o que serve para isso
+_SYS_OK = {"stdin", "stdout", "setrecursionlimit", "maxsize", "exit"}
+
+
+def bloqueado(codigo: str, stdin: bool = False) -> Optional[str]:
+    """Análise estática: não é um sandbox de verdade, só impede o óbvio (rede, disco, processos).
+    `stdin=True` libera `input()` e `sys.stdin/stdout` (problemas de entrada/saída padrão)."""
     try:
         arvore = ast.parse(codigo)
     except SyntaxError as e:
         return f"sintaxe: {e.msg}"
+    imports_ok = _IMPORTS_OK | ({"sys"} if stdin else set())
+    proibidos = _NOMES_PROIBIDOS - ({"input", "exit"} if stdin else set())
     for no in ast.walk(arvore):
         if isinstance(no, ast.Import):
             for a in no.names:
-                if a.name.split(".")[0] not in _IMPORTS_OK:
+                if a.name.split(".")[0] not in imports_ok:
                     return f"import proibido: {a.name}"
         elif isinstance(no, ast.ImportFrom):
-            if (no.module or "").split(".")[0] not in _IMPORTS_OK:
+            if (no.module or "").split(".")[0] not in imports_ok:
                 return f"import proibido: {no.module}"
-        elif isinstance(no, ast.Name) and no.id in _NOMES_PROIBIDOS:
+            if no.module == "sys" and any(a.name not in _SYS_OK for a in no.names):
+                return "import proibido: sys.*"
+        elif isinstance(no, ast.Name) and no.id in proibidos:
             return f"nome proibido: {no.id}"
+        elif stdin and isinstance(no, ast.Attribute) and isinstance(no.value, ast.Name) and no.value.id == "sys" and no.attr not in _SYS_OK:
+            return f"atributo proibido: sys.{no.attr}"
         elif isinstance(no, ast.Attribute) and no.attr.startswith("__") and no.attr not in ("__name__", "__init__", "__len__", "__iter__", "__next__", "__eq__", "__lt__", "__repr__", "__str__"):
             return f"atributo proibido: {no.attr}"
     return None
@@ -420,3 +431,47 @@ def visao_leve(item: dict, texto: str) -> Tuple[bool, str]:
         return False, t[:40]
     chave = min(achados)[1]
     return chave == esp, chave
+
+
+# ------------------------------------------------------------------ LiveCodeBench (programa com entrada/saída padrão)
+
+def _mesma_saida(obtida: str, esperada: str) -> bool:
+    """Compara por tokens (espaços e quebras de linha não importam, como no juiz do AtCoder); números com ponto, com tolerância."""
+    a, b = obtida.split(), esperada.split()
+    if len(a) != len(b):
+        return False
+    for x, y in zip(a, b):
+        if x == y:
+            continue
+        if "." not in x + y:
+            return False
+        try:
+            if abs(float(x) - float(y)) > 1e-6 * max(1.0, abs(float(y))):
+                return False
+        except ValueError:
+            return False
+    return True
+
+
+def lcb(item: dict, texto: str, timeout: float = 6.0) -> Tuple[bool, str]:
+    codigo = extrair_codigo(texto)
+    if not codigo.strip():
+        return False, "sem código"
+    motivo = bloqueado(codigo, stdin=True)
+    if motivo:
+        return False, f"bloqueado ({motivo})"
+    with tempfile.TemporaryDirectory(prefix="li-lcb-") as pasta:
+        arq = Path(pasta) / "p.py"
+        arq.write_text(codigo, encoding="utf-8")
+        env = {"PATH": os.environ.get("PATH", ""), "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""), "PYTHONIOENCODING": "utf-8"}
+        for i, t in enumerate(item["testes"], 1):
+            try:
+                r = subprocess.run([sys.executable, "-I", str(arq)], cwd=pasta, env=env, input=t["entrada"], capture_output=True,
+                                   text=True, timeout=timeout, creationflags=SEM_JANELA)
+            except subprocess.TimeoutExpired:
+                return False, f"teste {i}: tempo esgotado"
+            if r.returncode != 0:
+                return False, f"teste {i}: " + ((r.stderr.strip().splitlines() or ["erro"])[-1][:140])
+            if not _mesma_saida(r.stdout, t["saida"]):
+                return False, f"teste {i}: saída diferente"
+    return True, f"ok ({len(item['testes'])} testes)"

@@ -88,7 +88,9 @@ class TestRunner(unittest.TestCase):
 
     def test_suite_que_estoura_nao_come_o_tempo_da_outra(self):
         res = self._rodar()["m"]
-        orc = orcamento.da_suite("gsm8k", 40, 100.0)
+        from li.bench import amostras
+        n_gsm, n_mmlu = amostras.NIVEIS["padrao"]["gsm8k"], amostras.NIVEIS["padrao"]["mmlu_pt"]
+        orc = orcamento.da_suite("gsm8k", n_gsm, 100.0)
         self.assertGreater(res["sem_tempo"], 0)
         rows = [json.loads(x) for x in config.RESULTADOS.read_text("utf-8").splitlines()]
         gsm = [r for r in rows if r["suite"] == "gsm8k"]
@@ -100,7 +102,7 @@ class TestRunner(unittest.TestCase):
         self.assertTrue(all(not r["valido"] for r in gsm if r.get("falha") == "sem_tempo"))
         # a suíte seguinte começa com orçamento próprio: estoura também, mas pergunta os seus primeiros itens
         self.assertGreater(sum(1 for r in mmlu if r.get("falha") != "sem_tempo"), 0)
-        self.assertEqual(res["feitos"] + res["sem_tempo"], 88)
+        self.assertEqual(res["feitos"] + res["sem_tempo"], n_gsm + n_mmlu)
 
     def test_sem_tempo_volta_na_proxima_rodada_e_sai_do_resumo(self):
         self._rodar()

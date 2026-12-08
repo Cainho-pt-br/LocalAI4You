@@ -264,6 +264,18 @@ def cmd_amostras(a):
     return 0
 
 
+def cmd_discriminacao(a):
+    """Quais itens separam modelos (e quais estão saturados ou suspeitos), a partir das medições desta máquina."""
+    import json as _json
+    from .bench import discriminacao
+    an = discriminacao.analisar(min_modelos=a.min_modelos, todas_reguas=a.todas_reguas)
+    print(discriminacao.relatorio(an))
+    if a.json:
+        Path(a.json).write_text(_json.dumps(an, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"\nDetalhe por item gravado em {a.json}")
+    return 0
+
+
 def registrar(sp):
     r = sp.add_parser("radar", help="varre Ollama e Hugging Face em busca de modelos novos")
     r.add_argument("--forcar", action="store_true", help="ignora o cache")
@@ -309,6 +321,11 @@ def registrar(sp):
     am = sp.add_parser("amostras", help="lista as amostras congeladas do benchmark (hash) ou refaz uma pela rede (desenvolvimento)")
     am.add_argument("--reconstruir", metavar="SUITE", help="refaz a amostra desta suíte a partir dos conjuntos públicos")
     am.set_defaults(f=cmd_amostras)
+    di = sp.add_parser("discriminacao", help="mostra quais itens do benchmark separam modelos e quais estão saturados")
+    di.add_argument("--min-modelos", type=int, default=4, help="só itens medidos em pelo menos N modelos (padrão 4)")
+    di.add_argument("--json", metavar="ARQ", help="grava o detalhe por item neste arquivo")
+    di.add_argument("--todas-reguas", action="store_true", help="inclui medições de réguas anteriores (bom para achar itens saturados)")
+    di.set_defaults(f=cmd_discriminacao)
     ca = sp.add_parser("calculadora", help="exporta a calculadora de hardware como um arquivo HTML único para compartilhar")
     ca.add_argument("--saida", help="caminho do .html (padrão: relatorios/calculadora-de-hardware-AAAA-MM-DD.html)")
     ca.add_argument("--com-parque", action="store_true", help="inclui as máquinas do parque como perfis prontos (padrão: não, para compartilhar)")

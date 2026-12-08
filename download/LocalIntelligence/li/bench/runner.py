@@ -52,11 +52,18 @@ def gate_gpu(oll: Ollama, modelo: str, ctx_lista: List[int]) -> dict:
     """Carrega o modelo no menor risco: tenta cada contexto até o modelo ficar 100% na GPU (size_vram ≥ size)."""
     gpu = _tem_gpu_nvidia()
     ultimo = {}
-    for ctx in ctx_lista:
+    for i, ctx in enumerate(ctx_lista):
         oll.descarregar(modelo)
         time.sleep(0.5)
         try:
-            oll.chat(modelo, [{"role": "user", "content": "Retorne apenas OK."}], ctx=ctx, max_tokens=8, think=False, keep_alive="10m", timeout=900)
+            try:
+                oll.chat(modelo, [{"role": "user", "content": "Retorne apenas OK."}], ctx=ctx, max_tokens=8, think=False, keep_alive="10m", timeout=900)
+            except ErroOllama as e:
+                # 1ª carga com o contexto maior às vezes volta HTTP 500/tempo só pela demora do Ollama: tenta de novo uma vez
+                # antes de cair para um contexto menor (que mudaria a condição da medição)
+                if i or getattr(e, "tipo", "") not in ("http", "tempo") or (getattr(oll, "cancelar", None) is not None and oll.cancelar.is_set()):
+                    raise
+                oll.chat(modelo, [{"role": "user", "content": "Retorne apenas OK."}], ctx=ctx, max_tokens=8, think=False, keep_alive="10m", timeout=900)
             # segunda chamada: a 1ª inclui compilação de kernels; aqui o ps já reflete o estado estável
             oll.chat(modelo, [{"role": "user", "content": "Retorne apenas OK."}], ctx=ctx, max_tokens=8, think=False, keep_alive="10m", timeout=900)
         except ErroOllama as e:
