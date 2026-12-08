@@ -276,6 +276,35 @@ def cmd_discriminacao(a):
     return 0
 
 
+def cmd_publico(a):
+    """Notas públicas (Artificial Analysis): busca com a chave do usuário e mostra o casamento local→AA."""
+    from . import publico
+    if a.atualizar:
+        r = publico.buscar(forcar=True)
+        if not r.get("ok"):
+            print("Não atualizou:", r.get("erro"))
+            if r.get("erro") == "sem_chave":
+                print(f"Cadastre a sua chave grátis (artificialanalysis.ai) na variável AA_API_KEY ou em {r['onde_chave']}")
+    est = publico.estado()
+    print(f"Fonte: {est['fonte']} ({est['fonte_url']}) · coletado: {est['coletado'] or '—'} · índice {est['indice_versao'] or '—'} · plano: {est['plano'] or '—'}")
+    try:
+        oll = Ollama()
+        ids = [m["id"] for m in decide.modelos_do_boss(oll)] if oll.no_ar() else []
+    except Exception:
+        ids = []
+    ids += a.modelos or []
+    snap = publico.snapshot()
+    if not snap:
+        print("Sem notas públicas salvas.")
+        return 0
+    mods = publico._preparar(snap)
+    for mid in ids:
+        c = publico.casar(mid, mods)
+        vals = ", ".join(f"{x.get('variante') or 'padrão'}: {x.get('indice') if x.get('indice') is not None else 'não publicado'}" for x in c["aa"])
+        print(f"  {mid:40} → {c['base'] or 'sem nota pública'} ({c['motivo']}){' · ' + vals if vals else ''}")
+    return 0
+
+
 def registrar(sp):
     r = sp.add_parser("radar", help="varre Ollama e Hugging Face em busca de modelos novos")
     r.add_argument("--forcar", action="store_true", help="ignora o cache")
@@ -326,6 +355,10 @@ def registrar(sp):
     di.add_argument("--json", metavar="ARQ", help="grava o detalhe por item neste arquivo")
     di.add_argument("--todas-reguas", action="store_true", help="inclui medições de réguas anteriores (bom para achar itens saturados)")
     di.set_defaults(f=cmd_discriminacao)
+    pb = sp.add_parser("publico", help="notas públicas da Artificial Analysis (com a sua chave) e o casamento com os seus modelos")
+    pb.add_argument("--atualizar", action="store_true", help="busca agora na API (1–3 pedidos)")
+    pb.add_argument("modelos", nargs="*", help="ids extras para testar o casamento de nomes")
+    pb.set_defaults(f=cmd_publico)
     ca = sp.add_parser("calculadora", help="exporta a calculadora de hardware como um arquivo HTML único para compartilhar")
     ca.add_argument("--saida", help="caminho do .html (padrão: relatorios/calculadora-de-hardware-AAAA-MM-DD.html)")
     ca.add_argument("--com-parque", action="store_true", help="inclui as máquinas do parque como perfis prontos (padrão: não, para compartilhar)")

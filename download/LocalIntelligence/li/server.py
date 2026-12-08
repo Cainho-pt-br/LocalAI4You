@@ -277,6 +277,20 @@ def r_modelo(q, mid):
             "sonda": sonda.da_sonda(mid, digest), "caps": (m or {}).get("caps")}
 
 
+def r_publico(q):
+    from . import publico
+    inst = decide.modelos_do_boss(_oll()) if _oll().no_ar() else []
+    locais = [{"id": m["id"], "raciocinio": decide.raciocinio_local(m)} for m in inst]
+    return publico.comparar(q.get("local", [None])[0] or None, q.get("nuvem", [None])[0] or None, locais)
+
+
+def p_publico_atualizar(b):
+    from . import publico
+    r = publico.buscar(forcar=bool(b.get("forcar")))
+    _invalidar()
+    return r
+
+
 def r_historico(q):
     return ler_json(config.ESTADO / "historico_v1.json", {}) or {}
 
@@ -284,7 +298,7 @@ def r_historico(q):
 GET_ROTAS = {"/api/historico": r_historico, "/api/saude": r_saude, "/api/mesa": r_mesa, "/api/radar": r_radar, "/api/radar/info": r_radar_info, "/api/parque": r_parque,
              "/api/jobs": r_jobs, "/api/comparar": r_comparar, "/api/offline": r_offline, "/api/relatorio": r_relatorio,
              "/api/config": r_config, "/api/plano": r_plano, "/api/amostras": r_amostras, "/api/quants": r_quants,
-             "/api/calc/dados": r_calc_dados, "/api/aposentados": r_aposentados, "/api/lab/plano": r_lab_plano}
+             "/api/calc/dados": r_calc_dados, "/api/aposentados": r_aposentados, "/api/lab/plano": r_lab_plano, "/api/publico": r_publico}
 
 
 # ------------------------------------------------------------------ rotas POST
@@ -644,7 +658,8 @@ POST_ROTAS = {"/api/encerrar": p_encerrar, "/api/instalacao-antiga/remover": p_r
               "/api/baixar": p_baixar, "/api/atualizar": p_atualizar, "/api/promover": p_promover, "/api/veredito": p_veredito, "/api/remover": p_remover,
               "/api/offline/exportar": p_exportar, "/api/offline/verificar": p_verificar, "/api/cancelar": p_cancelar,
               "/api/config": p_config, "/api/relatorio/gerar": p_relatorio, "/api/radar/importar": p_radar_importar,
-              "/api/maquinas/registrar": p_maq_registrar, "/api/maquinas/remover": p_maq_remover, "/api/maquinas/sincronizar-radar": p_maq_sincronizar}
+              "/api/maquinas/registrar": p_maq_registrar, "/api/maquinas/remover": p_maq_remover, "/api/maquinas/sincronizar-radar": p_maq_sincronizar,
+              "/api/publico/atualizar": p_publico_atualizar}
 
 
 # ------------------------------------------------------------------ HTTP

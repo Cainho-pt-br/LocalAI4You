@@ -148,6 +148,8 @@ function pDecidir() {
        h('div', { id: 'sec-substituir' }, titulo('2. Sugestões de Aposentadoria e Substituição', 'Modelos que empatam ou perdem em nota para outro já instalado, mas são mais lentos ou ocupam mais VRAM/disco.')),
       h('div', { class: 'grade g2' }, dispAtivos.map(d => cartaoSubstituicao(d, m, papeisNota)))
     ] : null,
+    h('div', { id: 'sec-fronteira' }, titulo('Sua IA × IA de fronteira (nota pública)', 'Compare o modelo do seu PC com modelos de nuvem (Claude, GPT, Gemini…) nos testes públicos da Artificial Analysis.')),
+    cartaoFronteira(),
     dispMantidos.length ? h('details', { class: 'dica-clean', style: 'margin-top:14px' },
       h('summary', {}, `✓ Você escolheu manter ${dispMantidos.length} modelo(s) que você quis guardar (${dispMantidos.map(d => nomeAmigavelModelo(d.modelo)).join(', ')})`),
       h('div', { class: 'linha', style: 'justify-content:flex-start;gap:8px;margin-top:8px;flex-wrap:wrap' },
@@ -202,7 +204,111 @@ function cartaoSubstituicao(d, m, papeisNota) {
         h('b', {}, '👑 ' + nomeSub, qSub ? ` (${qSub})` : ''),
         h('span', {}, `${mediaSub != null ? fmtN(mediaSub, 1) + ' pts' : '—'} · ${tpsSub ? fmtN(tpsSub, 0) + ' tok/s' : '—'} · ${fmtGB(modSub.bytes)}`))) : null,
     h('p', { class: 'sub', style: 'font-size:.81rem;margin:6px 0 0;line-height:1.45' },
-      d.motivo.replaceAll(d.substituto || '__none__', nomeSub || '')));
+      d.motivo.replaceAll(d.substituto || '__none__', nomeSub || '')),
+    seloSegundaFonte(d.segunda_fonte));
+}
+
+// Regra de decisão: só recomendar apagar/trocar quando ≥2 fontes concordam (régua local + nota pública, ou duas rodadas).
+function seloSegundaFonte(sf) {
+  if (!sf) return null;
+  const [txt, cor] = sf.concorda === true ? ['✓ 2 fontes concordam', 'ok'] : sf.concorda === false ? ['✗ fontes discordam', 'bad'] : ['⚠ 1 fonte só', 'warn'];
+  return h('div', { class: 'linha', style: 'justify-content:flex-start;gap:6px;margin-top:8px;flex-wrap:wrap' },
+    chip(txt, cor), h('span', { class: 'sub', style: 'font-size:.76rem' }, sf.texto));
+}
+
+// ---------------------------------------------------------------- nota pública (Artificial Analysis)
+// Números só da API oficial com a chave do próprio usuário (os termos da AA proíbem raspar o site e redistribuir).
+// Nunca misturar com a régua local no mesmo gráfico; "não publicado" nunca vira 0.
+const LS_FRONTEIRA = 'li.fronteira.escolha';
+function cartaoFronteira() {
+  const caixa = h('div', { class: 'cartao fronteira' }, h('div', { class: 'sub' }, 'Carregando notas públicas…'));
+  let escolha = {};
+  try { escolha = JSON.parse(localStorage.getItem(LS_FRONTEIRA) || '{}') || {}; } catch (e) { escolha = {}; }
+
+  async function carregar() {
+    let r;
+    try {
+      r = await api(`/api/publico?local=${encodeURIComponent(escolha.local || '')}&nuvem=${encodeURIComponent(escolha.nuvem || '')}`);
+    } catch (e) { caixa.replaceChildren(h('div', { class: 'aviso-caixa' }, 'Notas públicas indisponíveis: ' + e.message)); return; }
+    desenhar(r);
+  }
+  async function atualizar(bt) {
+    bt.disabled = true; bt.textContent = 'Buscando…';
+    try {
+      const r = await api('/api/publico/atualizar', { forcar: true });
+      if (!r.ok) toast(r.erro === 'sem_chave' ? 'Cadastre a sua chave primeiro (veja as instruções no cartão).' : 'Não atualizou: ' + r.erro, 8000);
+      else toast('Notas públicas atualizadas.');
+    } catch (e) { toast(e.message, 8000); }
+    await carregar();
+  }
+  function credito(est) {
+    return h('div', { class: 'sub fronteira-fonte' }, 'Fonte: ',
+      h('a', { href: est.fonte_url, target: '_blank', rel: 'noopener' }, est.fonte),
+      est.coletado ? ` · coletado em ${est.coletado}` : '', est.indice_versao ? ` · índice ${est.indice_versao}` : '',
+      est.plano ? ` · plano ${est.plano}` : '', est.origem === 'arquivo do usuário' ? ' · snapshot seu' : '');
+  }
+  function semDados(est) {
+    return [
+      h('p', {}, h('b', {}, 'Ainda sem notas públicas neste PC. '),
+        'A Artificial Analysis publica notas de modelos de nuvem e abertos. O app busca essas notas pela API oficial, com uma chave grátis ',
+        h('b', {}, 'sua'), ' (o app nunca pede senha nem cria conta por você).'),
+      h('ol', { class: 'sub fronteira-passos' },
+        h('li', {}, 'Crie a chave grátis em ', h('a', { href: 'https://artificialanalysis.ai/data-api', target: '_blank', rel: 'noopener' }, 'artificialanalysis.ai/data-api'), '.'),
+        h('li', {}, 'Cole a chave sozinha neste arquivo de texto: ', h('code', {}, est.onde_chave), ' (ou na variável de ambiente ', h('code', {}, est.variavel_chave), ').'),
+        h('li', {}, 'Clique em “Buscar notas públicas”. A busca se repete no máximo 1 vez por semana.')),
+      h('p', { class: 'sub' }, 'Sem chave? Se você tiver um snapshot no mesmo formato, salve em ', h('code', {}, est.snapshot_usuario), '.'),
+      h('button', { class: 'btn primario', onclick: ev => atualizar(ev.target), disabled: !est.tem_chave, title: est.tem_chave ? '' : 'Cadastre a chave primeiro' }, '⇣ Buscar notas públicas')];
+  }
+  function barras(met, nomeN, nomeL) {
+    const max = Math.max(100, met.nuvem || 0, met.local || 0);
+    const linha = (rot, v, cls) => h('div', { class: 'fronteira-linha ' + cls },
+      h('span', { class: 'fronteira-rot' }, rot),
+      h('span', { class: 'fronteira-trilho' }, v != null ? h('i', { style: `width:${Math.max(1.5, 100 * v / max)}%` }) : null),
+      h('b', { class: 'fronteira-val' }, v != null ? fmtN(v, 1) : 'não publicado'));
+    return h('div', { class: 'fronteira-metrica' },
+      h('div', { class: 'fronteira-met-topo' }, h('b', {}, met.nome), h('span', { class: 'sub' }, ' — ' + met.explica)),
+      linha(nomeN, met.nuvem, 'nuvem'),
+      linha('▶ seu: ' + nomeL, met.local, 'seu'),
+      h('p', { class: 'sub fronteira-frase' }, met.frase));
+  }
+  function desenhar(r) {
+    const est = r.estado || {};
+    const topo = h('div', { class: 'linha', style: 'justify-content:space-between;gap:8px;flex-wrap:wrap' },
+      credito(est),
+      est.tem_chave && est.tem_dados ? h('button', { class: 'btn mini', onclick: ev => atualizar(ev.target) }, '↻ Buscar de novo') : null);
+    if (!est.tem_dados) { caixa.replaceChildren(...semDados(est), credito(est)); return; }
+    const c = r.comparacao;
+    const selL = h('select', {}, (r.locais || []).map(l => h('option', { value: l.id, selected: c && c.local && c.local.id === l.id },
+      `${nomeAmigavelModelo(l.id)}${tagQuantModelo(l.id) ? ' (' + tagQuantModelo(l.id) + ')' : ''}${l.variantes.length ? '' : ' — sem nota pública'}`)));
+    const selN = h('select', {}, (r.modelos_nuvem || []).map(n => h('option', { value: n.slug, selected: c && c.nuvem && c.nuvem.aa_slug === n.slug },
+      `${n.nome}${n.empresa ? ' · ' + n.empresa : ''}${n.indice != null ? ' · índice ' + fmtN(n.indice, 0) : ''}`)));
+    const trocar = () => { escolha = { local: selL.value, nuvem: selN.value }; try { localStorage.setItem(LS_FRONTEIRA, JSON.stringify(escolha)); } catch (e) { /* sem armazenamento */ } carregar(); };
+    selL.addEventListener('change', trocar); selN.addEventListener('change', trocar);
+    const corpo = [];
+    if (!(r.locais || []).length) corpo.push(h('div', { class: 'info-caixa' }, 'Nenhum modelo instalado encontrado (o Ollama está aberto?).'));
+    if (c) {
+      const l = c.local, nomeN = c.nuvem.nome, nomeL = nomeAmigavelModelo(l.id);
+      if (!l.variantes.length) {
+        corpo.push(h('div', { class: 'aviso-caixa' }, h('b', {}, `${nomeL}: sem nota pública. `), l.motivo + '.',
+          h('div', { class: 'sub', style: 'margin-top:4px' }, 'Se for o mesmo modelo com outro nome, ligue os dois em “apelidos_aa” na configuração (ex.: ', h('code', {}, `"${l.id}": "slug-da-aa"`), ').')));
+      } else {
+        corpo.push(h('div', { class: 'sub', style: 'margin:4px 0 8px' }, 'Seu modelo na AA: ', h('b', {}, (c.publico_local && c.publico_local.nome) || l.base),
+          c.publico_local ? null : ` — há ${l.variantes.length} variantes (${l.variantes.map(v => v.variante || 'padrão').join(', ')}); meça com o modo de raciocínio definido para escolher a certa.`,
+          ` (casado por ${l.regra === 'apelido' ? 'apelido' : 'família e tamanho'})`));
+      }
+      corpo.push(h('div', { class: 'fronteira-grafico' }, c.metricas.filter(x => x.nuvem != null || x.local != null).map(x => barras(x, nomeN, nomeL))));
+      const faltam = c.metricas.filter(x => x.nuvem == null && x.local == null).map(x => x.nome);
+      if (faltam.length) corpo.push(h('p', { class: 'sub' }, `Não publicado para estes dois: ${faltam.join(', ')}${est.plano === 'free' ? ' (o plano grátis da API só traz o índice geral)' : ''}.`));
+      corpo.push(h('ul', { class: 'fronteira-avisos' }, c.avisos.map(a => h('li', {}, a))));
+    }
+    caixa.replaceChildren(topo,
+      h('div', { class: 'campos', style: 'margin-top:8px' },
+        h('label', { class: 'campo' }, 'IA do seu PC', selL),
+        h('label', { class: 'campo' }, 'IA de fronteira (nuvem)', selN)),
+      ...corpo);
+  }
+  carregar();
+  return caixa;
 }
 
 async function atualizarModelosInstalados(modelos) {
