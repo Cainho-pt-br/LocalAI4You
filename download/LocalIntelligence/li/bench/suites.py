@@ -9,12 +9,13 @@ from typing import Any, Callable, Dict, List, Optional
 from ..ollama import ErroOllama, Ollama
 from . import pontuacao as P
 
-ORDEM = ["mmlu_pt", "mmlu_pro", "capitu", "ifeval", "bfcl_prompt", "bfcl_native", "humaneval", "lcb", "gsm8k", "math", "visao"]
-EXIGE = {"bfcl_native": ["tools"], "visao": ["vision"], "visao_leve": ["vision"], "visao_fotos": ["vision"]}
+ORDEM = ["mmlu_pt", "mmlu_pro", "capitu", "ifeval", "pratico_pt", "bfcl_prompt", "bfcl_native", "agente", "humaneval", "lcb",
+         "gsm8k", "math", "contexto_longo", "visao"]
+EXIGE = {"bfcl_native": ["tools"], "agente": ["tools"], "visao": ["vision"], "visao_leve": ["vision"], "visao_fotos": ["vision"]}
 # Suítes fora da ordem padrão: só rodam quando pedidas (aba Medir → Visão). Não entram nas notas por função nem no "n_itens".
 SUITES_EXTRAS = ["visao_leve", "visao_fotos"]  # capacidade que o modelo precisa declarar no /api/show
 # suítes usadas no modo "raciocínio" (think ligado): onde pensar mais ajuda e custa o que vale
-SUITES_THINK = ["mmlu_pro", "gsm8k", "math", "humaneval", "lcb"]
+SUITES_THINK = ["mmlu_pro", "gsm8k", "math", "humaneval", "lcb", "agente", "contexto_longo"]
 # Suítes com resposta curta de propósito (pergunta natural, a nota lê a 1ª menção): bater no limite ali não é "cortado".
 CORTE_TOLERADO = {"visao_leve", "visao_fotos"}
 # timeout da chamada deste item (o runner o tira do orçamento da suíte: ver orcamento.timeout_item)
@@ -152,6 +153,36 @@ def s_lcb(oll, modelo, item, ctx, think, mult):
     return ok, {"checagem": why, "dificuldade": item.get("dificuldade")}, r, rei, lat
 
 
+def s_pratico_pt(oll, modelo, item, ctx, think, mult):
+    """Tarefas práticas brasileiras (R$, datas, CEP, por extenso, e-mail formal), conferidas por regras declaradas no item."""
+    from . import verificar
+    r, rei, lat = _perguntar(oll, modelo, [{"role": "system", "content": "Você é um assistente brasileiro. Responda em português do Brasil e siga exatamente o formato pedido."},
+                                           {"role": "user", "content": item["prompt"]}], ctx, 768 * mult, think)
+    ok, falhas = verificar.checar_todas(item["verificacoes"], (r.get("message") or {}).get("content", ""))
+    return ok, {"falhas": falhas, "tipo": item.get("tipo")}, r, rei, lat
+
+
+def s_agente(oll, modelo, item, ctx, think, mult):
+    """Tarefa de várias etapas com ferramentas de arquivo reais numa pasta temporária; a nota sai dos arquivos no fim."""
+    from . import agente
+    t0 = time.perf_counter()
+    ok, det, r = agente.executar(oll, modelo, item, ctx, think, 768 * mult, _TIMEOUT.get())
+    r["_max_tokens"] = 0   # a contagem é a soma de vários turnos: "cortado" só pelo done_reason do último
+    return ok, det, r, False, time.perf_counter() - t0
+
+
+def s_contexto_longo(oll, modelo, item, ctx, think, mult):
+    """Pergunta curta sobre um documento de ~8k/16k/24k tokens. Usa o contexto do item (não o do gate): o documento
+    vem antes da pergunta, então perguntas seguidas sobre o mesmo documento reaproveitam o cache do Ollama."""
+    from . import amostras, verificar
+    doc = amostras.carregar("contexto_longo")["docs"][item["doc"]]
+    p = f"DOCUMENTO:\n{doc}\n\nPERGUNTA: {item['pergunta']}\nResponda só com a resposta, em português, sem explicação."
+    r, rei, lat = _perguntar(oll, modelo, [{"role": "system", "content": "Você lê documentos longos com atenção e responde com precisão e brevidade."},
+                                           {"role": "user", "content": p}], ctx, 96 * mult, think)
+    ok, falhas = verificar.checar_todas(item["verificacoes"], (r.get("message") or {}).get("content", ""))
+    return ok, {"falhas": falhas, "doc": item["doc"]}, r, rei, lat
+
+
 def s_visao(oll, modelo, item, ctx, think, mult):
     msgs = [
         {"role": "system", "content": "Analise a imagem com atenção e responda exatamente no formato pedido, sem explicações extras."},
@@ -183,6 +214,7 @@ def s_visao_fotos(oll, modelo, item, ctx, think, mult):
 EXECUTORES: Dict[str, Callable] = {
     "mmlu_pt": s_mmlu_pt, "mmlu_pro": s_mmlu_pro, "capitu": s_capitu, "ifeval": s_ifeval,
     "bfcl_prompt": s_bfcl_prompt, "bfcl_native": s_bfcl_native, "humaneval": s_humaneval, "gsm8k": s_gsm8k, "math": s_math, "lcb": s_lcb,
+    "pratico_pt": s_pratico_pt, "agente": s_agente, "contexto_longo": s_contexto_longo,
     "visao": s_visao, "visao_leve": s_visao_leve, "visao_fotos": s_visao_fotos,
 }
 
@@ -213,6 +245,11 @@ def rotulo_raciocinio(modo: str, think_base: Any = False) -> str:
     return "nao_desliga" if think_base else "desligado"
 
 
+def contexto_insuficiente(nativo: int, pedido: int) -> dict:
+    """O documento não cabe no contexto máximo do próprio modelo: não é erro dele responder mal, é limite declarado."""
+    return {"ok": False, "valido": False, "falha": "contexto_insuficiente", "det": {"ctx_nativo": nativo, "ctx_pedido": pedido}, "resp": "", "lat": 0}
+
+
 def sem_tempo(orcamento_s: Optional[float]) -> dict:
     """Resultado de item que nem foi perguntado: a suíte gastou o seu orçamento. Não entra na nota e volta na próxima rodada."""
     return {"ok": False, "valido": False, "falha": "sem_tempo", "det": {"orcamento_s": round(orcamento_s or 0, 1)}, "resp": "", "lat": 0}
@@ -222,6 +259,7 @@ def executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, mo
                   timeout: Optional[float] = None) -> dict:
     think = True if modo == "think" else think_base
     mult = 4 if modo == "think" else 1
+    ctx = max(ctx, int(item.get("ctx") or 0))   # contexto longo: o item diz quanto precisa (e o "truncado" mede contra isso)
     t0 = time.perf_counter()
     tok = _TIMEOUT.set(float(timeout or 900.0))
     try:

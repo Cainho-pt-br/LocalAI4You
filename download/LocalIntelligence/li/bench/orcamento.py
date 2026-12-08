@@ -21,7 +21,9 @@ from typing import Any, Optional
 # depois de uma rodada real numa GPU de 16 GB, recalibrar com a mediana por suíte.
 TOKENS_ITEM = {
     "mmlu_pt": 40, "mmlu_pro": 40, "capitu": 250, "ifeval": 200, "bfcl_prompt": 60, "bfcl_native": 60,
-    "humaneval": 200, "gsm8k": 200, "math": 350, "lcb": 350, "visao": 120, "visao_leve": 100, "visao_fotos": 100,
+    "humaneval": 200, "gsm8k": 200, "math": 350, "lcb": 350,
+    # agente: vários turnos; contexto longo: ler 8–24k tokens custa ~1/30 do gerar, por token, mais a resposta curta
+    "agente": 600, "pratico_pt": 250, "contexto_longo": 450, "visao": 120, "visao_leve": 100, "visao_fotos": 100,
 }
 TOKENS_PADRAO = 150
 FOLGA = 2.5          # quanto além do esperado a suíte pode ir antes de cortar

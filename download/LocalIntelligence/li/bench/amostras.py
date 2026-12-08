@@ -27,10 +27,17 @@ NIVEIS = {
     # "minimo": para CPU/Raspberry (cada item leva minutos). Mesmos itens congelados, só menos deles: a margem de erro é grande e o painel mostra.
     # HumanEval e GSM8K saturam (modelos de 4B já acertam quase tudo): perderam itens para o LiveCodeBench e o MATH 3–4.
     # Os níveis continuam prefixos dos mesmos arquivos, então medições antigas com mais itens seguem valendo.
-    "minimo":   {"mmlu_pt": 6, "mmlu_pro": 4, "capitu": 2, "ifeval": 3, "bfcl_prompt": 3, "bfcl_native": 3, "humaneval": 3, "lcb": 2, "gsm8k": 3, "math": 3, "visao": 0, "visao_leve": 5, "visao_fotos": 3},
-    "rapido":   {"mmlu_pt": 16, "mmlu_pro": 14, "capitu": 12, "ifeval": 9, "bfcl_prompt": 12, "bfcl_native": 12, "humaneval": 10, "lcb": 8, "gsm8k": 10, "math": 10, "visao": 6, "visao_leve": 10, "visao_fotos": 8},
-    "padrao":   {"mmlu_pt": 48, "mmlu_pro": 56, "capitu": 36, "ifeval": 27, "bfcl_prompt": 24, "bfcl_native": 24, "humaneval": 20, "lcb": 16, "gsm8k": 16, "math": 24, "visao": 12, "visao_leve": 20, "visao_fotos": 20},
-    "profundo": {"mmlu_pt": 96, "mmlu_pro": 98, "capitu": 72, "ifeval": 45, "bfcl_prompt": 48, "bfcl_native": 48, "humaneval": 40, "lcb": 40, "gsm8k": 40, "math": 70, "visao": 18, "visao_leve": 30, "visao_fotos": 60},
+    # 3c: agente com ferramentas, contexto longo e prático PT-BR. Para o Padrão continuar em ~10 min, as suítes mais caras
+    # e redundantes cederam itens (CAPITU e IFEval medem o mesmo "seguir instruções" que o prático PT-BR agora cobre).
+    # Contexto longo fica fora do Mínimo: ler 8k tokens numa CPU leva minutos por pergunta.
+    "minimo":   {"mmlu_pt": 6, "mmlu_pro": 4, "capitu": 2, "ifeval": 3, "bfcl_prompt": 3, "bfcl_native": 3, "humaneval": 3, "lcb": 2, "gsm8k": 3, "math": 3,
+                 "agente": 2, "pratico_pt": 3, "contexto_longo": 0, "visao": 0, "visao_leve": 5, "visao_fotos": 3},
+    "rapido":   {"mmlu_pt": 16, "mmlu_pro": 14, "capitu": 12, "ifeval": 9, "bfcl_prompt": 12, "bfcl_native": 12, "humaneval": 10, "lcb": 8, "gsm8k": 10, "math": 10,
+                 "agente": 4, "pratico_pt": 5, "contexto_longo": 4, "visao": 6, "visao_leve": 10, "visao_fotos": 8},
+    "padrao":   {"mmlu_pt": 40, "mmlu_pro": 42, "capitu": 24, "ifeval": 18, "bfcl_prompt": 16, "bfcl_native": 16, "humaneval": 16, "lcb": 16, "gsm8k": 12, "math": 20,
+                 "agente": 8, "pratico_pt": 8, "contexto_longo": 8, "visao": 12, "visao_leve": 20, "visao_fotos": 20},
+    "profundo": {"mmlu_pt": 96, "mmlu_pro": 98, "capitu": 72, "ifeval": 45, "bfcl_prompt": 48, "bfcl_native": 48, "humaneval": 40, "lcb": 40, "gsm8k": 40, "math": 70,
+                 "agente": 8, "pratico_pt": 10, "contexto_longo": 12, "visao": 18, "visao_leve": 30, "visao_fotos": 60},
 }
 IFEVAL_REGRAS = ['punctuation:no_comma', 'change_case:english_lowercase', 'change_case:english_capital',
                  'keywords:existence', 'keywords:forbidden_words', 'keywords:frequency',
@@ -277,8 +284,26 @@ def _visao(maximo: int) -> List[dict]:
     return visao_gerador.construir_itens(maximo)
 
 
+def _agente(maximo: int) -> List[dict]:
+    from . import agente
+    return agente.tarefas(maximo)
+
+
+def _pratico_pt(maximo: int) -> List[dict]:
+    from . import itens_pt
+    return itens_pt.itens(maximo)
+
+
+def _contexto_longo(maximo: int) -> dict:
+    """Os documentos vão à parte (em "docs"); cada item leva o sha do seu documento, então o hash dos itens cobre o texto."""
+    from . import longo_gerador
+    docs, itens = longo_gerador.construir(maximo)
+    return {"docs": docs, "itens": itens}
+
+
 CONSTRUTORES = {"mmlu_pt": _mmlu_pt, "mmlu_pro": _mmlu_pro, "capitu": _capitu, "ifeval": _ifeval,
                 "bfcl": _bfcl, "humaneval": _humaneval, "gsm8k": _gsm8k, "visao": _visao, "math": _math, "lcb": _lcb,
+                "agente": _agente, "pratico_pt": _pratico_pt, "contexto_longo": _contexto_longo,
                 "visao_leve": visao_gerador.construir_itens_leve}
 _ARQUIVO = {"bfcl_prompt": "bfcl", "bfcl_native": "bfcl"}
 
@@ -298,8 +323,11 @@ def reconstruir(suite: str) -> dict:
     """DESENVOLVIMENTO: refaz a amostra a partir dos conjuntos públicos (rede) e grava o arquivo congelado."""
     base = _ARQUIVO.get(suite, suite)
     maximo = max(n[suite] for n in NIVEIS.values())
-    itens = CONSTRUTORES[base](maximo)
-    dado = {"suite": base, "versao": VERSAO_AMOSTRAS, "gerado_em": agora_iso(), "n": len(itens), "sha256": _hash_itens(itens), "itens": itens}
+    res = CONSTRUTORES[base](maximo)
+    extras = {k: v for k, v in res.items() if k != "itens"} if isinstance(res, dict) else {}
+    itens = res["itens"] if isinstance(res, dict) else res
+    dado = {"suite": base, "versao": VERSAO_AMOSTRAS, "gerado_em": agora_iso(), "n": len(itens), "sha256": _hash_itens(itens),
+            **extras, "itens": itens}
     gravar_json(config.AMOSTRAS / f"{base}.json", dado, indent=0)
     _CACHE.pop(base, None)
     return dado
@@ -317,6 +345,10 @@ def carregar(suite: str) -> dict:
             raise AmostraIndisponivel(f"amostra de {base} é da versão {dado.get('versao')}, esperada {VERSAO_AMOSTRAS}")
         if _hash_itens(dado["itens"]) != dado.get("sha256"):
             raise AmostraIndisponivel(f"amostra de {base} não confere com o próprio sha256 (arquivo alterado ou corrompido)")
+        docs = dado.get("docs") or {}
+        for it in dado["itens"]:   # documentos longos ficam fora dos itens: cada item traz o sha do seu
+            if "doc_sha" in it and sha256_texto(docs.get(it["doc"], ""))[:16] != it["doc_sha"]:
+                raise AmostraIndisponivel(f"documento {it['doc']} de {base} não confere com o sha256 do item {it['id']}")
         _CACHE[base] = _ids_unicos(dado)
     return _CACHE[base]
 

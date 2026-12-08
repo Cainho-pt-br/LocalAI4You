@@ -1,0 +1,169 @@
+{
+"suite": "agente",
+"versao": "2026-10-a",
+"gerado_em": "2026-12-08T04:36:59+00:00",
+"n": 8,
+"sha256": "b38a058d4cb5506dc30f4ac52b4f29ac835cd79836d4a1daf3c07c048bfa8e52",
+"itens": [
+{
+"id": "ag-soma",
+"tarefa": "O arquivo notas.txt tem um número por linha. Crie o arquivo total.txt contendo só a soma desses números.",
+"arquivos": {
+"notas.txt": "12\n7\n30\n1\n"
+},
+"verificacoes": [
+{
+"arquivo": "total.txt",
+"regra": "igual",
+"valor": "50"
+}
+]
+},
+{
+"id": "ag-config",
+"tarefa": "No arquivo config.json, mude a porta para 8081 sem alterar mais nada.",
+"arquivos": {
+"config.json": "{\n  \"nome\": \"loja\",\n  \"porta\": 8080,\n  \"debug\": true\n}\n"
+},
+"verificacoes": [
+{
+"arquivo": "config.json",
+"regra": "json",
+"exato": true,
+"campos": {
+"nome": "loja",
+"porta": 8081,
+"debug": true
+}
+}
+]
+},
+{
+"id": "ag-contar-csv",
+"tarefa": "Na pasta dados há planilhas CSV de vendas (a primeira linha de cada uma é o cabeçalho). Crie resumo.json com um objeto JSON que liga o nome de cada arquivo (só o nome, sem a pasta) ao número de linhas de dados dele.",
+"arquivos": {
+"dados/vendas_jan.csv": "data,produto,valor\n02/01,caneta,3.50\n05/01,caderno,18.00\n09/01,lápis,1.20\n",
+"dados/vendas_fev.csv": "data,produto,valor\n01/02,caneta,3.50\n03/02,borracha,2.00\n08/02,caderno,18.00\n15/02,régua,4.10\n22/02,caneta,3.50\n",
+"dados/vendas_mar.csv": "data,produto,valor\n04/03,mochila,89.90\n18/03,caneta,3.50\n"
+},
+"verificacoes": [
+{
+"arquivo": "resumo.json",
+"regra": "json",
+"exato": true,
+"campos": {
+"vendas_jan.csv": 3,
+"vendas_fev.csv": 5,
+"vendas_mar.csv": 2
+}
+}
+]
+},
+{
+"id": "ag-renomear",
+"tarefa": "Renomeie rascunho.md para final.md (o conteúdo tem de ser o mesmo e rascunho.md não pode continuar existindo).",
+"arquivos": {
+"rascunho.md": "# Ata da reunião\n\n- Orçamento aprovado.\n- Próxima reunião: 12/09.\n"
+},
+"verificacoes": [
+{
+"arquivo": "final.md",
+"regra": "igual",
+"valor": "# Ata da reunião\n\n- Orçamento aprovado.\n- Próxima reunião: 12/09."
+},
+{
+"arquivo": "rascunho.md",
+"regra": "nao_existe"
+}
+]
+},
+{
+"id": "ag-achar",
+"tarefa": "Um dos arquivos da pasta docs fala do prazo de entrega. Escreva em achado.txt só o nome desse arquivo.",
+"arquivos": {
+"docs/a.txt": "Reunião sobre o novo logotipo. Cores aprovadas: azul e verde.\n",
+"docs/b.txt": "Fornecedor confirmou: prazo de entrega em 12/09, com frete pago.\n",
+"docs/c.txt": "Lista de presença da equipe de vendas.\n"
+},
+"verificacoes": [
+{
+"arquivo": "achado.txt",
+"regra": "regex",
+"padrao": "\\A\\s*(docs/)?b\\.txt\\s*\\Z"
+}
+]
+},
+{
+"id": "ag-corrigir-lote",
+"tarefa": "Nos arquivos .txt da pasta textos, troque toda ocorrência da palavra errada \"recieve\" por \"receive\". Não mude mais nada nos arquivos.",
+"arquivos": {
+"textos/1.txt": "Please recieve the package.\nWe recieve mail daily.\n",
+"textos/2.txt": "Did you recieve it?\n",
+"textos/3.txt": "Nothing to fix here.\n"
+},
+"verificacoes": [
+{
+"arquivo": "textos/1.txt",
+"regra": "igual",
+"valor": "Please receive the package.\nWe receive mail daily."
+},
+{
+"arquivo": "textos/2.txt",
+"regra": "igual",
+"valor": "Did you receive it?"
+},
+{
+"arquivo": "textos/3.txt",
+"regra": "igual",
+"valor": "Nothing to fix here."
+}
+]
+},
+{
+"id": "ag-pedido-json",
+"tarefa": "Leia pedido.txt e crie pedido.json com as chaves cliente (nome completo), itens (lista de textos, um por produto) e total (número, com ponto decimal).",
+"arquivos": {
+"pedido.txt": "oi! aqui é a Joana Prado, queria 3 cadernos e 2 canetas azuis. o total deu R$ 47,50, pago no pix.\n"
+},
+"verificacoes": [
+{
+"arquivo": "pedido.json",
+"regra": "json",
+"campos": {
+"cliente": "Joana Prado",
+"total": 47.5
+}
+},
+{
+"arquivo": "pedido.json",
+"regra": "contem",
+"valor": "caderno"
+},
+{
+"arquivo": "pedido.json",
+"regra": "contem",
+"valor": "caneta"
+}
+]
+},
+{
+"id": "ag-leiame",
+"tarefa": "Crie o arquivo relatorio/LEIAME.md cuja primeira linha seja exatamente \"# Relatório\" e que diga quantas linhas tem o arquivo notas.txt.",
+"arquivos": {
+"notas.txt": "12\n7\n30\n1\n"
+},
+"verificacoes": [
+{
+"arquivo": "relatorio/LEIAME.md",
+"regra": "comeca_com",
+"valor": "# Relatório"
+},
+{
+"arquivo": "relatorio/LEIAME.md",
+"regra": "regex",
+"padrao": "\\b(4|quatro)\\b"
+}
+]
+}
+]
+}

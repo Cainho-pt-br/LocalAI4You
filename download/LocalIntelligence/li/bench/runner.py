@@ -139,6 +139,7 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
         n_suite[(m["id"], s)] = n_suite.get((m["id"], s), 0) + 1
     gate: Dict[str, dict] = {}
     ctx_modelo: Dict[str, List[int]] = {}
+    nat_modelo: Dict[str, Optional[int]] = {}
     for m, s, it in plano:
         if cancelar.is_set():
             prog({"fase": "cancelado", "total": total, "feitos": feitos_n, "msg": "benchmark cancelado"})
@@ -150,6 +151,7 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
             modelo_atual = mid
             prog({"fase": "bench", "modelo": mid, "total": total, "feitos": feitos_n, "msg": f"{mid}: verificando se cabe 100% na GPU…"})
             nat = ctx_nativo(oll, mid)
+            nat_modelo[mid] = nat
             ctx_modelo[mid] = sorted({min(c, nat) if nat else c for c in ctx_lista}, reverse=True)
             g = gate_gpu(oll, mid, ctx_modelo[mid])
             if g.get("ok") or not exigir_gpu:
@@ -175,7 +177,10 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
         racio = suites.rotulo_raciocinio(modo, g.get("think_base", False))
         chave = (mid, s)
         relogio.definir(chave, orcamento.da_suite(s, n_suite.get(chave, 0), g.get("tps"), racio))
-        if relogio.estourou(chave):
+        nat = nat_modelo.get(mid)
+        if it.get("ctx") and nat and nat < int(it["ctx"]):
+            res = suites.contexto_insuficiente(nat, int(it["ctx"]))
+        elif relogio.estourou(chave):
             # a suíte gastou o seu orçamento: o resto fica "sem tempo" (fora da nota; volta na próxima rodada)
             res = suites.sem_tempo(relogio.orc.get(chave))
             if chave not in relogio.avisado:
