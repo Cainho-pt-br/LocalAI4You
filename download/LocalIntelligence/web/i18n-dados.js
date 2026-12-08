@@ -1150,6 +1150,9 @@ window.LI_I18N_DADOS = [
 ["O catálogo foi atualizado com versões e lançamentos novos.", "The catalog was updated with new versions and releases.", "El catálogo se actualizó con versiones y lanzamientos nuevos."],
 ["Entendi", "Got it", "Entendido"],
 // v1.18: textos da jornada do iniciante (#33), calculadora e guias
+["régua anterior", "previous scoring", "regla anterior"],
+["Medido na régua anterior: meça de novo", "Measured with the previous scoring: measure again", "Medido con la regla anterior: vuelve a medir"],
+["Medido antes da correção das notas (letra lida errada, erros descartados, respostas cortadas). A nota antiga não se mistura com a atual: meça de novo.", "Measured before the scoring fixes (misread letters, discarded errors, cut-off answers). The old score is not mixed with the current one: measure again.", "Medido antes de la corrección de las notas (letra mal leída, errores descartados, respuestas cortadas). La nota antigua no se mezcla con la actual: vuelve a medir."],
 ["1. MODELO NO RADAR", "1. MODEL IN RADAR", "1. MODELO EN EL RADAR"],
 ["2. OLLAMA ou LM STUDIO", "2. OLLAMA or LM STUDIO", "2. OLLAMA o LM STUDIO"],
 ["3. CONVERSAR NO CHAT", "3. CHAT AWAY", "3. CONVERSAR EN EL CHAT"],

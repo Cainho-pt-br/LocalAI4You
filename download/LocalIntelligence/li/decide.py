@@ -203,6 +203,7 @@ def prioridade(c: dict, papel: dict, enc: Optional[dict], instalados: List[dict]
 def modelos_do_boss(oll: Optional[Ollama], boss: Optional[dict] = None) -> List[dict]:
     """Instalados + medições + sondas + estimativa de contexto máximo por quantização de cache KV."""
     rows = resultados.carregar()
+    rows_todas = None   # só lê as réguas antigas se algum modelo não tiver medição na atual
     if boss is None:
         try:
             boss = parque.maquina_local(parque.carregar_parque(False))
@@ -214,6 +215,10 @@ def modelos_do_boss(oll: Optional[Ollama], boss: Optional[dict] = None) -> List[
     for m in _instalados(oll):
         r = resultados.resumo(m["id"], m["digest"], "base", rows)
         rt = resultados.resumo(m["id"], m["digest"], "think", rows)
+        anterior = None
+        if r is None:
+            rows_todas = rows_todas if rows_todas is not None else resultados.carregar(None)
+            anterior = resultados.resumo_anterior(m["id"], m["digest"], "base", rows_todas)
         s = sonda.da_sonda(m["id"], m["digest"])
         ctx_por_kv: Dict[str, dict] = {}
         tps_est = None
@@ -251,7 +256,8 @@ def modelos_do_boss(oll: Optional[Ollama], boss: Optional[dict] = None) -> List[
             ativos_b = fit.ativos_de_nome(m["id"])
             peso_at = fit.peso_ativo(m["bytes"], params_num, ativos_b)
             tps_est = fit.estimar_tps(peso_at, boss, bool(arch.get("moe") or ativos_b))
-        item_m = {**m, "medido": r, "medido_think": rt, "sonda": s, "ctx_por_kv": ctx_por_kv, "tps_est": tps_est}
+        item_m = {**m, "medido": r, "medido_think": rt, "medido_anterior": anterior, "sonda": s, "ctx_por_kv": ctx_por_kv,
+                  "tps_est": tps_est}
         vram_tot = parque.memoria_modelo(boss)[0]
         item_m["indice_pratico"] = indice_pratico(item_m, None, vram_tot)
         out.append(item_m)

@@ -229,7 +229,7 @@ function cartaoPapel(p, m) {
   }
 
   let notaEl = null;
-  let subMetricas = 'Ainda não medido';
+  let subMetricas = inst?.medido_anterior ? 'Medido na régua anterior: meça de novo' : 'Ainda não medido';
   let badgeTitular = chip('Sem modelo', 'neutro');
 
   if (p.sem_nota) {

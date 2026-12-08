@@ -41,23 +41,52 @@ def texto_resposta(resp: dict) -> str:
 
 # ------------------------------------------------------------------ múltipla escolha
 
+_NAO_LETRA = r"(?![A-Za-z0-9À-ú])"
+_ANTES = r"(?<![A-Za-z0-9À-ú])"
+# palavras que anunciam a resposta (sem diferenciar maiúsculas); a LETRA, não: "é a C" tem o artigo "a" antes de "C"
+_CHAVE = r"(?i:resposta|alternativa|answer|op[cç][aã]o|option|choice|letra|letter|barra)"
+_LIGA = r"(?i:correta|certa|correct|final|right)"
+_VERBO = r"(?i:é|seria|será|is|would\s+be|will\s+be)"
+_ARTIGO = r"(?i:a|o|an|the)"
+_ROTULO = r"(?i:letra|letter|alternativa|op[cç][aã]o|option|choice)"
+
+
 def extrair_letra(texto: str, validas: str) -> str:
+    """Letra escolhida numa questão de múltipla escolha.
+
+    A letra só conta em MAIÚSCULA (ou entre parênteses/negrito, ou sozinha na linha): em português "a" e "o" são artigos,
+    e "A alternativa correta é a C" tem de dar C, não A. Ordem de confiança: linha só com a letra → "resposta/answer …
+    C" e "é/is (a/the) C" → **C**/\\boxed{C}/(c) → última letra maiúscula isolada que não seja artigo."""
     t = limpar(texto)
     if not t:
         return ""
-    cls = f"[{validas}]"
+    cls = f"[{validas.upper()}{validas.lower()}]"   # entre parênteses/negrito/sozinha a minúscula é a letra, não artigo
+    up = f"[{validas.upper()}]"
     linhas = [l.strip() for l in t.splitlines() if l.strip()]
     if linhas:
-        m = re.fullmatch(rf"\(?\**({cls})\**\)?[.):]?", linhas[0], re.I) or re.fullmatch(rf"\(?\**({cls})\**\)?[.):]?", linhas[-1], re.I)
-        if m:
-            return m.group(1).upper()
-    for pad in (rf"(?:resposta|alternativa|answer|op[cç][aã]o|letra|barra)[^A-Za-z0-9]{{0,12}}\(?\**({cls})\b",
-                rf"\*\*\(?({cls})\)?\*\*", rf"\\boxed\{{\(?({cls})\)?\}}", rf"(?:é|is)\s+\(?\**({cls})\)?\b"):
-        achados = re.findall(pad, t, re.I)
+        for l in (linhas[0], linhas[-1]):
+            m = re.fullmatch(rf"(?:{_CHAVE}\s*[:\-]?\s*)?\(?\**({cls})\**\)?[.):]?", l)
+            if m:
+                return m.group(1).upper()
+    letra_alvo = rf"(?:{_ARTIGO}\s+)?(?:{_ROTULO}\s+)?\(?\**({up})\**\)?{_NAO_LETRA}"
+    padroes = (
+        # "Resposta: C", "a resposta correta é a C", "answer is (B)", "alternativa correta: D"
+        rf"{_ANTES}{_CHAVE}(?:\s+{_LIGA})?\s*(?:[:=\-]\s*|\s+{_VERBO}\s+|\s+)(?:{_VERBO}\s+)?{letra_alvo}",
+        # "… é a C", "… is the B"
+        rf"{_ANTES}{_VERBO}\s+{letra_alvo}",
+        rf"\*\*\(?({cls})\)?\*\*",
+        rf"\\boxed\{{\(?({cls})\)?\}}",
+        rf"\(({cls})\)",
+    )
+    for pad in padroes:
+        achados = re.findall(pad, t)
         if achados:
             return achados[-1].upper()
-    soltas = re.findall(rf"(?<![A-Za-z0-9À-ú])({cls})(?![A-Za-z0-9À-ú])", t)
-    return soltas[-1].upper() if soltas else ""
+    # última maiúscula isolada; "A"/"O" seguidos de palavra minúscula são artigos ("A banana", "O correto")
+    soltas = [m.group(1) for m in re.finditer(rf"{_ANTES}({up}){_NAO_LETRA}", t)
+              if not (m.group(1) in "AO" and re.match(r"\s+[a-zà-ú]{2,}", t[m.end():])
+                      and not re.match(r"\s+(?:is|é|was|seems|parece|est[aá])\b", t[m.end():]))]
+    return soltas[-1] if soltas else ""
 
 
 # ------------------------------------------------------------------ BFCL

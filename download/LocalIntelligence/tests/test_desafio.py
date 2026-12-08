@@ -14,6 +14,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
+import li  # noqa: E402
 from li import aposentados, config, decide, desafio, resultados, scout  # noqa: E402
 from li.bench import amostras, pontuacao, sonda  # noqa: E402
 from li.ollama import Ollama  # noqa: E402
@@ -139,7 +140,7 @@ class TestFluxoDoDesafiante(unittest.TestCase):
         pp = v["por_papel"]
         self.assertIn(pp["chat_pt"]["veredito"], ("superior", "empate", "inferior", "incompleto"))
         self.assertEqual(pp["rapido"].get("titular"), "inc:1b")
-        self.assertEqual(v["protocolo"], "v2")
+        self.assertEqual(v["protocolo"], li.PROTOCOLO)   # o veredito sai na régua atual
         self.assertEqual(len(decide.vereditos()), 1)
 
     def test_3_resolver_manter_nao_muda_nada_e_promover_grava_historico(self):

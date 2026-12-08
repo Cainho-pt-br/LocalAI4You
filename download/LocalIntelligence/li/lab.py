@@ -75,6 +75,8 @@ def plano(oll: Optional[Ollama], mesa: Optional[dict] = None) -> dict:
             "ctx_max_gpu": (m.get("sonda") or {}).get("ctx_max_gpu"), "think": tem_think, "tem_thinking": "thinking" in (m.get("caps") or []),
             "tem_visao": tem_visao_cap, "visao_medida": tem_visao_med, "lat_img_s": round(custo.seg_por_imagem(maq, m["bytes"]), 1) if tem_visao_cap else None,
             "tps": med.get("tps_mediana"),
+            # medido só numa régua anterior: a tela mostra "refaça" em vez de "sem nota" (as notas não se misturam)
+            "regua_anterior": None if n else (m.get("medido_anterior") or {}).get("regua_anterior"),
         })
     por_id = {m["id"]: m for m in modelos}
     passos: List[dict] = []

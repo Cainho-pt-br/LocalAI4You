@@ -20,7 +20,20 @@ from .util import SEM_JANELA, UA
 
 
 class ErroOllama(Exception):
-    pass
+    """`tipo`: "tempo" (o modelo não respondeu no prazo), "http" (o servidor respondeu com erro: modelo travou, faltou
+    memória…), "conexao" (Ollama fora do ar: problema da máquina, não do modelo) ou "" (outros)."""
+
+    def __init__(self, msg: str = "", tipo: str = ""):
+        super().__init__(msg)
+        self.tipo = tipo
+
+
+def _tipo_erro_rede(e: BaseException) -> str:
+    """Timeout é falha do MODELO (lento demais, travou pensando); conexão recusada/caída é o Ollama fora do ar."""
+    alvo = getattr(e, "reason", e)
+    if isinstance(alvo, (TimeoutError, socket.timeout)) or "timed out" in str(e).lower():
+        return "tempo"
+    return "conexao"
 
 
 class Cancelado(ErroOllama):
@@ -71,9 +84,11 @@ class Ollama:
                 detalhe = json.loads(e.read().decode("utf-8")).get("error", "")
             except Exception:
                 pass
-            raise ErroOllama(f"HTTP {e.code} em {caminho}: {detalhe}".strip()) from e
+            raise ErroOllama(f"HTTP {e.code} em {caminho}: {detalhe}".strip(), "http") from e
         except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
-            raise ErroOllama(f"Ollama inacessível em {self.url}: {e}") from e
+            tipo = _tipo_erro_rede(e)
+            msg = f"sem resposta do modelo em {timeout:.0f} s" if tipo == "tempo" else f"Ollama inacessível em {self.url}: {e}"
+            raise ErroOllama(msg, tipo) from e
 
     def _json_interrompivel(self, caminho: str, payload: dict, timeout: float) -> Any:
         """POST que pode ser abortado: a requisição roda numa thread e, se `self.cancelar` disparar, o socket é fechado
@@ -106,14 +121,16 @@ class Ollama:
                 raise Cancelado("cancelado pelo usuário")
         conn.close()
         if "erro" in saida:
-            raise ErroOllama(f"Ollama inacessível em {self.url}: {saida['erro']}") from saida["erro"]
+            tipo = _tipo_erro_rede(saida["erro"])
+            msg = f"sem resposta do modelo em {timeout:.0f} s" if tipo == "tempo" else f"Ollama inacessível em {self.url}: {saida['erro']}"
+            raise ErroOllama(msg, tipo) from saida["erro"]
         if saida["status"] >= 400:
             detalhe = ""
             try:
                 detalhe = json.loads(saida["dados"].decode("utf-8")).get("error", "")
             except Exception:
                 pass
-            raise ErroOllama(f"HTTP {saida['status']} em {caminho}: {detalhe}".strip())
+            raise ErroOllama(f"HTTP {saida['status']} em {caminho}: {detalhe}".strip(), "http")
         txt = saida["dados"].decode("utf-8")
         return json.loads(txt) if txt.strip() else {}
 
