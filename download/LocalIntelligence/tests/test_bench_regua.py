@@ -102,6 +102,26 @@ class TestTempoErroCorte(unittest.TestCase):
         r = suites.executar_item(OllamaFalso(erro=ErroOllama("HTTP 500: runner terminated", "http")), "gsm8k", "m", GSM, 8192)
         self.assertEqual((r["ok"], r["valido"], r["falha"]), (False, True, "erro_api"))
 
+    def test_falha_repetida_conta_e_foi_tentada_duas_vezes(self):
+        oll = OllamaFalso(erro=ErroOllama("HTTP 500: runner terminated", "http"))
+        r = suites.executar_item(oll, "gsm8k", "m", GSM, 8192)
+        self.assertEqual(len(oll.chamadas), 2)
+        self.assertTrue(r["repetiu"])
+
+    def test_falha_so_na_primeira_chamada_nao_conta(self):
+        # carga do Ollama com contexto grande: 1ª chamada volta HTTP 500, a 2ª responde
+        class Carga(OllamaFalso):
+            def chat(self, modelo, msgs, **kw):
+                self.chamadas.append(kw)
+                if len(self.chamadas) == 1:
+                    raise ErroOllama("HTTP 500: llama runner process has terminated", "http")
+                return {"message": {"content": "#### 42"}, "eval_count": 5, "eval_duration": 1e9, "done_reason": "stop"}
+        r = suites.executar_item(Carga(), "gsm8k", "m", GSM, 8192)
+        self.assertTrue(r["ok"])
+        self.assertNotIn("falha", r)
+        self.assertTrue(r["repetiu"])
+        self.assertIn("HTTP 500", r["det"]["primeira_falha"])
+
     def test_ollama_fora_do_ar_nao_entra_na_nota(self):
         r = suites.executar_item(OllamaFalso(erro=ErroOllama("Ollama inacessível", "conexao")), "gsm8k", "m", GSM, 8192)
         self.assertEqual((r["valido"], r["falha"]), (False, "infra"))

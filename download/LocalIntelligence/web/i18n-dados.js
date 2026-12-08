@@ -1150,6 +1150,10 @@ window.LI_I18N_DADOS = [
 ["O catálogo foi atualizado com versões e lançamentos novos.", "The catalog was updated with new versions and releases.", "El catálogo se actualizó con versiones y lanzamientos nuevos."],
 ["Entendi", "Got it", "Entendido"],
 // v1.18: textos da jornada do iniciante (#33), calculadora e guias
+["Matemática de competição (MATH, níveis 3 e 4): álgebra, contagem, geometria, teoria dos números.", "Competition math (MATH, levels 3 and 4): algebra, counting, geometry, number theory.", "Matemáticas de competición (MATH, niveles 3 y 4): álgebra, conteo, geometría, teoría de números."],
+["Problemas de programação recentes (LiveCodeBench): programa completo que passa nos testes do juiz.", "Recent programming problems (LiveCodeBench): a full program that passes the judge's tests.", "Problemas de programación recientes (LiveCodeBench): programa completo que pasa las pruebas del juez."],
+["MATH 3–4 (matemática de competição)", "MATH 3–4 (competition math)", "MATH 3–4 (matemáticas de competición)"],
+["LiveCodeBench (programas que passam no juiz)", "LiveCodeBench (programs that pass the judge)", "LiveCodeBench (programas que pasan el juez)"],
 ["✂ {n}% cortado", "✂ {n}% cut off", "✂ {n}% cortado"],
 ["⏳ {n} sem tempo", "⏳ {n} out of time", "⏳ {n} sin tiempo"],
 ["⚠ {n} sem resposta", "⚠ {n} no answer", "⚠ {n} sin respuesta"],

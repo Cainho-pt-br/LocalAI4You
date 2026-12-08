@@ -38,7 +38,7 @@ class TestAmostrasCongeladas(unittest.TestCase):
     def test_nunca_vai_a_rede(self):
         with mock.patch.object(amostras, "http_json", side_effect=AssertionError("foi à rede")):
             itens = amostras.itens_do_nivel("gsm8k", "padrao")
-        self.assertEqual(len(itens), 40)
+        self.assertEqual(len(itens), amostras.NIVEIS["padrao"]["gsm8k"])
 
     def test_arquivo_faltando_avisa_em_vez_de_baixar(self):
         with mock.patch.object(amostras, "http_json", side_effect=AssertionError("foi à rede")):

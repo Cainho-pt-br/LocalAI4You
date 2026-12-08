@@ -9,12 +9,12 @@ from typing import Any, Callable, Dict, List, Optional
 from ..ollama import ErroOllama, Ollama
 from . import pontuacao as P
 
-ORDEM = ["mmlu_pt", "mmlu_pro", "capitu", "ifeval", "bfcl_prompt", "bfcl_native", "humaneval", "gsm8k", "visao"]
+ORDEM = ["mmlu_pt", "mmlu_pro", "capitu", "ifeval", "bfcl_prompt", "bfcl_native", "humaneval", "lcb", "gsm8k", "math", "visao"]
 EXIGE = {"bfcl_native": ["tools"], "visao": ["vision"], "visao_leve": ["vision"], "visao_fotos": ["vision"]}
 # Suítes fora da ordem padrão: só rodam quando pedidas (aba Medir → Visão). Não entram nas notas por função nem no "n_itens".
 SUITES_EXTRAS = ["visao_leve", "visao_fotos"]  # capacidade que o modelo precisa declarar no /api/show
 # suítes usadas no modo "raciocínio" (think ligado): onde pensar mais ajuda e custa o que vale
-SUITES_THINK = ["mmlu_pro", "gsm8k", "humaneval"]
+SUITES_THINK = ["mmlu_pro", "gsm8k", "math", "humaneval", "lcb"]
 # Suítes com resposta curta de propósito (pergunta natural, a nota lê a 1ª menção): bater no limite ali não é "cortado".
 CORTE_TOLERADO = {"visao_leve", "visao_fotos"}
 # timeout da chamada deste item (o runner o tira do orçamento da suíte: ver orcamento.timeout_item)
@@ -133,6 +133,25 @@ def s_gsm8k(oll, modelo, item, ctx, think, mult):
     return ok, {"previsto": got, "esperado": item["resposta"]}, r, rei, lat
 
 
+def s_math(oll, modelo, item, ctx, think, mult):
+    """MATH níveis 3–4 (resposta inteira): mesmo formato de saída do GSM8K, conta mais longa."""
+    p = f"{item['pergunta']}\n\nSolve the problem step by step. The answer is an integer. Conclude on the last line with: #### <final_integer>"
+    r, rei, lat = _perguntar(oll, modelo, [{"role": "system", "content": "You are a precise mathematician. Show the key steps and end strictly with '#### <integer>'."},
+                                           {"role": "user", "content": p}], ctx, 1536 * mult, think)
+    ok, got = P.gsm8k((r.get("message") or {}).get("content", ""), item["resposta"])
+    return ok, {"previsto": got, "esperado": item["resposta"], "tipo": item.get("tipo"), "nivel": item.get("nivel")}, r, rei, lat
+
+
+def s_lcb(oll, modelo, item, ctx, think, mult):
+    """LiveCodeBench: programa completo que lê a entrada padrão e passa nos testes do juiz."""
+    p = ("Solve the following programming problem in Python 3. Read the input from standard input and print the answer to "
+         "standard output. Return ONLY the complete program inside a ```python block. Do not explain.\n\n" + item["enunciado"])
+    r, rei, lat = _perguntar(oll, modelo, [{"role": "system", "content": "You are an expert competitive programmer. Output code only."},
+                                           {"role": "user", "content": p}], ctx, 1536 * mult, think)
+    ok, why = P.lcb(item, (r.get("message") or {}).get("content", ""))
+    return ok, {"checagem": why, "dificuldade": item.get("dificuldade")}, r, rei, lat
+
+
 def s_visao(oll, modelo, item, ctx, think, mult):
     msgs = [
         {"role": "system", "content": "Analise a imagem com atenção e responda exatamente no formato pedido, sem explicações extras."},
@@ -163,7 +182,7 @@ def s_visao_fotos(oll, modelo, item, ctx, think, mult):
 
 EXECUTORES: Dict[str, Callable] = {
     "mmlu_pt": s_mmlu_pt, "mmlu_pro": s_mmlu_pro, "capitu": s_capitu, "ifeval": s_ifeval,
-    "bfcl_prompt": s_bfcl_prompt, "bfcl_native": s_bfcl_native, "humaneval": s_humaneval, "gsm8k": s_gsm8k,
+    "bfcl_prompt": s_bfcl_prompt, "bfcl_native": s_bfcl_native, "humaneval": s_humaneval, "gsm8k": s_gsm8k, "math": s_math, "lcb": s_lcb,
     "visao": s_visao, "visao_leve": s_visao_leve, "visao_fotos": s_visao_fotos,
 }
 
@@ -206,7 +225,17 @@ def executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, mo
     t0 = time.perf_counter()
     tok = _TIMEOUT.set(float(timeout or 900.0))
     try:
-        return _executar_item(oll, suite, modelo, item, ctx, think, mult, t0)
+        out = _executar_item(oll, suite, modelo, item, ctx, think, mult, t0)
+        cancelado = getattr(oll, "cancelar", None) is not None and oll.cancelar.is_set()
+        if out.get("falha") in ("tempo", "erro_api") and not cancelado:
+            # erro de infraestrutura ≠ erro do modelo: a 1ª chamada depois de carregar um modelo com contexto grande às vezes
+            # volta HTTP 500 ou estoura o tempo (carga do Ollama). Repete UMA vez; só a falha repetida conta contra o modelo.
+            primeira = out
+            out = _executar_item(oll, suite, modelo, item, ctx, think, mult, time.perf_counter())
+            out["repetiu"] = True
+            out["lat"] = round((primeira.get("lat") or 0) + (out.get("lat") or 0), 2)
+            out.setdefault("det", {})["primeira_falha"] = (primeira.get("det") or {}).get("erro", primeira.get("falha"))
+        return out
     finally:
         _TIMEOUT.reset(tok)
 
@@ -229,7 +258,8 @@ def _executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, t
     except ErroOllama as e:
         lat_e = round(time.perf_counter() - t0, 2)
         if getattr(e, "tipo", "") in ("tempo", "http"):
-            # o modelo não respondeu (lento, travou, faltou memória): conta como erro. Descartar favorecia o modelo instável.
+            # o modelo não respondeu (lento, travou, faltou memória): conta como erro — mas só depois da 2ª tentativa
+            # (executar_item repete uma vez). Descartar favorecia o modelo instável.
             return {"ok": False, "valido": True, "falha": "tempo" if e.tipo == "tempo" else "erro_api",
                     "det": {"erro": str(e)[:300]}, "resp": "", "lat": lat_e}
         # Ollama fora do ar ou cancelamento: problema da máquina, não do modelo — não entra na nota (refaz depois)

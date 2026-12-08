@@ -23,6 +23,8 @@ SUITE_EXPLICA = {
     "bfcl_native": "O mesmo, usando o recurso nativo de ferramentas do Ollama (o que agentes de verdade usam).",
     "humaneval": "Escrever funções Python que passam em testes automáticos de verdade.",
     "gsm8k": "Problemas de matemática escolar em linguagem natural: raciocina até o resultado certo?",
+    "math": "Matemática de competição (MATH, níveis 3 e 4): álgebra, contagem, geometria, teoria dos números.",
+    "lcb": "Problemas de programação recentes (LiveCodeBench): programa completo que passa nos testes do juiz.",
     "visao": "Ler notas fiscais (OCR), comparar barras em gráficos e extrair JSON de painéis de sistema.",
 }
 

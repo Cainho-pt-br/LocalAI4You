@@ -25,10 +25,12 @@ VERSAO_AMOSTRAS = "2026-10-a"
 
 NIVEIS = {
     # "minimo": para CPU/Raspberry (cada item leva minutos). Mesmos itens congelados, só menos deles: a margem de erro é grande e o painel mostra.
-    "minimo":   {"mmlu_pt": 6, "mmlu_pro": 4, "capitu": 2, "ifeval": 3, "bfcl_prompt": 3, "bfcl_native": 3, "humaneval": 4, "gsm8k": 4, "visao": 0, "visao_leve": 5, "visao_fotos": 3},
-    "rapido":   {"mmlu_pt": 16, "mmlu_pro": 14, "capitu": 12, "ifeval": 9, "bfcl_prompt": 12, "bfcl_native": 12, "humaneval": 16, "gsm8k": 16, "visao": 6, "visao_leve": 10, "visao_fotos": 8},
-    "padrao":   {"mmlu_pt": 48, "mmlu_pro": 56, "capitu": 36, "ifeval": 27, "bfcl_prompt": 24, "bfcl_native": 24, "humaneval": 40, "gsm8k": 40, "visao": 12, "visao_leve": 20, "visao_fotos": 20},
-    "profundo": {"mmlu_pt": 96, "mmlu_pro": 98, "capitu": 72, "ifeval": 45, "bfcl_prompt": 48, "bfcl_native": 48, "humaneval": 80, "gsm8k": 80, "visao": 18, "visao_leve": 30, "visao_fotos": 60},
+    # HumanEval e GSM8K saturam (modelos de 4B já acertam quase tudo): perderam itens para o LiveCodeBench e o MATH 3–4.
+    # Os níveis continuam prefixos dos mesmos arquivos, então medições antigas com mais itens seguem valendo.
+    "minimo":   {"mmlu_pt": 6, "mmlu_pro": 4, "capitu": 2, "ifeval": 3, "bfcl_prompt": 3, "bfcl_native": 3, "humaneval": 3, "lcb": 2, "gsm8k": 3, "math": 3, "visao": 0, "visao_leve": 5, "visao_fotos": 3},
+    "rapido":   {"mmlu_pt": 16, "mmlu_pro": 14, "capitu": 12, "ifeval": 9, "bfcl_prompt": 12, "bfcl_native": 12, "humaneval": 10, "lcb": 8, "gsm8k": 10, "math": 10, "visao": 6, "visao_leve": 10, "visao_fotos": 8},
+    "padrao":   {"mmlu_pt": 48, "mmlu_pro": 56, "capitu": 36, "ifeval": 27, "bfcl_prompt": 24, "bfcl_native": 24, "humaneval": 20, "lcb": 16, "gsm8k": 16, "math": 24, "visao": 12, "visao_leve": 20, "visao_fotos": 20},
+    "profundo": {"mmlu_pt": 96, "mmlu_pro": 98, "capitu": 72, "ifeval": 45, "bfcl_prompt": 48, "bfcl_native": 48, "humaneval": 40, "lcb": 40, "gsm8k": 40, "math": 70, "visao": 18, "visao_leve": 30, "visao_fotos": 60},
 }
 IFEVAL_REGRAS = ['punctuation:no_comma', 'change_case:english_lowercase', 'change_case:english_capital',
                  'keywords:existence', 'keywords:forbidden_words', 'keywords:frequency',
@@ -186,12 +188,97 @@ def _gsm8k(maximo: int) -> List[dict]:
             for i, r in enumerate(sel)]
 
 
+MATH_TIPOS = ["algebra", "counting_and_probability", "geometry", "intermediate_algebra", "number_theory", "prealgebra", "precalculus"]
+
+
+def _boxed(sol: str) -> str:
+    """Conteúdo do último \\boxed{...} (com chaves aninhadas)."""
+    i = sol.rfind("\\boxed{")
+    if i < 0:
+        return ""
+    j = k = i + 7
+    prof = 1
+    while k < len(sol) and prof:
+        prof += {"{": 1, "}": -1}.get(sol[k], 0)
+        k += 1
+    return sol[j:k - 1].strip()
+
+
+def _math(maximo: int) -> List[dict]:
+    """MATH (Hendrycks) níveis 3–4, só respostas inteiras (corrigível sem ambiguidade), rodízio entre as 7 áreas e os dois níveis.
+    Substitui parte do GSM8K, que satura: modelos de 4B já acertam quase tudo."""
+    import re
+    grupos = []
+    por_tipo = -(-maximo // len(MATH_TIPOS))
+    for t in MATH_TIPOS:
+        rows: List[dict] = []
+        for off in (0, 100, 200):
+            rows += [dict(r, _idx=off + i) for i, r in enumerate(_linhas_ds("EleutherAI/hendrycks_math", t, "test", off, 100))]
+        n3, n4 = [], []
+        for r in rows:
+            resp = _boxed(r["solution"]).replace("{,}", "").replace(",", "")
+            if r["level"] in ("Level 3", "Level 4") and re.fullmatch(r"-?\d+", resp):
+                (n3 if r["level"] == "Level 3" else n4).append({"id": f"math:{t}:{r['_idx']}", "tipo": t, "nivel": int(r["level"][-1]),
+                                                                "pergunta": r["problem"], "resposta": resp})
+        grupos.append(_intercalar([n3, n4])[:por_tipo])
+    return _intercalar(grupos)[:maximo]
+
+
+LCB_URL = "https://huggingface.co/datasets/livecodebench/code_generation_lite/resolve/main/test6.jsonl"
+
+
+def _lcb(maximo: int) -> List[dict]:
+    """LiveCodeBench v6 (AtCoder, jan–abr/2025): problemas fáceis e médios de entrada/saída padrão, com os testes públicos e
+    até 8 privados. Recentes de propósito (menos chance de estarem no treino) e mais difíceis que o HumanEval.
+    Os testes privados vêm em pickle: lidos com um Unpickler que recusa QUALQUER classe/função (só str/list/dict)."""
+    import base64
+    import io
+    import pickle
+    import urllib.request
+    import zlib
+
+    class _SemGlobais(pickle.Unpickler):
+        def find_class(self, mod, nome):
+            raise pickle.UnpicklingError(f"proibido: {mod}.{nome}")
+
+    def privados(txt: str) -> list:
+        try:
+            v = _SemGlobais(io.BytesIO(zlib.decompress(base64.b64decode(txt)))).load()
+            return json.loads(v) if isinstance(v, str) else list(v)
+        except Exception:
+            return []
+
+    por_dif: Dict[str, List[dict]] = {"easy": [], "medium": []}
+    with urllib.request.urlopen(LCB_URL, timeout=120) as resp:
+        for linha in resp:
+            try:
+                r = json.loads(linha)
+            except ValueError:
+                continue
+            pub = json.loads(r.get("public_test_cases") or "[]")
+            texto = r.get("question_content") or ""
+            if r.get("difficulty") not in por_dif or not pub or any(t.get("testtype") != "stdin" for t in pub):
+                continue
+            if "absolute or relative error" in texto.lower():
+                continue   # saída com tolerância numérica: a comparação exata seria injusta
+            priv = [t for t in privados(r.get("private_test_cases") or "")
+                    if t.get("testtype") == "stdin" and len(t["input"]) + len(t["output"]) < 4000][:8]
+            testes = [{"entrada": t["input"], "saida": t["output"]} for t in pub + priv]
+            if len(testes) < 5:
+                continue
+            por_dif[r["difficulty"]].append({"id": r["question_id"], "titulo": r["question_title"], "dificuldade": r["difficulty"],
+                                             "enunciado": texto, "testes": testes})
+    for v in por_dif.values():
+        v.sort(key=lambda x: x["id"])
+    return _intercalar([por_dif["easy"], por_dif["medium"]])[:maximo]
+
+
 def _visao(maximo: int) -> List[dict]:
     return visao_gerador.construir_itens(maximo)
 
 
 CONSTRUTORES = {"mmlu_pt": _mmlu_pt, "mmlu_pro": _mmlu_pro, "capitu": _capitu, "ifeval": _ifeval,
-                "bfcl": _bfcl, "humaneval": _humaneval, "gsm8k": _gsm8k, "visao": _visao,
+                "bfcl": _bfcl, "humaneval": _humaneval, "gsm8k": _gsm8k, "visao": _visao, "math": _math, "lcb": _lcb,
                 "visao_leve": visao_gerador.construir_itens_leve}
 _ARQUIVO = {"bfcl_prompt": "bfcl", "bfcl_native": "bfcl"}
 

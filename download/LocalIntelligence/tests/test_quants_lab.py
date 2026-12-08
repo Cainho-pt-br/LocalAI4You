@@ -12,7 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from li import aposentados, config, decide, desafio, lab, parque, quants, resultados  # noqa: E402
-from li.bench import amostras, pontuacao, visao_gerador  # noqa: E402
+from li.bench import amostras, pontuacao, suites, visao_gerador  # noqa: E402
 from li.fontes import hf  # noqa: E402
 from li.util import agora_iso, gravar_json  # noqa: E402
 
@@ -152,7 +152,7 @@ class TestPlanoDeMedicao(_Isolado):
         self.assertTrue(passos["medir-novos"]["recomendado"] and passos["medir-novos"]["minutos"] >= 1)
         niveis = {m["id"]: m["nivel"] for m in pl["modelos"]}
         self.assertEqual((niveis["vazio:5b"], niveis["raso:5b"], niveis["pleno:5b"]), (None, "rapido", "padrao"))
-        self.assertEqual(len(pl["testes"]), 9)
+        self.assertEqual(len(pl["testes"]), len(suites.ORDEM))
         self.assertTrue(all(t["mede"] for t in pl["testes"]))
 
     def test_modelo_sem_ferramentas_nao_e_cobrado_pelo_teste_que_nao_pode_fazer(self):
