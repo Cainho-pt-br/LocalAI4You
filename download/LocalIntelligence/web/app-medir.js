@@ -125,7 +125,9 @@ function tabelaModelos(pl) {
     const qL = tagQuantModelo(m.id);
     return h('tr', {},
       h('td', {}, h('b', { title: m.id }, nomeL), h('div', { class: 'sub' }, `${qL || m.quant || ''} · ${fmtGB(m.bytes)}`)),
-      h('td', {}, m.n_itens ? [chip(NIVEL_NOME[m.nivel] || 'parcial', m.nivel === 'padrao' || m.nivel === 'profundo' ? 'ok' : 'warn'), ' ', h('span', { class: 'sub' }, `${m.n_itens} itens`)] : chip('sem nota', 'bad')),
+      h('td', {}, m.n_itens ? [chip(NIVEL_NOME[m.nivel] || 'parcial', m.nivel === 'padrao' || m.nivel === 'profundo' ? 'ok' : 'warn'), ' ', h('span', { class: 'sub' }, `${m.n_itens} itens`)] : (m.regua_anterior
+        ? h('span', { title: 'Medido antes da correção das notas (letra lida errada, erros descartados, respostas cortadas). A nota antiga não se mistura com a atual: meça de novo.' }, chip('régua anterior', 'warn'))
+        : chip('sem nota', 'bad'))),
       h('td', { class: 'sub' }, m.ultima ? m.ultima.slice(0, 10).split('-').reverse().join('/') : '—'),
       h('td', {}, m.sonda ? h('span', {}, '✔ ', m.ctx_max_gpu ? fmtCtx(m.ctx_max_gpu) + ' GPU' : '') : chip('não medida', 'neutro')),
       h('td', {}, m.tem_thinking ? (m.think ? '✔' : chip('não medido', 'neutro')) : h('span', { class: 'sub' }, 'n/a')),

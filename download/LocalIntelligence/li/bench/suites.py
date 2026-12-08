@@ -14,19 +14,32 @@ EXIGE = {"bfcl_native": ["tools"], "visao": ["vision"], "visao_leve": ["vision"]
 SUITES_EXTRAS = ["visao_leve", "visao_fotos"]  # capacidade que o modelo precisa declarar no /api/show
 # suítes usadas no modo "raciocínio" (think ligado): onde pensar mais ajuda e custa o que vale
 SUITES_THINK = ["mmlu_pro", "gsm8k", "humaneval"]
+# Suítes com resposta curta de propósito (pergunta natural, a nota lê a 1ª menção): bater no limite ali não é "cortado".
+CORTE_TOLERADO = {"visao_leve", "visao_fotos"}
 
 
 def _perguntar(oll: Ollama, modelo: str, msgs: List[dict], ctx: int, max_tokens: int, think: Any,
                tools: Optional[list] = None) -> tuple:
-    """Chama o modelo. Se a resposta veio vazia porque o 'pensar' comeu o orçamento, repete com 4× tokens."""
+    """Chama o modelo. Se a resposta veio vazia porque o 'pensar' comeu o orçamento, repete com 4× tokens.
+    Anota em r["_max_tokens"] o limite da chamada que valeu, para detectar resposta cortada."""
     t0 = time.perf_counter()
     r = oll.chat(modelo, msgs, ctx=ctx, max_tokens=max_tokens, think=think, tools=tools)
     reintentou = False
     msg = r.get("message") or {}
     if not P.limpar(msg.get("content", "")) and not msg.get("tool_calls") and int(r.get("eval_count", 0)) >= max_tokens - 2:
-        r = oll.chat(modelo, msgs, ctx=ctx, max_tokens=min(max_tokens * 4, 6144), think=think, tools=tools)
+        max_tokens = min(max_tokens * 4, 6144)
+        r = oll.chat(modelo, msgs, ctx=ctx, max_tokens=max_tokens, think=think, tools=tools)
         reintentou = True
+    r["_max_tokens"] = max_tokens
     return r, reintentou, time.perf_counter() - t0
+
+
+def cortado(r: dict) -> bool:
+    """A resposta parou no limite de tokens (o Ollama diz done_reason="length"; versões antigas, só pela contagem)."""
+    if r.get("done_reason") == "length":
+        return True
+    lim = int(r.get("_max_tokens") or 0)
+    return bool(lim) and int(r.get("eval_count") or 0) >= lim
 
 
 def _metricas(r: dict, lat: float, ctx: int, reintentou: bool) -> dict:
@@ -179,10 +192,21 @@ def executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, mo
         resp = P.limpar(msg.get("content", ""))
         if msg.get("tool_calls") and not resp:
             resp = json.dumps(msg["tool_calls"], ensure_ascii=False)
-        return {"ok": bool(ok), "valido": not m["truncado"], "det": det, "resp": resp[:1200], **m,
-                "pensou": bool(msg.get("thinking"))}
+        out = {"ok": bool(ok), "valido": not m["truncado"], "det": det, "resp": resp[:1200], **m,
+               "pensou": bool(msg.get("thinking")), "cortado": cortado(r)}
+        if out["cortado"] and suite not in CORTE_TOLERADO:
+            # parou no limite de tokens: um acerto aqui seria sorte (o GSM8K pegava o "último número" do meio da conta)
+            out["ok"] = False
+            out["falha"] = "cortado"
+        return out
     except ErroOllama as e:
-        return {"ok": False, "valido": False, "det": {"erro": str(e)[:300]}, "resp": "", "lat": round(time.perf_counter() - t0, 2)}
+        lat_e = round(time.perf_counter() - t0, 2)
+        if getattr(e, "tipo", "") in ("tempo", "http"):
+            # o modelo não respondeu (lento, travou, faltou memória): conta como erro. Descartar favorecia o modelo instável.
+            return {"ok": False, "valido": True, "falha": "tempo" if e.tipo == "tempo" else "erro_api",
+                    "det": {"erro": str(e)[:300]}, "resp": "", "lat": lat_e}
+        # Ollama fora do ar ou cancelamento: problema da máquina, não do modelo — não entra na nota (refaz depois)
+        return {"ok": False, "valido": False, "falha": "infra", "det": {"erro": str(e)[:300]}, "resp": "", "lat": lat_e}
     except Exception as e:  # corretor quebrou: não pune o modelo
         return {"ok": False, "valido": False, "det": {"erro": f"corretor: {type(e).__name__}: {e}"[:300]}, "resp": "",
                 "lat": round(time.perf_counter() - t0, 2)}

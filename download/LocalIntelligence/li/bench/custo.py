@@ -22,8 +22,12 @@ BUDGET_RECOMENDADO_S = 90 * 60     # o que o painel sugere como padrão para o c
 LIMITE_DURO_S = 3 * 3600           # acima disso o servidor reduz o nível sozinho (a menos que o usuário force)
 
 
-def itens_do_nivel(nivel: str) -> int:
-    return sum(n for s, n in amostras.NIVEIS[nivel].items() if s in suites.ORDEM)
+SUITES_VISAO = {s for s, caps in suites.EXIGE.items() if "vision" in caps}
+
+
+def itens_do_nivel(nivel: str, visao: bool = True) -> int:
+    """Itens de texto + a suíte "visao" da ordem padrão (essa só para quem declara visão: o runner pula as outras)."""
+    return sum(n for s, n in amostras.NIVEIS[nivel].items() if s in suites.ORDEM and (visao or s not in SUITES_VISAO))
 
 
 def itens_visao(nivel: str) -> int:
@@ -49,8 +53,10 @@ def seg_por_imagem(maq: dict, peso_bytes: int) -> float:
 
 
 def segundos(maq: dict, pesos: List[int], nivel: str, visao: Optional[List[bool]] = None) -> int:
-    """`visao[i]` = o modelo i declara visão (então roda também as imagens do nível)."""
-    total = sum(seg_por_item(maq, p) for p in pesos) * itens_do_nivel(nivel)
+    """`visao[i]` = o modelo i declara visão (então roda também as imagens do nível). Sem `visao`, conta como se ninguém
+    declarasse: antes a suíte de visão entrava na conta de todos e superestimava o tempo de quem não lê imagem."""
+    flags = list(visao) if visao else [False] * len(pesos)
+    total = sum(seg_por_item(maq, p) * itens_do_nivel(nivel, v) for p, v in zip(pesos, flags))
     if visao:
         total += sum(seg_por_imagem(maq, p) for p, v in zip(pesos, visao) if v) * itens_visao(nivel)
     return int(total)
@@ -60,7 +66,7 @@ def tabela(maq: dict, pesos: List[int], visao: Optional[List[bool]] = None) -> L
     out = []
     for nv in ORDEM:
         seg = segundos(maq, pesos, nv, visao)
-        out.append({"id": nv, "itens": itens_do_nivel(nv), "imagens": itens_visao(nv) if visao and any(visao) else 0,
+        out.append({"id": nv, "itens": itens_do_nivel(nv, bool(visao and any(visao))), "imagens": itens_visao(nv) if visao and any(visao) else 0,
                     "segundos": seg, "minutos": max(1, round(seg / 60))})
     return out
 
