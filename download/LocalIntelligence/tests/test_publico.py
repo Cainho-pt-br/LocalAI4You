@@ -1,11 +1,11 @@
-"""Notas públicas (Artificial Analysis): casamento de nomes local→AA, 'não publicado' ≠ 0, chave só lida, duas fontes."""
+"""Nota pública (Epoch AI): casamento de nomes local→público, comparação justa (empate por intervalo), sem nota ≠ 0,
+dados embutidos, atualização automática sem chave e regra das duas fontes."""
 import io
 import json
-import os
 import sys
 import tempfile
 import unittest
-import urllib.error
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -14,174 +14,173 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from li import config, publico  # noqa: E402
 from li.util import gravar_json  # noqa: E402
 
-SNAP = {
-    "fonte": "Artificial Analysis", "indice_versao": "v5.0.2", "coletado": "2026-12-01",
-    "metricas": {"agente": "AutomationBench-AA", "software": "Terminal-Bench 4.1", "contexto_longo": "AA-LCR v1.1"},
-    "modelos": [
-        {"nome": "Claude 4.5 Haiku (Non-reasoning)", "empresa": "Anthropic", "nuvem": True, "aa_slug": "claude-4-5-haiku",
-         "indice": 40, "agente": 30, "software": 25, "contexto_longo": 60},
-        {"nome": "Claude 4.5 Sonnet (Reasoning)", "empresa": "Anthropic", "nuvem": True, "aa_slug": "claude-4-5-sonnet-thinking",
-         "indice": 60, "agente": None, "software": "N/A", "contexto_longo": 70},
-        {"nome": "Qwen3.5 4B (Reasoning)", "empresa": "Alibaba", "nuvem": False, "aa_slug": "qwen3-5-4b", "indice": 27,
-         "contexto_longo": 63.0},
-        {"nome": "Qwen3.5 4B (Non-reasoning)", "empresa": "Alibaba", "nuvem": False, "aa_slug": "qwen3-5-4b-instruct", "indice": 18},
-        {"nome": "Qwen3 30B A3B 2507 (Reasoning)", "empresa": "Alibaba", "nuvem": False, "aa_slug": "qwen3-30b-2507", "indice": 30},
-        {"nome": "Gemma 4 E4B", "empresa": "Google", "nuvem": False, "aa_slug": "gemma-4-e4b", "indice": 20},
-        {"nome": "Llama 3.1 Instruct 8B", "empresa": "Meta", "nuvem": False, "aa_slug": "llama-3-1-8b", "indice": 12},
-        {"nome": "Llama 3.1 Nemotron 8B", "empresa": "NVIDIA", "nuvem": False, "aa_slug": "nemotron-8b", "indice": 14},
-        {"nome": "Phi-4 14B", "empresa": "Microsoft", "nuvem": False, "aa_slug": "phi-4", "indice": 25},
-        {"nome": "Phi 4 14B Reasoning Plus", "empresa": "Microsoft", "nuvem": False, "aa_slug": "phi-4-rp", "indice": 29},
-    ],
-}
+CSV = """Model,Display name,eci,eci_ci_low,eci_ci_high,date,Organization,Country (of organization),Model accessibility,Accessibility group,model_versions
+Claude Haiku 5.5,Claude Haiku 5.5,160.08,157.93,162.45,2026-10-07,Anthropic,USA,API access,Closed weights,
+Claude Haiku 4.5,Claude Haiku 4.5,142.68,140.97,144.35,2025-10-15,Anthropic,USA,API access,Closed weights,
+Claude 3.5 Sonnet (October 2024),Claude 3.5 Sonnet (October 2024),133.28,131.07,135.41,2024-10-22,Anthropic,USA,API access,Closed weights,
+Qwen3.5-9B,Qwen3.5-9B,139.52,137.3,141.69,2026-02-24,Alibaba,China,Open weights (restricted use),Open weights,
+Qwen3-30B-A3B,Qwen3-30B-A3B,134.26,131.46,136.85,2025-04-29,Alibaba,China,Open weights (unrestricted),Open weights,
+Qwen3-30B-A3B-Instruct (Jul 2025),Qwen3-30B-A3B-Instruct (Jul 2025),134.89,132.07,137.57,2025-07-29,Alibaba,China,Open weights,Open weights,
+Qwen3-235B-A22B-Thinking (Jul 2025),Qwen3-235B-A22B-Thinking (Jul 2025),143.27,141.37,145.13,2025-07-25,Alibaba,China,Open weights,Open weights,
+Qwen3-8B,Qwen3-8B,132.2,129.17,135.04,2025-04-28,Alibaba,China,Open weights (unrestricted),Open weights,
+gpt-oss-20b,gpt-oss-20b,134.97,132.48,137.29,2025-08-05,OpenAI,USA,Open weights (unrestricted),Open weights,
+Gemma 4 26B A4B,Gemma 4 26B A4B,141.57,139.15,143.95,2026-04-02,Google DeepMind,USA,Open weights,Open weights,
+Gemma 4 31B IT,Gemma 4 31B IT,144.09,141.72,146.55,2026-04-02,Google DeepMind,USA,Open weights,Open weights,
+Llama 3.1-8B,Llama 3.1-8B,110.97,,,2024-07-23,Meta AI,USA,Open weights,Open weights,
+Phi-4,Phi-4,129.29,126.27,132.05,2024-12-12,Microsoft Research,USA,Open weights,Open weights,
+Qwen2.5-Coder (7B),Qwen2.5-Coder (7B),107.74,104.0,111.0,2024-09-19,Alibaba,China,Open weights,Open weights,
+Sem nota,Sem nota,,,,2024-01-01,X,USA,API access,Closed weights,
+"""
 
 
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
-        self.orig = (config.ESTADO, config.CACHE, config.CONFIG_ARQ)
+        self.orig = (config.ESTADO, config.CACHE, config.CONFIG_ARQ, config.RAIZ)
         config.ESTADO, config.CACHE, config.CONFIG_ARQ = base / "estado", base / "cache", base / "estado" / "config.json"
+        config.RAIZ = base / "app"
+        (config.RAIZ / "data").mkdir(parents=True)
         config.ESTADO.mkdir()
-        self.env = mock.patch.dict(os.environ, {"AA_API_KEY": ""})
-        self.env.start()
+        self.snap = publico.converter_csv(CSV, "2026-12-01")
+        gravar_json(publico._arq_embutido(), self.snap)
+        publico._ultima_tentativa.update(t=0.0, erro=None)
 
     def tearDown(self):
-        self.env.stop()
-        config.ESTADO, config.CACHE, config.CONFIG_ARQ = self.orig
+        config.ESTADO, config.CACHE, config.CONFIG_ARQ, config.RAIZ = self.orig
         self.tmp.cleanup()
 
     def mods(self):
-        return publico._preparar(SNAP)
+        return publico._preparar(self.snap)
 
 
 class TestCasamento(Base):
-    def casa(self, mid, apelidos=None):
-        return publico.casar(mid, self.mods(), apelidos or {})
+    def nome(self, mid, apelidos=None):
+        m = publico.casar(mid, self.mods(), apelidos if apelidos is not None else {})["modelo"]
+        return m["nome"] if m else None
 
     def test_familia_e_tamanho(self):
-        for mid in ("qwen3.5:4b", "qwen3.5:4b-q4_K_M", "hf.co/unsloth/Qwen3.5-4B-GGUF:Q4_K_M"):
-            c = self.casa(mid)
-            self.assertEqual(c["base"], "qwen3.5 4b", mid)
-            self.assertEqual({x["aa_slug"] for x in c["aa"]}, {"qwen3-5-4b", "qwen3-5-4b-instruct"})
-
-    def test_gemma_tamanho_efetivo(self):
-        self.assertEqual(self.casa("gemma4:e4b")["base"], "gemma 4 e4b")
-        self.assertEqual(self.casa("gemma4:4b")["aa"], [])   # 4b ≠ e4b: não chuta
-
-    def test_sufixo_instruct_ignorado(self):
-        self.assertEqual(self.casa("llama3.1:8b")["base"], "llama 3.1 instruct 8b")
+        for mid, esperado in [("qwen3.5:9b", "Qwen3.5-9B"), ("qwen3.5:9b-q4_K_M", "Qwen3.5-9B"),
+                              ("hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M", "Qwen3.5-9B"), ("qwen3:8b", "Qwen3-8B"),
+                              ("gpt-oss:20b", "gpt-oss-20b"), ("gemma4:26b", "Gemma 4 26B A4B"),
+                              ("gemma4:31b", "Gemma 4 31B IT"), ("llama3.1:8b", "Llama 3.1-8B"),
+                              ("qwen2.5-coder:7b", "Qwen2.5-Coder (7B)")]:
+            self.assertEqual(self.nome(mid), esperado, mid)
 
     def test_parente_nao_casa(self):
-        c = self.casa("qwen3:30b-a3b")
-        self.assertEqual(c["aa"], [])
+        self.assertEqual(self.nome("qwen3:30b"), "Qwen3-30B-A3B")   # a versão de jul/2025 é outro modelo
+        self.assertIsNone(self.nome("qwen3:235b"))                  # só existe a 'Thinking (Jul 2025)'
+        c = publico.casar("qwen3:235b", self.mods(), {})
         self.assertIn("parecidas", c["motivo"])
-        self.assertEqual(self.casa("phi4:14b")["base"], "phi-4 14b")   # 'Reasoning Plus' é outro modelo
 
-    def test_sem_tamanho_ou_desconhecido(self):
-        self.assertEqual(self.casa("llama3.2:latest")["aa"], [])
-        self.assertEqual(self.casa("mistral:7b")["motivo"], "a AA não publicou este modelo")
+    def test_sem_nota(self):
+        for mid in ("gemma3:4b", "llama3.2:latest", "deepseek-r1:14b", "qwen3.5:4b"):
+            self.assertIsNone(self.nome(mid), mid)
 
     def test_apelidos(self):
-        c = self.casa("qwen3:30b-a3b", {"qwen3:30b-a3b": "qwen3-30b-2507"})
-        self.assertEqual(c["regra"], "apelido")
-        self.assertEqual(c["base"], "qwen3 30b a3b 2507")
-        c = self.casa("qwen3.5:4b", {"qwen35:4b": ""})   # familia:tamanho vazio = sem nota de propósito
-        self.assertEqual(c["aa"], [])
-        self.assertIn("apelidos", c["motivo"])
-        self.assertIn("não está", self.casa("x:7b", {"x:7b": "nao-existe"})["motivo"])
+        self.assertIsNone(self.nome("phi4:14b"))
+        self.assertEqual(self.nome("phi4:14b", {"phi4:14b": "Phi-4"}), "Phi-4")
+        self.assertIsNone(self.nome("qwen3:8b", {"qwen3:8b": ""}))
+        self.assertIn("não está", publico.casar("x:7b", self.mods(), {"x:7b": "Nada"})["motivo"])
 
-    def test_variante_por_modo(self):
-        g = self.casa("qwen3.5:4b")["aa"]
-        self.assertEqual(publico.escolher_variante(g, True)["aa_slug"], "qwen3-5-4b")
-        self.assertEqual(publico.escolher_variante(g, False)["aa_slug"], "qwen3-5-4b-instruct")
-        self.assertIsNone(publico.escolher_variante(g, None))   # não escolhe por nós
-        self.assertEqual(publico.escolher_variante(self.casa("gemma4:e4b")["aa"], None)["aa_slug"], "gemma-4-e4b")
+    def test_apelidos_padrao_da_config(self):
+        self.assertEqual(publico.casar("phi4:14b", self.mods())["modelo"]["nome"], "Phi-4")
 
 
-class TestDadosEChave(Base):
-    def test_nao_publicado_nunca_zero(self):
-        m = {x["aa_slug"]: x for x in self.mods()}
-        self.assertIsNone(m["claude-4-5-sonnet-thinking"]["software"])   # "N/A"
-        self.assertIsNone(m["claude-4-5-sonnet-thinking"]["agente"])
-        self.assertIsNone(m["gemma-4-e4b"]["agente"])
+class TestDados(Base):
+    def test_csv(self):
+        m = {x["nome"]: x for x in self.snap["modelos"]}
+        self.assertNotIn("Sem nota", m)                      # sem nota: fora, nunca 0
+        self.assertIs(m["Claude Haiku 5.5"]["aberto"], False)
+        self.assertEqual(m["Claude Haiku 5.5"]["ic"], [157.9, 162.4])
+        self.assertIsNone(m["Llama 3.1-8B"]["ic"])
+        self.assertEqual((self.snap["fonte"], self.snap["licenca"]), ("Epoch AI", "CC BY 4.0"))
 
-    def test_conversao_api(self):
-        env = {"tier": "free", "intelligence_index_version": 5, "data": [
-            {"name": "Claude 4.5 Haiku (Non-reasoning)", "slug": "claude-4-5-haiku", "model_creator": {"name": "Anthropic"},
-             "evaluations": {"artificial_analysis_intelligence_index": 40.2, "aa_lcr": 0.63, "terminalbench_v4_1": None}}]}
-        s = publico.converter_api(env, "free")
-        m = s["modelos"][0]
-        self.assertEqual((s["indice_versao"], m["indice"], m["contexto_longo"], m["software"]), ("v5", 40.2, 63.0, None))
-        self.assertEqual((m["variante"], m["url"]), ("Non-reasoning", "https://artificialanalysis.ai/models/claude-4-5-haiku"))
-
-    def test_chave_so_lida_de_config(self):
-        self.assertIsNone(publico.chave())
-        r = publico.buscar()
-        self.assertEqual(r["erro"], "sem_chave")
-        (config.ESTADO / publico.ARQ_CHAVE).write_text("  aa-xyz\n", encoding="utf-8")
-        self.assertEqual(publico.chave(), "aa-xyz")
-        with mock.patch.dict(os.environ, {"AA_API_KEY": "env-key"}):
-            self.assertEqual(publico.chave(), "env-key")
-        self.assertNotIn("aa-xyz", json.dumps(publico.estado()))   # a chave nunca volta para a tela
-
-    def test_busca_cai_no_plano_gratis_e_guarda(self):
-        (config.ESTADO / publico.ARQ_CHAVE).write_text("k", encoding="utf-8")
+    def test_atualiza_sozinho_e_guarda(self):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr(publico.CSV_ECI, CSV * 1)
         pedidos = []
 
         def falso(req, timeout=0):
             pedidos.append(req.full_url)
-            self.assertEqual(req.get_header("X-api-key"), "k")
-            if "/free" not in req.full_url:
-                raise urllib.error.HTTPError(req.full_url, 403, "pro", {}, io.BytesIO(b"{}"))
-            corpo = {"tier": "free", "intelligence_index_version": 5, "pagination": {"has_more": False},
-                     "data": [{"name": "Gemma 4 E4B", "slug": "gemma-4-e4b", "evaluations": {"artificial_analysis_intelligence_index": 20}}]}
+            self.assertIsNone(req.get_header("X-api-key"))   # sem chave nenhuma
             r = mock.MagicMock()
-            r.__enter__.return_value.read.return_value = json.dumps(corpo).encode()
-            r.__enter__.return_value.headers = {}
+            r.__enter__.return_value.read.return_value = buf.getvalue()
             return r
-        with mock.patch("urllib.request.urlopen", falso):
-            r = publico.buscar()
-            self.assertTrue(r["ok"])
-            self.assertEqual((r["plano"], r["indice_versao"]), ("free", "v5"))
-            n = len(pedidos)
-            self.assertTrue(publico.buscar()["do_cache"])   # 1×/semana: não pede de novo
-            self.assertEqual(len(pedidos), n)
+        with mock.patch.object(publico, "MIN_MODELOS", 5), mock.patch("urllib.request.urlopen", falso):
+            self.assertTrue(publico.atualizar()["atualizado"])            # embutido de 2026-12-01: velho
+            self.assertFalse(publico.atualizar()["atualizado"])           # agora novo: não baixa de novo
+        self.assertEqual(len(pedidos), 1)
+        self.assertEqual(publico.snapshot()["coletado"], publico.date.today().isoformat())
 
-    def test_snapshot_do_usuario_sem_chave(self):
-        gravar_json(config.ESTADO / publico.ARQ_SNAPSHOT_USUARIO, SNAP)
-        self.assertEqual(publico.estado()["origem"], "arquivo do usuário")
+    def test_sem_internet_mantem_o_embutido(self):
+        with mock.patch("urllib.request.urlopen", side_effect=OSError("sem rede")):
+            r = publico.atualizar()
+        self.assertFalse(r["ok"])
+        self.assertEqual(publico.snapshot()["coletado"], "2026-12-01")
+        with mock.patch("urllib.request.urlopen") as u:   # espera 6 h antes de tentar de novo
+            publico.atualizar()
+            u.assert_not_called()
+
+    def test_formato_estranho_nao_substitui(self):
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr(publico.CSV_ECI, "Model,eci\nA,1\n")
+        r = mock.MagicMock()
+        r.__enter__.return_value.read.return_value = buf.getvalue()
+        with mock.patch("urllib.request.urlopen", return_value=r):
+            self.assertFalse(publico.atualizar(forcar=True)["ok"])
+        self.assertEqual(len(publico.snapshot()["modelos"]), 14)
 
 
 class TestComparacao(Base):
-    def setUp(self):
-        super().setUp()
-        gravar_json(config.ESTADO / publico.ARQ_SNAPSHOT_USUARIO, SNAP)
+    def test_veredito_por_intervalo(self):
+        m = {x["nome"]: x for x in self.mods()}
+        self.assertEqual(publico.veredito(m["Claude Haiku 5.5"], m["Qwen3.5-9B"]), "a")
+        self.assertEqual(publico.veredito(m["Qwen3-8B"], m["gpt-oss-20b"]), "empate")   # faixas se encostam
+        self.assertEqual(publico.veredito(m["Qwen3-30B-A3B"], m["Claude 3.5 Sonnet (October 2024)"]), "empate")
 
-    def test_tela(self):
-        r = publico.comparar("qwen3.5:4b", "claude-4-5-haiku", [{"id": "qwen3.5:4b", "raciocinio": True}, {"id": "llama3.2:latest"}])
-        self.assertTrue(all(x.get("nuvem") is not False for x in [r["comparacao"]["nuvem"]]))
-        self.assertNotIn("qwen3-5-4b", [x["slug"] for x in r["modelos_nuvem"]])   # só nuvem no seletor
-        met = {x["chave"]: x for x in r["comparacao"]["metricas"]}
-        self.assertEqual((met["indice"]["nuvem"], met["indice"]["local"]), (40, 27))
-        self.assertIsNone(met["agente"]["local"])
-        self.assertIn("não foi publicada", met["agente"]["frase"])
-        self.assertEqual(len(r["comparacao"]["avisos"]), 3)
-        self.assertIn("2026-12-01", r["comparacao"]["avisos"][2])
-        self.assertEqual(r["locais"][1]["variantes"], [])
+    def test_tela_seu_x_nuvem(self):
+        r = publico.comparar(None, None, [{"id": "qwen3.5:9b"}, {"id": "gemma3:4b"}])
+        c = r["comparacao"]
+        self.assertEqual(c["a"]["chave"], "seu:qwen3.5:9b")                 # padrão: o seu melhor com nota
+        self.assertEqual(c["b"]["chave"], "pub:Claude Haiku 5.5")           # padrão: a nuvem "de entrada" mais nova
+        self.assertEqual(c["veredito"], "b")
+        self.assertIn("melhor", c["frase"])
+        self.assertEqual(c["equivale_a"]["nome"], "Claude Haiku 4.5")       # 139,5 ≈ 142,7
+        self.assertEqual(len(c["avisos"]), 3)
+        self.assertFalse(c["dica_local"])
+        self.assertEqual([x["rotulo"] for x in r["nuvem"]][0], "Claude Haiku 5.5")
+        self.assertNotIn("Qwen3.5-9B", [x["rotulo"] for x in r["nuvem"]])
+        self.assertIsNone(r["seus"][1].get("eci"))
 
-    def test_sem_snapshot(self):
-        (config.ESTADO / publico.ARQ_SNAPSHOT_USUARIO).unlink()
-        r = publico.comparar(None, None, [{"id": "qwen3.5:4b"}])
-        self.assertIsNone(r["comparacao"])
-        self.assertFalse(r["estado"]["tem_dados"])
+    def test_tela_local_x_local_e_nuvem_x_nuvem(self):
+        r = publico.comparar("seu:qwen3:8b", "seu:gpt-oss:20b", [{"id": "qwen3:8b"}, {"id": "gpt-oss:20b"}])
+        self.assertEqual(r["comparacao"]["veredito"], "empate")
+        self.assertTrue(r["comparacao"]["dica_local"])
+        r = publico.comparar("pub:Claude Haiku 4.5", "pub:Claude Haiku 5.5", [])
+        self.assertEqual(r["comparacao"]["veredito"], "b")
+
+    def test_sem_nota_nao_vira_zero(self):
+        r = publico.comparar("seu:gemma3:4b", None, [{"id": "gemma3:4b"}])
+        self.assertIsNone(r["comparacao"]["a"].get("eci"))
+        self.assertNotIn("veredito", r["comparacao"])
 
     def test_duas_fontes(self):
-        rac = {"qwen3.5:4b": True}
-        self.assertTrue(publico.segunda_fonte("llama3.1:8b", "qwen3.5:4b", rac)["concorda"])    # 27 ≥ 12
-        self.assertFalse(publico.segunda_fonte("qwen3.5:4b", "llama3.1:8b", rac)["concorda"])   # 12 < 27
-        self.assertIsNone(publico.segunda_fonte("mistral:7b", "qwen3.5:4b", rac)["concorda"])    # sem nota
-        # modo desconhecido com 2 variantes (18..27) contra 25: inconclusivo, não decide
-        self.assertIsNone(publico.segunda_fonte("phi4:14b", "qwen3.5:4b", {})["concorda"])
+        self.assertTrue(publico.segunda_fonte("llama3.1:8b", "qwen3.5:9b")["concorda"])    # 139,5 > 111
+        self.assertFalse(publico.segunda_fonte("qwen3.5:9b", "llama3.1:8b")["concorda"])
+        self.assertTrue(publico.segunda_fonte("gpt-oss:20b", "qwen3:8b")["concorda"])      # empate: troca não piora
+        self.assertIsNone(publico.segunda_fonte("gemma3:4b", "qwen3:8b")["concorda"])
+        self.assertIsNone(publico.segunda_fonte("qwen3:8b", None)["concorda"])
+
+
+class TestEmbutido(unittest.TestCase):
+    def test_arquivo_do_pacote(self):
+        s = json.loads((Path(__file__).resolve().parent.parent / "data" / "referencias_publicas.json").read_text("utf-8"))
+        self.assertGreaterEqual(len(s["modelos"]), publico.MIN_MODELOS)
+        self.assertEqual(s["licenca"], "CC BY 4.0")
+        self.assertTrue(any(m["aberto"] is False for m in s["modelos"]) and any(m["aberto"] for m in s["modelos"]))
 
 
 if __name__ == "__main__":

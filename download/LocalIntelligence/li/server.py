@@ -279,16 +279,10 @@ def r_modelo(q, mid):
 
 def r_publico(q):
     from . import publico
-    inst = decide.modelos_do_boss(_oll()) if _oll().no_ar() else []
-    locais = [{"id": m["id"], "raciocinio": decide.raciocinio_local(m)} for m in inst]
-    return publico.comparar(q.get("local", [None])[0] or None, q.get("nuvem", [None])[0] or None, locais)
-
-
-def p_publico_atualizar(b):
-    from . import publico
-    r = publico.buscar(forcar=bool(b.get("forcar")))
-    _invalidar()
-    return r
+    publico.atualizar_em_segundo_plano()   # 1×/semana, sozinho; a resposta não espera a rede
+    o = _oll()
+    inst = decide.modelos_do_boss(o) if o.no_ar() else []
+    return publico.comparar(q.get("a", [None])[0] or None, q.get("b", [None])[0] or None, [{"id": m["id"]} for m in inst])
 
 
 def r_historico(q):
@@ -658,8 +652,7 @@ POST_ROTAS = {"/api/encerrar": p_encerrar, "/api/instalacao-antiga/remover": p_r
               "/api/baixar": p_baixar, "/api/atualizar": p_atualizar, "/api/promover": p_promover, "/api/veredito": p_veredito, "/api/remover": p_remover,
               "/api/offline/exportar": p_exportar, "/api/offline/verificar": p_verificar, "/api/cancelar": p_cancelar,
               "/api/config": p_config, "/api/relatorio/gerar": p_relatorio, "/api/radar/importar": p_radar_importar,
-              "/api/maquinas/registrar": p_maq_registrar, "/api/maquinas/remover": p_maq_remover, "/api/maquinas/sincronizar-radar": p_maq_sincronizar,
-              "/api/publico/atualizar": p_publico_atualizar}
+              "/api/maquinas/registrar": p_maq_registrar, "/api/maquinas/remover": p_maq_remover, "/api/maquinas/sincronizar-radar": p_maq_sincronizar}
 
 
 # ------------------------------------------------------------------ HTTP

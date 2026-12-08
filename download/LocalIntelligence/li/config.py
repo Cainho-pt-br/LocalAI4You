@@ -87,10 +87,14 @@ PADRAO = {
         "cogito:32b": "deepcogito/cogito-v1-preview-qwen-32B",
         "cogito:70b": "deepcogito/cogito-v1-preview-llama-70B",
     },
-    # Nota pública (Artificial Analysis): modelo local → slug da AA, quando a regra família+tamanho não basta.
-    # Chave = id do Ollama ("qwen3:30b") ou "familia:tamanho" ("qwen3:30b"); valor "" = "sem nota pública" de propósito.
-    # A chave da API NÃO fica aqui: variável AA_API_KEY ou estado/chave_artificial_analysis.txt (só o usuário cadastra).
-    "apelidos_aa": {},
+    # Nota pública (Epoch AI): modelo local → nome na lista pública, quando a regra família+tamanho não basta.
+    # Chave = id do Ollama ou "familia:tamanho"; valor "" = "sem nota pública" de propósito. Só ligar o MESMO modelo.
+    "apelidos_publicos": {
+        "phi4:14b": "Phi-4",
+        "mistral-nemo:12b": "Mistral NeMo",
+        "phi3:3.8b": "phi-3-mini 3.8B",
+        "phi3:14b": "phi-3-medium 14B",
+    },
     "quantizadores_confiaveis": ["unsloth", "bartowski", "lmstudio-community", "ggml-org", "mradermacher"],
     "broker_url": "",
     "backup_modelos_dir": "",       # pasta do kit offline (ex.: D:\\kit-offline) — vazio = não configurado

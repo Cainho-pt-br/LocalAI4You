@@ -1,0 +1,2907 @@
+{
+"fonte": "Epoch AI",
+"fonte_url": "https://epoch.ai/benchmarks",
+"licenca": "CC BY 4.0",
+"metrica": "ECI (Epoch Capabilities Index)",
+"coletado": "2026-12-08",
+"modelos": [
+{
+"nome": "Claude Fable 5.2",
+"empresa": "Anthropic",
+"eci": 172.9,
+"ic": [
+169.5,
+176.5
+],
+"lancamento": "2026-11-09",
+"aberto": false
+},
+{
+"nome": "Gemini 4 Neon",
+"empresa": "Google DeepMind",
+"eci": 171.6,
+"ic": [
+168.3,
+175.3
+],
+"lancamento": "2026-11-18",
+"aberto": false
+},
+{
+"nome": "GPT-6.2 Astra",
+"empresa": "OpenAI",
+"eci": 171.4,
+"ic": [
+168.1,
+174.9
+],
+"lancamento": "2026-11-17",
+"aberto": false
+},
+{
+"nome": "Gemini 4 Carbon",
+"empresa": "Google DeepMind",
+"eci": 168.9,
+"ic": [
+166.0,
+172.1
+],
+"lancamento": "2026-11-10",
+"aberto": false
+},
+{
+"nome": "GPT-6 Astra",
+"empresa": "OpenAI",
+"eci": 168.9,
+"ic": [
+166.0,
+171.9
+],
+"lancamento": "2026-09-03",
+"aberto": false
+},
+{
+"nome": "GPT-6.1 Sol",
+"empresa": "OpenAI",
+"eci": 168.3,
+"ic": [
+165.5,
+171.4
+],
+"lancamento": "2026-09-29",
+"aberto": false
+},
+{
+"nome": "Claude Opus 5.5",
+"empresa": "Anthropic",
+"eci": 168.3,
+"ic": [
+165.5,
+171.3
+],
+"lancamento": "2026-09-22",
+"aberto": false
+},
+{
+"nome": "GPT-6.2 Sol",
+"empresa": "OpenAI",
+"eci": 168.1,
+"ic": [
+165.1,
+171.4
+],
+"lancamento": "2026-11-17",
+"aberto": false
+},
+{
+"nome": "GPT-6.1 Terra",
+"empresa": "OpenAI",
+"eci": 167.1,
+"ic": [
+164.3,
+170.2
+],
+"lancamento": "2026-10-26",
+"aberto": false
+},
+{
+"nome": "Claude Fable 5.1",
+"empresa": "Anthropic",
+"eci": 166.7,
+"ic": [
+164.1,
+169.6
+],
+"lancamento": "2026-09-01",
+"aberto": false
+},
+{
+"nome": "Gemini 4 Hydrogen",
+"empresa": "Google DeepMind",
+"eci": 166.3,
+"ic": [
+163.5,
+169.3
+],
+"lancamento": "2026-11-12",
+"aberto": false
+},
+{
+"nome": "Gemini 4 Argon",
+"empresa": "Google DeepMind",
+"eci": 166.3,
+"ic": [
+163.7,
+169.1
+],
+"lancamento": "2026-10-13",
+"aberto": false
+},
+{
+"nome": "Claude Sonnet 5.5",
+"empresa": "Anthropic",
+"eci": 166.2,
+"ic": [
+163.6,
+168.9
+],
+"lancamento": "2026-09-28",
+"aberto": false
+},
+{
+"nome": "Claude Opus 5",
+"empresa": "Anthropic",
+"eci": 164.4,
+"ic": [
+162.0,
+167.1
+],
+"lancamento": "2026-07-24",
+"aberto": false
+},
+{
+"nome": "Claude Fable 5",
+"empresa": "Anthropic",
+"eci": 163.9,
+"ic": [
+161.5,
+166.5
+],
+"lancamento": "2026-06-09",
+"aberto": false
+},
+{
+"nome": "GPT-6 Sol",
+"empresa": "OpenAI",
+"eci": 163.5,
+"ic": [
+161.2,
+166.1
+],
+"lancamento": "2026-09-22",
+"aberto": false
+},
+{
+"nome": "GPT-5.6 Sol",
+"empresa": "OpenAI",
+"eci": 162.8,
+"ic": [
+160.5,
+165.3
+],
+"lancamento": "2026-07-09",
+"aberto": false
+},
+{
+"nome": "GPT-5.5 Pro",
+"empresa": "OpenAI",
+"eci": 162.7,
+"ic": [
+160.1,
+165.6
+],
+"lancamento": "2026-04-23",
+"aberto": false
+},
+{
+"nome": "Muse Wonder",
+"empresa": "Meta AI",
+"eci": 161.7,
+"ic": [
+159.5,
+164.1
+],
+"lancamento": "2026-10-12",
+"aberto": false
+},
+{
+"nome": "Kimi K3.1 Pro",
+"empresa": "Moonshot",
+"eci": 160.9,
+"ic": [
+158.7,
+163.3
+],
+"lancamento": "2026-10-23",
+"aberto": true
+},
+{
+"nome": "GPT-5.6 Terra",
+"empresa": "OpenAI",
+"eci": 160.6,
+"ic": [
+158.4,
+163.1
+],
+"lancamento": "2026-07-09",
+"aberto": false
+},
+{
+"nome": "GPT-5.4 Pro",
+"empresa": "OpenAI",
+"eci": 160.2,
+"ic": [
+157.8,
+162.9
+],
+"lancamento": "2026-03-05",
+"aberto": false
+},
+{
+"nome": "Claude Haiku 5.5",
+"empresa": "Anthropic",
+"eci": 160.1,
+"ic": [
+157.9,
+162.4
+],
+"lancamento": "2026-10-07",
+"aberto": false
+},
+{
+"nome": "GPT-5.5",
+"empresa": "OpenAI",
+"eci": 160.1,
+"ic": [
+158.0,
+162.3
+],
+"lancamento": "2026-04-23",
+"aberto": false
+},
+{
+"nome": "Qwen4-Max",
+"empresa": "Alibaba",
+"eci": 159.8,
+"ic": [
+157.5,
+162.2
+],
+"lancamento": "2026-11-16",
+"aberto": false
+},
+{
+"nome": "Claude Opus 4.8",
+"empresa": "Anthropic",
+"eci": 159.7,
+"ic": [
+157.7,
+162.0
+],
+"lancamento": "2026-05-28",
+"aberto": false
+},
+{
+"nome": "DeepSeek V4.1 Flash 1017",
+"empresa": "DeepSeek",
+"eci": 159.2,
+"ic": [
+157.1,
+161.6
+],
+"lancamento": "2026-10-17",
+"aberto": true
+},
+{
+"nome": "Gemini 3.8 Flash",
+"empresa": "Google DeepMind",
+"eci": 158.6,
+"ic": [
+156.6,
+160.8
+],
+"lancamento": "2026-09-02",
+"aberto": false
+},
+{
+"nome": "Kimi K3",
+"empresa": "Moonshot",
+"eci": 158.4,
+"ic": [
+156.4,
+160.5
+],
+"lancamento": "2026-07-16",
+"aberto": true
+},
+{
+"nome": "Gemini 3.7 Flash",
+"empresa": "Google DeepMind",
+"eci": 158.2,
+"ic": [
+156.2,
+160.3
+],
+"lancamento": "2026-08-13",
+"aberto": false
+},
+{
+"nome": "Muse Ember",
+"empresa": "Meta AI",
+"eci": 158.1,
+"ic": [
+155.9,
+160.5
+],
+"lancamento": "2026-11-09",
+"aberto": false
+},
+{
+"nome": "Muse Spark 1.3",
+"empresa": "Meta AI",
+"eci": 158.1,
+"ic": [
+156.0,
+160.3
+],
+"lancamento": "2026-09-02",
+"aberto": false
+},
+{
+"nome": "GPT-5.4",
+"empresa": "OpenAI",
+"eci": 157.8,
+"ic": [
+155.9,
+159.8
+],
+"lancamento": "2026-03-05",
+"aberto": false
+},
+{
+"nome": "Grok 4.6",
+"empresa": "xAI",
+"eci": 157.6,
+"ic": [
+155.7,
+159.8
+],
+"lancamento": "2026-08-12",
+"aberto": false
+},
+{
+"nome": "Qwen 3.8 Max",
+"empresa": "Alibaba",
+"eci": 157.4,
+"ic": [
+155.4,
+159.6
+],
+"lancamento": "2026-08-02",
+"aberto": false
+},
+{
+"nome": "Claude Opus 4.7",
+"empresa": "Anthropic",
+"eci": 157.3,
+"ic": [
+155.5,
+159.3
+],
+"lancamento": "2026-04-16",
+"aberto": false
+},
+{
+"nome": "GPT-5.2 Pro",
+"empresa": "OpenAI",
+"eci": 157.3,
+"ic": [
+155.0,
+159.9
+],
+"lancamento": "2025-12-11",
+"aberto": false
+},
+{
+"nome": "GLM-5.3",
+"empresa": "Z.ai (Zhipu AI)",
+"eci": 156.9,
+"ic": [
+154.8,
+159.1
+],
+"lancamento": "2026-08-14",
+"aberto": true
+},
+{
+"nome": "DeepSeek V4.1 Flash",
+"empresa": "DeepSeek",
+"eci": 156.9,
+"ic": [
+155.0,
+158.9
+],
+"lancamento": "2026-09-09",
+"aberto": true
+},
+{
+"nome": "Claude Sonnet 5",
+"empresa": "Anthropic",
+"eci": 156.8,
+"ic": [
+154.7,
+158.9
+],
+"lancamento": "2026-06-30",
+"aberto": false
+},
+{
+"nome": "GPT-5.6 Luna",
+"empresa": "OpenAI",
+"eci": 156.7,
+"ic": [
+154.9,
+158.6
+],
+"lancamento": "2026-07-09",
+"aberto": false
+},
+{
+"nome": "GPT-6 Luna",
+"empresa": "OpenAI",
+"eci": 156.4,
+"ic": [
+154.5,
+158.4
+],
+"lancamento": "2026-09-22",
+"aberto": false
+},
+{
+"nome": "Grok 4.7",
+"empresa": "xAI",
+"eci": 156.2,
+"ic": [
+154.4,
+158.2
+],
+"lancamento": "2026-09-21",
+"aberto": false
+},
+{
+"nome": "Claude Opus 4.6",
+"empresa": "Anthropic",
+"eci": 156.2,
+"ic": [
+154.4,
+158.1
+],
+"lancamento": "2026-02-05",
+"aberto": false
+},
+{
+"nome": "Gemini 3.1 Pro",
+"empresa": "Google DeepMind",
+"eci": 156.1,
+"ic": [
+154.4,
+157.9
+],
+"lancamento": "2026-02-19",
+"aberto": false
+},
+{
+"nome": "DeepSeek V4 Pro 0813",
+"empresa": "DeepSeek",
+"eci": 155.8,
+"ic": [
+154.0,
+157.8
+],
+"lancamento": "2026-08-13",
+"aberto": true
+},
+{
+"nome": "Qwen3.8 Max (0902)",
+"empresa": "Alibaba",
+"eci": 155.8,
+"ic": [
+153.8,
+158.1
+],
+"lancamento": "2026-09-01",
+"aberto": false
+},
+{
+"nome": "Muse Spark Open",
+"empresa": "Meta AI",
+"eci": 155.4,
+"ic": [
+153.3,
+157.6
+],
+"lancamento": "2026-10-15",
+"aberto": true
+},
+{
+"nome": "Gemini 3.5 Flash",
+"empresa": "Google DeepMind",
+"eci": 155.3,
+"ic": [
+153.5,
+157.2
+],
+"lancamento": "2026-05-19",
+"aberto": false
+},
+{
+"nome": "Gemini 3.6 Flash",
+"empresa": "Google DeepMind",
+"eci": 155.1,
+"ic": [
+153.3,
+157.1
+],
+"lancamento": "2026-07-21",
+"aberto": false
+},
+{
+"nome": "Grok 4.5",
+"empresa": "xAI",
+"eci": 154.9,
+"ic": [
+153.1,
+156.8
+],
+"lancamento": "2026-07-08",
+"aberto": false
+},
+{
+"nome": "Muse Spark 1.2",
+"empresa": "Meta AI",
+"eci": 154.8,
+"ic": [
+152.5,
+157.3
+],
+"lancamento": "2026-08-05",
+"aberto": false
+},
+{
+"nome": "Muse Spark 1.1",
+"empresa": "Meta AI",
+"eci": 154.8,
+"ic": [
+152.2,
+157.6
+],
+"lancamento": "2026-07-09",
+"aberto": false
+},
+{
+"nome": "Mistral Large 4",
+"empresa": "Mistral AI",
+"eci": 154.5,
+"ic": [
+151.8,
+157.2
+],
+"lancamento": "2026-10-29",
+"aberto": true
+},
+{
+"nome": "GPT-5.2",
+"empresa": "OpenAI",
+"eci": 154.5,
+"ic": [
+152.8,
+156.2
+],
+"lancamento": "2025-12-11",
+"aberto": false
+},
+{
+"nome": "Qwen3.7-Max",
+"empresa": "Alibaba",
+"eci": 154.4,
+"ic": [
+152.4,
+156.4
+],
+"lancamento": "2026-05-19",
+"aberto": false
+},
+{
+"nome": "DeepSeek V4 Flash 0731",
+"empresa": "DeepSeek",
+"eci": 154.3,
+"ic": [
+152.5,
+156.3
+],
+"lancamento": "2026-07-31",
+"aberto": true
+},
+{
+"nome": "GLM-5.3-Flash",
+"empresa": "Z.ai (Zhipu AI)",
+"eci": 153.6,
+"ic": [
+151.8,
+155.5
+],
+"lancamento": "2026-08-20",
+"aberto": true
+},
+{
+"nome": "Muse Spark",
+"empresa": "Meta AI",
+"eci": 153.1,
+"ic": [
+150.9,
+155.2
+],
+"lancamento": "2026-04-08",
+"aberto": false
+},
+{
+"nome": "GLM-5.2",
+"empresa": "Z.ai (Zhipu AI)",
+"eci": 153.0,
+"ic": [
+151.3,
+154.8
+],
+"lancamento": "2026-06-16",
+"aberto": true
+},
+{
+"nome": "Gemini 3 Pro",
+"empresa": "Google DeepMind",
+"eci": 153.0,
+"ic": [
+151.4,
+154.7
+],
+"lancamento": "2025-11-18",
+"aberto": false
+},
+{
+"nome": "Claude Sonnet 4.6",
+"empresa": "Anthropic",
+"eci": 152.7,
+"ic": [
+151.1,
+154.5
+],
+"lancamento": "2026-02-17",
+"aberto": false
+},
+{
+"nome": "Mistral Large 4 Preview",
+"empresa": "Mistral AI",
+"eci": 152.7,
+"ic": [
+150.9,
+154.7
+],
+"lancamento": "2026-10-06",
+"aberto": true
+},
+{
+"nome": "Qwen 3.8 27B",
+"empresa": "Alibaba",
+"eci": 152.6,
+"ic": [
+150.6,
+154.7
+],
+"lancamento": "2026-08-14",
+"aberto": true
+},
+{
+"nome": "Gemini 3 Flash",
+"empresa": "Google DeepMind",
+"eci": 152.3,
+"ic": [
+150.7,
+153.9
+],
+"lancamento": "2025-12-17",
+"aberto": false
+},
+{
+"nome": "Grok 4.20",
+"empresa": "xAI",
+"eci": 152.2,
+"ic": [
+150.5,
+154.0
+],
+"lancamento": "2026-02-17",
+"aberto": false
+},
+{
+"nome": "Kimi K2.6",
+"empresa": "Moonshot",
+"eci": 151.7,
+"ic": [
+150.0,
+153.6
+],
+"lancamento": "2026-04-20",
+"aberto": true
+},
+{
+"nome": "Claude Opus 4.5",
+"empresa": "Anthropic",
+"eci": 151.7,
+"ic": [
+150.2,
+153.4
+],
+"lancamento": "2025-11-24",
+"aberto": false
+},
+{
+"nome": "Inkling 2 Mini",
+"empresa": "Thinking Machines",
+"eci": 151.7,
+"ic": [
+149.8,
+153.6
+],
+"lancamento": "2026-11-20",
+"aberto": true
+},
+{
+"nome": "GPT-5 Pro",
+"empresa": "OpenAI",
+"eci": 151.3,
+"ic": [
+149.5,
+153.3
+],
+"lancamento": "2025-10-07",
+"aberto": false
+},
+{
+"nome": "Kimi K2.7 Code",
+"empresa": "Moonshot",
+"eci": 151.1,
+"ic": [
+149.1,
+153.1
+],
+"lancamento": "2026-06-12",
+"aberto": true
+},
+{
+"nome": "GPT-5.1",
+"empresa": "OpenAI",
+"eci": 150.9,
+"ic": [
+149.4,
+152.5
+],
+"lancamento": "2025-11-13",
+"aberto": false
+},
+{
+"nome": "Beam 1.0",
+"empresa": "Reflection",
+"eci": 150.8,
+"ic": [
+148.6,
+153.0
+],
+"lancamento": "2026-10-05",
+"aberto": true
+},
+{
+"nome": "Inkling-Small",
+"empresa": "Thinking Machines",
+"eci": 150.7,
+"ic": [
+149.0,
+152.6
+],
+"lancamento": "2026-07-15",
+"aberto": true
+},
+{
+"nome": "GLM-5.1",
+"empresa": "Z.ai (Zhipu AI)",
+"eci": 150.6,
+"ic": [
+148.6,
+152.7
+],
+"lancamento": "2026-04-07",
+"aberto": true
+},
+{
+"nome": "DeepSeek-V4-Pro",
+"empresa": "DeepSeek",
+"eci": 150.2,
+"ic": [
+148.4,
+152.0
+],
+"lancamento": "2026-04-24",
+"aberto": true
+},
+{
+"nome": "GPT-5",
+"empresa": "OpenAI",
+"eci": 150.0,
+"ic": null,
+"lancamento": "2025-08-07",
+"aberto": false
+},
+{
+"nome": "Grok 4.3 Beta",
+"empresa": "xAI",
+"eci": 149.9,
+"ic": [
+148.0,
+151.9
+],
+"lancamento": "2026-04-17",
+"aberto": false
+},
+{
+"nome": "Qwen 3.6 Max (Preview)",
+"empresa": "Alibaba",
+"eci": 149.8,
+"ic": [
+147.8,
+151.9
+],
+"lancamento": "2026-04-20",
+"aberto": false
+},
+{
+"nome": "GPT-5.4 Mini",
+"empresa": "OpenAI",
+"eci": 149.4,
+"ic": [
+147.7,
+151.1
+],
+"lancamento": "2026-03-17",
+"aberto": false
+},
+{
+"nome": "Qwen 3.6 Plus",
+"empresa": "Alibaba",
+"eci": 148.9,
+"ic": [
+146.9,
+150.9
+],
+"lancamento": "2026-03-31",
+"aberto": false
+},
+{
+"nome": "Kimi K2.5",
+"empresa": "Moonshot",
+"eci": 148.8,
+"ic": [
+147.2,
+150.4
+],
+"lancamento": "2026-01-27",
+"aberto": true
+},
+{
+"nome": "Inkling",
+"empresa": "Thinking Machines",
+"eci": 148.3,
+"ic": [
+146.8,
+149.9
+],
+"lancamento": "2026-07-15",
+"aberto": true
+},
+{
+"nome": "Qwen3.7-Plus",
+"empresa": "Alibaba",
+"eci": 147.9,
+"ic": [
+145.9,
+149.9
+],
+"lancamento": "2026-06-02",
+"aberto": false
+},
+{
+"nome": "Qwen3.5 397B-A17B",
+"empresa": "Alibaba",
+"eci": 147.9,
+"ic": [
+145.7,
+150.0
+],
+"lancamento": "2026-02-13",
+"aberto": true
+},
+{
+"nome": "MiniMax-M3",
+"empresa": "MiniMax",
+"eci": 147.8,
+"ic": [
+145.8,
+150.0
+],
+"lancamento": "2026-06-01",
+"aberto": true
+},
+{
+"nome": "Claude Sonnet 4.5",
+"empresa": "Anthropic",
+"eci": 147.5,
+"ic": [
+146.0,
+149.0
+],
+"lancamento": "2025-09-29",
+"aberto": false
+},
+{
+"nome": "o3-pro",
+"empresa": "OpenAI",
+"eci": 147.4,
+"ic": [
+145.6,
+149.3
+],
+"lancamento": "2025-06-10",
+"aberto": false
+},
+{
+"nome": "Qwen 3.5 Plus (hosted 397B-A17B)",
+"empresa": "Alibaba",
+"eci": 147.2,
+"ic": [
+145.3,
+149.2
+],
+"lancamento": "2026-02-16",
+"aberto": false
+},
+{
+"nome": "o3",
+"empresa": "OpenAI",
+"eci": 147.0,
+"ic": [
+145.5,
+148.5
+],
+"lancamento": "2025-04-16",
+"aberto": false
+},
+{
+"nome": "Nemotron 3 Ultra",
+"empresa": "Nvidia",
+"eci": 147.0,
+"ic": [
+144.9,
+149.0
+],
+"lancamento": "2026-06-04",
+"aberto": true
+},
+{
+"nome": "Grok 4",
+"empresa": "xAI",
+"eci": 146.9,
+"ic": [
+145.5,
+148.3
+],
+"lancamento": "2025-07-09",
+"aberto": false
+},
+{
+"nome": "DeepSeek-V4-Flash",
+"empresa": "DeepSeek",
+"eci": 146.9,
+"ic": [
+143.5,
+150.2
+],
+"lancamento": "2026-04-24",
+"aberto": true
+},
+{
+"nome": "Qwen3.6 27B",
+"empresa": "Alibaba",
+"eci": 146.8,
+"ic": [
+144.6,
+148.9
+],
+"lancamento": "2026-04-22",
+"aberto": true
+},
+{
+"nome": "GLM-5",
+"empresa": "Z.ai (Zhipu AI)",
+"eci": 146.4,
+"ic": [
+144.8,
+148.1
+],
+"lancamento": "2026-02-11",
+"aberto": true
+},
+{
+"nome": "GPT-5.4 Nano",
+"empresa": "OpenAI",
+"eci": 146.4,
+"ic": [
+144.7,
+148.1
+],
+"lancamento": "2026-03-17",
+"aberto": false
+},
+{
+"nome": "DeepSeek-V3.2",
+"empresa": "DeepSeek",
+"eci": 146.2,
+"ic": [
+144.7,
+147.7
+],
+"lancamento": "2025-12-01",
+"aberto": true
+},
+{
+"nome": "GPT-5 mini",
+"empresa": "OpenAI",
+"eci": 146.0,
+"ic": [
+144.5,
+147.6
+],
+"lancamento": "2025-08-07",
+"aberto": false
+},
+{
+"nome": "Gemini 3.5 Flash-Lite",
+"empresa": "Google DeepMind",
+"eci": 145.6,
+"ic": [
+144.0,
+147.2
+],
+"lancamento": "2026-07-21",
+"aberto": false
+},
+{
+"nome": "Doubao Seed 1.8",
+"empresa": "ByteDance",
+"eci": 145.5,
+"ic": [
+142.6,
+148.7
+],
+"lancamento": "2025-12-18",
+"aberto": false
+},
+{
+"nome": "Kimi K2 Thinking",
+"empresa": "Moonshot",
+"eci": 145.4,
+"ic": [
+143.6,
+147.3
+],
+"lancamento": "2025-11-06",
+"aberto": true
+},
+{
+"nome": "o4-mini",
+"empresa": "OpenAI",
+"eci": 145.2,
+"ic": [
+143.7,
+146.7
+],
+"lancamento": "2025-04-16",
+"aberto": false
+},
+{
+"nome": "Gemini 3.1 Flash-Lite",
+"empresa": "Google",
+"eci": 145.0,
+"ic": [
+142.9,
+147.2
+],
+"lancamento": "2026-03-03",
+"aberto": false
+},
+{
+"nome": "Gemini 2.5 Pro (Jun 2025)",
+"empresa": "Google DeepMind",
+"eci": 144.9,
+"ic": [
+143.4,
+146.2
+],
+"lancamento": "2025-06-05",
+"aberto": false
+},
+{
+"nome": "Claude Opus 4.1",
+"empresa": "Anthropic",
+"eci": 144.7,
+"ic": [
+143.0,
+146.4
+],
+"lancamento": "2025-08-05",
+"aberto": false
+},
+{
+"nome": "DeepSeek-V3.2-Exp",
+"empresa": "DeepSeek",
+"eci": 144.4,
+"ic": [
+142.1,
+146.8
+],
+"lancamento": "2025-09-29",
+"aberto": true
+},
+{
+"nome": "Grok 4 Fast",
+"empresa": "xAI",
+"eci": 144.3,
+"ic": [
+142.2,
+146.3
+],
+"lancamento": "2025-09-19",
+"aberto": false
+},
+{
+"nome": "Qwen 3.6 35B-A3B",
+"empresa": "Alibaba",
+"eci": 144.1,
+"ic": [
+142.2,
+146.0
+],
+"lancamento": "2026-04-14",
+"aberto": true
+},
+{
+"nome": "Gemma 4 31B IT",
+"empresa": "Google DeepMind",
+"eci": 144.1,
+"ic": [
+141.7,
+146.6
+],
+"lancamento": "2026-04-02",
+"aberto": true
+},
+{
+"nome": "Qwen3.5-35B-A3B",
+"empresa": "Alibaba",
+"eci": 144.0,
+"ic": [
+141.6,
+146.5
+],
+"lancamento": "2026-02-24",
+"aberto": true
+},
+{
+"nome": "Gemini 2.5 Pro (Mar 2025)",
+"empresa": "Google DeepMind",
+"eci": 143.9,
+"ic": [
+142.0,
+145.9
+],
+"lancamento": "2025-03-31",
+"aberto": false
+},
+{
+"nome": "Qwen 3.5 Flash (hosted 35B-A3B)",
+"empresa": "Alibaba",
+"eci": 143.9,
+"ic": [
+142.0,
+145.8
+],
+"lancamento": "2026-02-25",
+"aberto": false
+},
+{
+"nome": "Qwen 3.6 Flash",
+"empresa": "Alibaba",
+"eci": 143.8,
+"ic": [
+141.8,
+145.7
+],
+"lancamento": "2026-04-27",
+"aberto": false
+},
+{
+"nome": "GLM-4.7",
+"empresa": "Z.ai (Zhipu AI)",
+"eci": 143.4,
+"ic": [
+141.4,
+145.3
+],
+"lancamento": "2025-12-22",
+"aberto": true
+},
+{
+"nome": "Qwen3-235B-A22B-Thinking (Jul 2025)",
+"empresa": "Alibaba",
+"eci": 143.3,
+"ic": [
+141.4,
+145.1
+],
+"lancamento": "2025-07-25",
+"aberto": true
+},
+{
+"nome": "Claude Opus 4",
+"empresa": "Anthropic",
+"eci": 142.8,
+"ic": [
+141.2,
+144.4
+],
+"lancamento": "2025-05-22",
+"aberto": false
+},
+{
+"nome": "Claude Haiku 4.5",
+"empresa": "Anthropic",
+"eci": 142.7,
+"ic": [
+141.0,
+144.3
+],
+"lancamento": "2025-10-15",
+"aberto": false
+},
+{
+"nome": "Qwen3-Max",
+"empresa": "Alibaba",
+"eci": 142.5,
+"ic": [
+140.6,
+144.5
+],
+"lancamento": "2025-09-24",
+"aberto": false
+},
+{
+"nome": "Gemini 2.5 Flash (Sep 2025)",
+"empresa": "Google DeepMind",
+"eci": 141.9,
+"ic": [
+139.1,
+144.5
+],
+"lancamento": "2025-09-25",
+"aberto": false
+},
+{
+"nome": "Claude Sonnet 4",
+"empresa": "Anthropic",
+"eci": 141.8,
+"ic": [
+140.2,
+143.3
+],
+"lancamento": "2025-05-22",
+"aberto": false
+},
+{
+"nome": "Mistral Medium 3.5",
+"empresa": "Mistral AI",
+"eci": 141.6,
+"ic": [
+138.3,
+144.7
+],
+"lancamento": "2026-04-28",
+"aberto": true
+},
+{
+"nome": "Gemma 4 26B A4B",
+"empresa": "Google DeepMind",
+"eci": 141.6,
+"ic": [
+139.2,
+143.9
+],
+"lancamento": "2026-04-02",
+"aberto": true
+},
+{
+"nome": "Gemini 2.5 Flash (May 2025)",
+"empresa": "Google DeepMind",
+"eci": 141.5,
+"ic": [
+139.3,
+143.5
+],
+"lancamento": "2025-05-20",
+"aberto": false
+},
+{
+"nome": "Kimi K2 (Jul 2025)",
+"empresa": "Moonshot",
+"eci": 141.2,
+"ic": [
+138.2,
+143.9
+],
+"lancamento": "2025-07-12",
+"aberto": true
+},
+{
+"nome": "o1",
+"empresa": "OpenAI",
+"eci": 141.2,
+"ic": [
+139.6,
+142.7
+],
+"lancamento": "2024-12-17",
+"aberto": false
+},
+{
+"nome": "Claude 3.7 Sonnet",
+"empresa": "Anthropic",
+"eci": 141.0,
+"ic": [
+139.4,
+142.6
+],
+"lancamento": "2025-02-24",
+"aberto": false
+},
+{
+"nome": "DeepSeek-V3.1",
+"empresa": "DeepSeek",
+"eci": 140.8,
+"ic": [
+137.6,
+144.1
+],
+"lancamento": "2025-08-21",
+"aberto": true
+},
+{
+"nome": "Gemini 2.5 Flash (Jun 2025)",
+"empresa": "Google DeepMind",
+"eci": 140.8,
+"ic": [
+138.4,
+143.0
+],
+"lancamento": "2025-06-17",
+"aberto": false
+},
+{
+"nome": "Gemini 2.5 Flash (Apr 2025)",
+"empresa": "Google DeepMind",
+"eci": 140.7,
+"ic": [
+138.4,
+142.9
+],
+"lancamento": "2025-04-17",
+"aberto": false
+},
+{
+"nome": "o3-mini",
+"empresa": "OpenAI",
+"eci": 140.7,
+"ic": [
+139.0,
+142.3
+],
+"lancamento": "2025-01-31",
+"aberto": false
+},
+{
+"nome": "DeepSeek-R1 (May 2025)",
+"empresa": "DeepSeek",
+"eci": 140.7,
+"ic": [
+138.9,
+142.4
+],
+"lancamento": "2025-05-28",
+"aberto": true
+},
+{
+"nome": "Gemini 2.5 Pro (May 2025)",
+"empresa": "Google DeepMind",
+"eci": 140.6,
+"ic": [
+138.3,
+142.9
+],
+"lancamento": "2025-05-06",
+"aberto": false
+},
+{
+"nome": "gpt-oss-120b",
+"empresa": "OpenAI",
+"eci": 140.3,
+"ic": [
+138.4,
+142.1
+],
+"lancamento": "2025-08-05",
+"aberto": true
+},
+{
+"nome": "Grok-3 mini",
+"empresa": "xAI",
+"eci": 139.9,
+"ic": [
+138.0,
+141.6
+],
+"lancamento": "2025-06-24",
+"aberto": false
+},
+{
+"nome": "Qwen3.5-9B",
+"empresa": "Alibaba",
+"eci": 139.5,
+"ic": [
+137.3,
+141.7
+],
+"lancamento": "2026-02-24",
+"aberto": true
+},
+{
+"nome": "GPT-5 nano",
+"empresa": "OpenAI",
+"eci": 139.2,
+"ic": [
+137.2,
+141.0
+],
+"lancamento": "2025-08-07",
+"aberto": false
+},
+{
+"nome": "DeepSeek-R1",
+"empresa": "DeepSeek",
+"eci": 138.6,
+"ic": [
+136.7,
+140.4
+],
+"lancamento": "2025-01-20",
+"aberto": true
+},
+{
+"nome": "Qwen3-235B-A22B",
+"empresa": "Alibaba",
+"eci": 138.4,
+"ic": [
+136.1,
+140.6
+],
+"lancamento": "2025-04-28",
+"aberto": true
+},
+{
+"nome": "Qwen3-30B-A3B-Thinking (Jul 2025)",
+"empresa": "Alibaba",
+"eci": 138.4,
+"ic": [
+135.8,
+140.8
+],
+"lancamento": "2025-07-30",
+"aberto": true
+},
+{
+"nome": "Qwen3-235B-A22B-Instruct (Jul 2025)",
+"empresa": "Alibaba",
+"eci": 138.0,
+"ic": [
+135.8,
+140.1
+],
+"lancamento": "2025-07-25",
+"aberto": true
+},
+{
+"nome": "Grok 3",
+"empresa": "xAI",
+"eci": 137.5,
+"ic": [
+135.6,
+139.3
+],
+"lancamento": "2025-04-09",
+"aberto": false
+},
+{
+"nome": "Qwen3-32B",
+"empresa": "Alibaba",
+"eci": 136.9,
+"ic": [
+134.4,
+139.2
+],
+"lancamento": "2025-04-29",
+"aberto": true
+},
+{
+"nome": "QwQ-32B",
+"empresa": "Alibaba",
+"eci": 136.5,
+"ic": [
+133.8,
+139.1
+],
+"lancamento": "2025-03-05",
+"aberto": true
+},
+{
+"nome": "GPT-4.5",
+"empresa": "OpenAI",
+"eci": 136.4,
+"ic": [
+134.4,
+138.4
+],
+"lancamento": "2025-02-27",
+"aberto": false
+},
+{
+"nome": "Qwen3-14B",
+"empresa": "Alibaba",
+"eci": 136.1,
+"ic": [
+133.4,
+138.7
+],
+"lancamento": "2025-04-29",
+"aberto": true
+},
+{
+"nome": "GPT-4.1",
+"empresa": "OpenAI",
+"eci": 136.1,
+"ic": [
+134.2,
+137.9
+],
+"lancamento": "2025-04-14",
+"aberto": false
+},
+{
+"nome": "Gemini 2.0 Pro",
+"empresa": "Google DeepMind",
+"eci": 135.4,
+"ic": [
+132.8,
+138.0
+],
+"lancamento": "2025-02-05",
+"aberto": false
+},
+{
+"nome": "DeepSeek-V3 (Mar 2025)",
+"empresa": "DeepSeek",
+"eci": 135.3,
+"ic": [
+133.1,
+137.3
+],
+"lancamento": "2025-03-24",
+"aberto": true
+},
+{
+"nome": "o1-mini",
+"empresa": "OpenAI",
+"eci": 135.3,
+"ic": [
+133.1,
+137.3
+],
+"lancamento": "2024-09-12",
+"aberto": false
+},
+{
+"nome": "gpt-oss-20b",
+"empresa": "OpenAI",
+"eci": 135.0,
+"ic": [
+132.5,
+137.3
+],
+"lancamento": "2025-08-05",
+"aberto": true
+},
+{
+"nome": "Qwen3-30B-A3B-Instruct (Jul 2025)",
+"empresa": "Alibaba",
+"eci": 134.9,
+"ic": [
+132.1,
+137.6
+],
+"lancamento": "2025-07-29",
+"aberto": true
+},
+{
+"nome": "Qwen3-30B-A3B",
+"empresa": "Alibaba",
+"eci": 134.3,
+"ic": [
+131.5,
+136.8
+],
+"lancamento": "2025-04-29",
+"aberto": true
+},
+{
+"nome": "GPT-4.1 mini",
+"empresa": "OpenAI",
+"eci": 134.3,
+"ic": [
+132.1,
+136.2
+],
+"lancamento": "2025-04-14",
+"aberto": false
+},
+{
+"nome": "Gemini 2.0 Flash (Feb 2025)",
+"empresa": "Google DeepMind,Google",
+"eci": 134.0,
+"ic": [
+131.7,
+136.1
+],
+"lancamento": "2025-02-05",
+"aberto": false
+},
+{
+"nome": "Gemini 2.0 Flash Thinking (Jan 2025)",
+"empresa": "Google DeepMind,Google",
+"eci": 133.7,
+"ic": [
+130.8,
+136.3
+],
+"lancamento": "2025-01-21",
+"aberto": false
+},
+{
+"nome": "o1-preview",
+"empresa": "OpenAI",
+"eci": 133.6,
+"ic": [
+131.1,
+135.8
+],
+"lancamento": "2024-09-12",
+"aberto": false
+},
+{
+"nome": "Claude 3.5 Sonnet (October 2024)",
+"empresa": "Anthropic",
+"eci": 133.3,
+"ic": [
+131.1,
+135.4
+],
+"lancamento": "2024-10-22",
+"aberto": false
+},
+{
+"nome": "Gemini 2.5 Flash-Lite (Jun 2025)",
+"empresa": "Google DeepMind",
+"eci": 133.0,
+"ic": [
+129.1,
+136.6
+],
+"lancamento": "2025-06-17",
+"aberto": false
+},
+{
+"nome": "Mistral Medium 3",
+"empresa": "Mistral AI",
+"eci": 132.8,
+"ic": [
+130.2,
+135.3
+],
+"lancamento": "2025-05-07",
+"aberto": false
+},
+{
+"nome": "Llama 4 Maverick",
+"empresa": "Meta AI",
+"eci": 132.2,
+"ic": [
+129.8,
+134.4
+],
+"lancamento": "2025-04-06",
+"aberto": true
+},
+{
+"nome": "Qwen3-8B",
+"empresa": "Alibaba",
+"eci": 132.2,
+"ic": [
+129.2,
+135.0
+],
+"lancamento": "2025-04-28",
+"aberto": true
+},
+{
+"nome": "DeepSeek-V3",
+"empresa": "DeepSeek",
+"eci": 131.6,
+"ic": [
+129.1,
+134.0
+],
+"lancamento": "2024-12-26",
+"aberto": true
+},
+{
+"nome": "Qwen2.5-Max",
+"empresa": "Alibaba",
+"eci": 131.2,
+"ic": [
+128.5,
+133.6
+],
+"lancamento": "2025-01-25",
+"aberto": false
+},
+{
+"nome": "Gemini 1.5 Pro (Sept 2024)",
+"empresa": "Google DeepMind",
+"eci": 130.5,
+"ic": [
+127.8,
+132.9
+],
+"lancamento": "2024-09-24",
+"aberto": false
+},
+{
+"nome": "Claude 3.5 Sonnet",
+"empresa": "Anthropic",
+"eci": 130.0,
+"ic": null,
+"lancamento": "2024-06-20",
+"aberto": false
+},
+{
+"nome": "Grok-2 (Dec 2024)",
+"empresa": "xAI",
+"eci": 129.7,
+"ic": [
+127.0,
+132.3
+],
+"lancamento": "2024-12-12",
+"aberto": false
+},
+{
+"nome": "Phi-4",
+"empresa": "Microsoft Research",
+"eci": 129.3,
+"ic": [
+126.3,
+132.1
+],
+"lancamento": "2024-12-12",
+"aberto": true
+},
+{
+"nome": "GPT-4o (Nov 2024)",
+"empresa": "OpenAI",
+"eci": 128.8,
+"ic": [
+126.0,
+131.2
+],
+"lancamento": "2024-11-20",
+"aberto": false
+},
+{
+"nome": "GPT-4o (May 2024)",
+"empresa": "OpenAI",
+"eci": 128.1,
+"ic": [
+125.4,
+130.7
+],
+"lancamento": "2024-05-13",
+"aberto": false
+},
+{
+"nome": "Llama 3.1-405B",
+"empresa": "Meta AI",
+"eci": 127.9,
+"ic": [
+125.1,
+130.5
+],
+"lancamento": "2024-07-23",
+"aberto": true
+},
+{
+"nome": "Llama 4 Scout",
+"empresa": "Meta AI",
+"eci": 127.7,
+"ic": [
+125.0,
+130.2
+],
+"lancamento": "2025-04-05",
+"aberto": true
+},
+{
+"nome": "Gemma 3 27B",
+"empresa": "Google DeepMind",
+"eci": 127.6,
+"ic": [
+124.7,
+130.4
+],
+"lancamento": "2025-03-12",
+"aberto": true
+},
+{
+"nome": "Qwen2.5-72B",
+"empresa": "Alibaba",
+"eci": 127.2,
+"ic": [
+124.4,
+129.9
+],
+"lancamento": "2024-09-19",
+"aberto": true
+},
+{
+"nome": "GPT-4o (Aug 2024)",
+"empresa": "OpenAI",
+"eci": 127.2,
+"ic": [
+124.3,
+129.9
+],
+"lancamento": "2024-08-06",
+"aberto": false
+},
+{
+"nome": "Gemini 1.5 Flash (Sep 2024)",
+"empresa": "Google DeepMind",
+"eci": 127.0,
+"ic": [
+124.0,
+129.8
+],
+"lancamento": "2024-09-24",
+"aberto": false
+},
+{
+"nome": "GPT-4.1 nano",
+"empresa": "OpenAI",
+"eci": 126.8,
+"ic": [
+124.0,
+129.5
+],
+"lancamento": "2025-04-14",
+"aberto": false
+},
+{
+"nome": "Mistral Large 2 (Jul 2024)",
+"empresa": "Mistral AI",
+"eci": 126.5,
+"ic": [
+123.3,
+129.4
+],
+"lancamento": "2024-07-24",
+"aberto": true
+},
+{
+"nome": "Llama 3.3 70B",
+"empresa": "Meta AI",
+"eci": 126.2,
+"ic": [
+123.3,
+128.8
+],
+"lancamento": "2024-12-06",
+"aberto": true
+},
+{
+"nome": "GPT-4 Turbo (Apr 2024)",
+"empresa": "OpenAI",
+"eci": 125.9,
+"ic": [
+123.0,
+128.7
+],
+"lancamento": "2024-04-09",
+"aberto": false
+},
+{
+"nome": "Claude 3 Opus",
+"empresa": "Anthropic",
+"eci": 125.6,
+"ic": [
+122.7,
+128.2
+],
+"lancamento": "2024-02-29",
+"aberto": false
+},
+{
+"nome": "Gemini 1.5 Pro (May 2024)",
+"empresa": "Google DeepMind",
+"eci": 125.5,
+"ic": [
+122.3,
+128.4
+],
+"lancamento": "2024-05-14",
+"aberto": false
+},
+{
+"nome": "GPT-4 Turbo (Nov 2023)",
+"empresa": "OpenAI",
+"eci": 124.8,
+"ic": [
+121.6,
+127.8
+],
+"lancamento": "2024-01-25",
+"aberto": false
+},
+{
+"nome": "Claude 3.5 Haiku",
+"empresa": "Anthropic",
+"eci": 124.8,
+"ic": [
+121.7,
+127.6
+],
+"lancamento": "2024-10-22",
+"aberto": false
+},
+{
+"nome": "Llama 3.1-70B",
+"empresa": "Meta AI",
+"eci": 124.7,
+"ic": [
+121.5,
+127.7
+],
+"lancamento": "2024-07-23",
+"aberto": true
+},
+{
+"nome": "GPT-4o mini",
+"empresa": "OpenAI",
+"eci": 123.9,
+"ic": [
+120.8,
+126.7
+],
+"lancamento": "2024-07-18",
+"aberto": false
+},
+{
+"nome": "Llama 3.2 90B",
+"empresa": "Meta AI",
+"eci": 123.0,
+"ic": [
+119.3,
+126.2
+],
+"lancamento": "2024-09-24",
+"aberto": true
+},
+{
+"nome": "Qwen2-72B",
+"empresa": "Alibaba",
+"eci": 122.4,
+"ic": [
+118.8,
+125.6
+],
+"lancamento": "2024-06-07",
+"aberto": true
+},
+{
+"nome": "GPT-4 (Mar 2023)",
+"empresa": "OpenAI",
+"eci": 121.6,
+"ic": [
+117.9,
+125.0
+],
+"lancamento": "2023-03-14",
+"aberto": false
+},
+{
+"nome": "Llama 3-70B",
+"empresa": "Meta AI",
+"eci": 121.4,
+"ic": [
+117.6,
+124.7
+],
+"lancamento": "2024-04-18",
+"aberto": true
+},
+{
+"nome": "DeepSeek-V2 (MoE-236B, May 2024)",
+"empresa": "DeepSeek",
+"eci": 120.8,
+"ic": [
+114.3,
+127.3
+],
+"lancamento": "2024-05-07",
+"aberto": true
+},
+{
+"nome": "Gemini 1.5 Flash (May 2024)",
+"empresa": "Google DeepMind",
+"eci": 120.7,
+"ic": [
+116.8,
+124.1
+],
+"lancamento": "2024-05-23",
+"aberto": false
+},
+{
+"nome": "Mistral Large",
+"empresa": "Mistral AI",
+"eci": 120.0,
+"ic": [
+116.0,
+123.6
+],
+"lancamento": "2024-02-26",
+"aberto": false
+},
+{
+"nome": "GPT-4 (Jun 2023)",
+"empresa": "OpenAI",
+"eci": 119.9,
+"ic": [
+116.2,
+123.3
+],
+"lancamento": "2023-06-13",
+"aberto": false
+},
+{
+"nome": "Claude 3 Sonnet",
+"empresa": "Anthropic",
+"eci": 119.7,
+"ic": [
+115.8,
+123.3
+],
+"lancamento": "2024-02-29",
+"aberto": false
+},
+{
+"nome": "Mixtral 8x22B",
+"empresa": "Mistral AI",
+"eci": 118.8,
+"ic": [
+114.4,
+122.5
+],
+"lancamento": "2024-04-17",
+"aberto": true
+},
+{
+"nome": "Gemma 2 27B",
+"empresa": "Google DeepMind",
+"eci": 118.7,
+"ic": [
+114.6,
+122.3
+],
+"lancamento": "2024-06-24",
+"aberto": true
+},
+{
+"nome": "Qwen2.5-Coder-32B",
+"empresa": "Alibaba",
+"eci": 118.7,
+"ic": [
+110.5,
+127.0
+],
+"lancamento": "2024-09-18",
+"aberto": true
+},
+{
+"nome": "Claude 3 Haiku",
+"empresa": "Anthropic",
+"eci": 117.9,
+"ic": [
+113.8,
+121.5
+],
+"lancamento": "2024-03-07",
+"aberto": false
+},
+{
+"nome": "Claude 2",
+"empresa": "Anthropic",
+"eci": 117.3,
+"ic": [
+113.1,
+121.2
+],
+"lancamento": "2023-07-11",
+"aberto": false
+},
+{
+"nome": "phi-3-small 7.4B",
+"empresa": "Microsoft",
+"eci": 116.4,
+"ic": [
+110.6,
+121.9
+],
+"lancamento": "2024-04-23",
+"aberto": true
+},
+{
+"nome": "phi-3-medium 14B",
+"empresa": "Microsoft",
+"eci": 114.3,
+"ic": [
+109.6,
+118.5
+],
+"lancamento": "2024-04-23",
+"aberto": true
+},
+{
+"nome": "Claude Instant",
+"empresa": "Anthropic",
+"eci": 114.2,
+"ic": [
+107.8,
+120.1
+],
+"lancamento": "2023-08-09",
+"aberto": false
+},
+{
+"nome": "Mistral NeMo",
+"empresa": "Mistral AI",
+"eci": 114.0,
+"ic": [
+109.1,
+118.6
+],
+"lancamento": "2024-07-18",
+"aberto": true
+},
+{
+"nome": "PaLM 2-L",
+"empresa": null,
+"eci": 114.0,
+"ic": [
+98.8,
+129.8
+],
+"lancamento": "2023-05-17",
+"aberto": false
+},
+{
+"nome": "Qwen2.5-Coder-14B",
+"empresa": null,
+"eci": 113.9,
+"ic": [
+105.0,
+122.3
+],
+"lancamento": "2024-09-18",
+"aberto": false
+},
+{
+"nome": "Mixtral 8x7B",
+"empresa": "Mistral AI",
+"eci": 113.3,
+"ic": [
+108.5,
+117.7
+],
+"lancamento": "2023-12-11",
+"aberto": true
+},
+{
+"nome": "GPT-3.5 Turbo (Jan 2024)",
+"empresa": "OpenAI",
+"eci": 113.0,
+"ic": [
+108.2,
+117.2
+],
+"lancamento": "2024-01-25",
+"aberto": false
+},
+{
+"nome": "GPT-3.5 Turbo (Nov 2023)",
+"empresa": "OpenAI",
+"eci": 112.7,
+"ic": [
+107.7,
+117.2
+],
+"lancamento": "2023-11-06",
+"aberto": false
+},
+{
+"nome": "Gemma 2 9B",
+"empresa": "Google DeepMind",
+"eci": 112.5,
+"ic": [
+107.2,
+117.4
+],
+"lancamento": "2024-06-24",
+"aberto": true
+},
+{
+"nome": "Llama 3.1-8B",
+"empresa": "Meta AI",
+"eci": 111.0,
+"ic": [
+105.4,
+115.9
+],
+"lancamento": "2024-07-23",
+"aberto": true
+},
+{
+"nome": "phi-3-mini 3.8B",
+"empresa": "Microsoft",
+"eci": 110.8,
+"ic": [
+104.6,
+116.5
+],
+"lancamento": "2024-04-23",
+"aberto": true
+},
+{
+"nome": "Stable Beluga 2",
+"empresa": "Stability AI",
+"eci": 109.7,
+"ic": [
+102.7,
+116.2
+],
+"lancamento": "2023-07-20",
+"aberto": true
+},
+{
+"nome": "Llama 3-8B",
+"empresa": "Meta AI",
+"eci": 109.3,
+"ic": [
+104.0,
+113.9
+],
+"lancamento": "2024-04-18",
+"aberto": true
+},
+{
+"nome": "Qwen2.5-Coder (7B)",
+"empresa": "Alibaba",
+"eci": 107.7,
+"ic": [
+98.7,
+115.9
+],
+"lancamento": "2024-09-18",
+"aberto": true
+},
+{
+"nome": "Falcon-180B",
+"empresa": "Technology Innovation Institute",
+"eci": 107.2,
+"ic": [
+98.9,
+114.8
+],
+"lancamento": "2023-09-06",
+"aberto": true
+},
+{
+"nome": "GPT-3.5 Turbo (Jun 2023)",
+"empresa": "OpenAI",
+"eci": 106.2,
+"ic": [
+97.8,
+113.6
+],
+"lancamento": "2023-06-13",
+"aberto": false
+},
+{
+"nome": "Llama 2-70B",
+"empresa": "Meta AI",
+"eci": 106.0,
+"ic": [
+100.0,
+111.3
+],
+"lancamento": "2023-07-18",
+"aberto": true
+},
+{
+"nome": "Gemma 7B",
+"empresa": "Google DeepMind",
+"eci": 103.5,
+"ic": [
+96.3,
+110.0
+],
+"lancamento": "2024-02-21",
+"aberto": true
+},
+{
+"nome": "Mistral 7B v0.1",
+"empresa": "Mistral AI",
+"eci": 103.1,
+"ic": [
+95.8,
+109.7
+],
+"lancamento": "2023-09-27",
+"aberto": true
+},
+{
+"nome": "Yi-9B",
+"empresa": null,
+"eci": 102.5,
+"ic": [
+91.3,
+112.2
+],
+"lancamento": "2024-03-01",
+"aberto": false
+},
+{
+"nome": "Qwen-14B",
+"empresa": "Alibaba",
+"eci": 102.2,
+"ic": [
+93.7,
+109.8
+],
+"lancamento": "2023-09-24",
+"aberto": true
+},
+{
+"nome": "LLaMA-65B",
+"empresa": "Meta AI",
+"eci": 101.9,
+"ic": [
+94.0,
+109.0
+],
+"lancamento": "2023-02-24",
+"aberto": true
+},
+{
+"nome": "DeepSeek-Coder-V2-Lite-Base",
+"empresa": null,
+"eci": 99.9,
+"ic": [
+89.9,
+108.8
+],
+"lancamento": "2024-06-13",
+"aberto": false
+},
+{
+"nome": "Falcon 2 11B",
+"empresa": "Technology Innovation Institute",
+"eci": 99.7,
+"ic": [
+89.2,
+109.0
+],
+"lancamento": "2024-05-09",
+"aberto": true
+},
+{
+"nome": "Nemotron-4 15B",
+"empresa": "Nvidia",
+"eci": 99.6,
+"ic": [
+90.6,
+107.5
+],
+"lancamento": "2024-02-26",
+"aberto": false
+},
+{
+"nome": "internlm-20b",
+"empresa": null,
+"eci": 99.4,
+"ic": [
+90.1,
+107.5
+],
+"lancamento": "2023-09-18",
+"aberto": false
+},
+{
+"nome": "PaLM 2-M",
+"empresa": null,
+"eci": 98.5,
+"ic": [
+86.1,
+110.2
+],
+"lancamento": "2023-05-17",
+"aberto": false
+},
+{
+"nome": "Qwen2.5-Coder-3B",
+"empresa": null,
+"eci": 97.4,
+"ic": [
+83.8,
+109.1
+],
+"lancamento": "2024-09-18",
+"aberto": false
+},
+{
+"nome": "LLaMA-33B",
+"empresa": "Meta AI",
+"eci": 97.0,
+"ic": [
+87.7,
+105.1
+],
+"lancamento": "2023-02-24",
+"aberto": true
+},
+{
+"nome": "Llama 2-13B",
+"empresa": "Meta AI",
+"eci": 96.9,
+"ic": [
+88.7,
+104.4
+],
+"lancamento": "2023-07-18",
+"aberto": true
+},
+{
+"nome": "Phi-2",
+"empresa": "Microsoft",
+"eci": 96.7,
+"ic": [
+87.3,
+104.3
+],
+"lancamento": "2023-12-12",
+"aberto": true
+},
+{
+"nome": "StarCoder 2 15B",
+"empresa": "Hugging Face,ServiceNow,Nvidia,BigCode",
+"eci": 96.6,
+"ic": [
+85.5,
+106.3
+],
+"lancamento": "2024-02-20",
+"aberto": true
+},
+{
+"nome": "Yi 6B",
+"empresa": "01.AI",
+"eci": 94.8,
+"ic": [
+84.7,
+103.5
+],
+"lancamento": "2023-11-22",
+"aberto": true
+},
+{
+"nome": "PaLM 2-S",
+"empresa": null,
+"eci": 94.5,
+"ic": [
+81.9,
+106.4
+],
+"lancamento": "2023-05-17",
+"aberto": false
+},
+{
+"nome": "Llama 2-34B",
+"empresa": "Meta AI",
+"eci": 94.5,
+"ic": [
+84.5,
+102.9
+],
+"lancamento": "2023-07-18",
+"aberto": false
+},
+{
+"nome": "Baichuan2-13B",
+"empresa": "Baichuan",
+"eci": 92.4,
+"ic": [
+81.9,
+101.3
+],
+"lancamento": "2023-09-06",
+"aberto": true
+},
+{
+"nome": "Falcon-40B",
+"empresa": "Technology Innovation Institute",
+"eci": 91.3,
+"ic": [
+81.1,
+100.1
+],
+"lancamento": "2023-05-25",
+"aberto": true
+},
+{
+"nome": "Qwen2.5-Coder (1.5B)",
+"empresa": "Alibaba",
+"eci": 89.7,
+"ic": [
+77.0,
+100.4
+],
+"lancamento": "2024-09-18",
+"aberto": true
+},
+{
+"nome": "Qwen-7B",
+"empresa": "Alibaba",
+"eci": 89.7,
+"ic": [
+79.1,
+98.8
+],
+"lancamento": "2023-09-28",
+"aberto": true
+},
+{
+"nome": "LLaMA-13B",
+"empresa": "Meta AI",
+"eci": 86.0,
+"ic": [
+74.7,
+95.6
+],
+"lancamento": "2023-02-24",
+"aberto": true
+},
+{
+"nome": "MPT-30B",
+"empresa": "MosaicML",
+"eci": 86.0,
+"ic": [
+74.7,
+95.8
+],
+"lancamento": "2023-06-22",
+"aberto": true
+},
+{
+"nome": "internlm-7b",
+"empresa": null,
+"eci": 85.3,
+"ic": [
+73.3,
+95.4
+],
+"lancamento": "2023-07-05",
+"aberto": false
+},
+{
+"nome": "Baichuan 2-7B",
+"empresa": "Baichuan",
+"eci": 84.3,
+"ic": [
+71.8,
+94.7
+],
+"lancamento": "2023-09-20",
+"aberto": true
+},
+{
+"nome": "INTELLECT-1",
+"empresa": "Prime Intellect,Hugging Face,Arcee AI",
+"eci": 84.1,
+"ic": [
+71.5,
+94.6
+],
+"lancamento": "2024-11-29",
+"aberto": false
+},
+{
+"nome": "Llama 2-7B",
+"empresa": "Meta AI",
+"eci": 83.9,
+"ic": [
+72.1,
+94.1
+],
+"lancamento": "2023-07-18",
+"aberto": true
+},
+{
+"nome": "LLaMA-7B",
+"empresa": "Meta AI",
+"eci": 78.2,
+"ic": [
+65.3,
+89.4
+],
+"lancamento": "2023-02-24",
+"aberto": true
+},
+{
+"nome": "DeepSeek Coder 33B",
+"empresa": "DeepSeek,Peking University",
+"eci": 77.3,
+"ic": [
+62.2,
+90.0
+],
+"lancamento": "2023-11-02",
+"aberto": true
+},
+{
+"nome": "vicuna-13b-v1.1",
+"empresa": null,
+"eci": 76.9,
+"ic": [
+62.4,
+89.2
+],
+"lancamento": "2023-04-12",
+"aberto": false
+},
+{
+"nome": "Gemma 2B",
+"empresa": "Google DeepMind",
+"eci": 76.6,
+"ic": [
+63.0,
+88.2
+],
+"lancamento": "2024-02-21",
+"aberto": true
+},
+{
+"nome": "CodeQwen1.5-7B",
+"empresa": null,
+"eci": 75.9,
+"ic": [
+60.2,
+88.9
+],
+"lancamento": "2024-04-15",
+"aberto": false
+},
+{
+"nome": "chatglm2-6b",
+"empresa": null,
+"eci": 74.6,
+"ic": [
+59.0,
+87.5
+],
+"lancamento": "2023-06-24",
+"aberto": false
+},
+{
+"nome": "MPT-7B",
+"empresa": "MosaicML",
+"eci": 74.4,
+"ic": [
+60.3,
+86.7
+],
+"lancamento": "2023-05-05",
+"aberto": true
+},
+{
+"nome": "Falcon-7B",
+"empresa": "Technology Innovation Institute",
+"eci": 74.1,
+"ic": [
+59.6,
+86.2
+],
+"lancamento": "2023-04-24",
+"aberto": true
+},
+{
+"nome": "StarCoder 2 7B",
+"empresa": "Hugging Face,ServiceNow,Nvidia,BigCode",
+"eci": 73.5,
+"ic": [
+57.0,
+87.2
+],
+"lancamento": "2024-02-20",
+"aberto": true
+},
+{
+"nome": "XGen-7B",
+"empresa": "Salesforce",
+"eci": 71.4,
+"ic": [
+55.2,
+84.7
+],
+"lancamento": "2023-06-27",
+"aberto": true
+},
+{
+"nome": "Phi-1.5",
+"empresa": "Microsoft",
+"eci": 69.4,
+"ic": [
+52.3,
+84.0
+],
+"lancamento": "2023-09-11",
+"aberto": true
+},
+{
+"nome": "Qwen2.5-Coder-0.5B",
+"empresa": null,
+"eci": 69.1,
+"ic": [
+50.3,
+84.1
+],
+"lancamento": "2024-09-18",
+"aberto": false
+},
+{
+"nome": "DeepSeek Coder 6.7B",
+"empresa": "DeepSeek,Peking University",
+"eci": 68.6,
+"ic": [
+50.6,
+83.2
+],
+"lancamento": "2023-11-02",
+"aberto": true
+},
+{
+"nome": "StarCoder 2 3B",
+"empresa": "Hugging Face,ServiceNow,Nvidia,BigCode",
+"eci": 67.6,
+"ic": [
+49.2,
+82.3
+],
+"lancamento": "2024-02-22",
+"aberto": true
+},
+{
+"nome": "open_llama_7b",
+"empresa": null,
+"eci": 65.4,
+"ic": [
+48.5,
+79.9
+],
+"lancamento": "2023-06-07",
+"aberto": false
+},
+{
+"nome": "Qwen-1_8B",
+"empresa": null,
+"eci": 60.9,
+"ic": [
+42.6,
+76.0
+],
+"lancamento": "2023-11-30",
+"aberto": false
+},
+{
+"nome": "RedPajama-INCITE-7B-Base",
+"empresa": null,
+"eci": 59.0,
+"ic": [
+40.1,
+75.2
+],
+"lancamento": "2023-05-04",
+"aberto": false
+},
+{
+"nome": "Dolly 2.0-12b",
+"empresa": "Databricks",
+"eci": 56.9,
+"ic": [
+37.6,
+74.0
+],
+"lancamento": "2023-04-11",
+"aberto": true
+},
+{
+"nome": "Cerebras-GPT-13B",
+"empresa": "Cerebras Systems",
+"eci": 50.4,
+"ic": [
+28.7,
+68.8
+],
+"lancamento": "2023-03-20",
+"aberto": true
+}
+]
+}

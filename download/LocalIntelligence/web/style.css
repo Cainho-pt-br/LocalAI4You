@@ -1166,18 +1166,19 @@ nav.abas .grupo { color: color-mix(in srgb, var(--muted) 85%, transparent); }
 .duelo-numeros { margin:10px 0; } .duelo-numeros > summary { cursor:pointer; color:var(--link); font-weight:600; margin-bottom:8px; }
 @media (max-width:640px) { .duelo-linha-simples { grid-template-columns:1fr; gap:4px; } }
 
-/* Sua IA × IA de fronteira (nota pública da Artificial Analysis) */
+/* Compare com outras IAs (nota pública do Epoch AI) */
+.fronteira-fonte { margin-top: 10px; font-size: .76rem; }
 .fronteira-fonte a { color: var(--accent, inherit); }
-.fronteira-passos { margin: 6px 0 10px 18px; line-height: 1.6; }
-.fronteira-passos code, .fronteira code { word-break: break-all; }
-.fronteira-grafico { display: grid; gap: 14px; margin-top: 10px; }
-.fronteira-met-topo { font-size: .86rem; margin-bottom: 4px; }
-.fronteira-linha { display: grid; grid-template-columns: minmax(90px, 30%) 1fr auto; gap: 8px; align-items: center; font-size: .8rem; margin: 3px 0; }
+.fronteira-veredito { margin: 10px 0 6px; }
+.fronteira-veredito p { margin: 6px 0 0; }
+.fronteira-grafico { display: grid; gap: 6px; margin-top: 8px; }
+.fronteira-linha { display: grid; grid-template-columns: minmax(110px, 34%) 1fr 56px; gap: 8px; align-items: center; font-size: .8rem; }
 .fronteira-rot { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fronteira-trilho { height: 10px; border-radius: 5px; background: var(--line, #8883); overflow: hidden; }
-.fronteira-trilho i { display: block; height: 100%; border-radius: 5px; background: var(--muted, #888); }
+.fronteira-trilho { position: relative; height: 12px; border-radius: 6px; background: var(--line, #8883); overflow: hidden; }
+.fronteira-trilho i { display: block; height: 100%; border-radius: 6px; background: var(--muted, #888); }
+.fronteira-trilho u { position: absolute; top: 0; bottom: 0; background: currentColor; opacity: .22; text-decoration: none; }
 .fronteira-linha.seu .fronteira-trilho i { background: var(--ok, #2a9d5c); }
 .fronteira-linha.seu .fronteira-rot { font-weight: 700; }
-.fronteira-val { min-width: 84px; text-align: right; }
-.fronteira-frase { margin: 4px 0 0; font-size: .78rem; }
-.fronteira-avisos { margin: 12px 0 0 18px; font-size: .76rem; color: var(--muted); line-height: 1.5; }
+.fronteira-val { text-align: right; }
+.fronteira-frase { margin: 6px 0 0; font-size: .8rem; }
+.fronteira-avisos { margin: 8px 0 0 18px; font-size: .78rem; color: var(--muted); line-height: 1.5; }

@@ -681,20 +681,14 @@ def mesa_de_decisao(oll: Optional[Ollama], com_broker: bool = False) -> dict:
     }
 
 
-def raciocinio_local(m: dict) -> Optional[bool]:
-    v = (m.get("medido") or {}).get("raciocinio")
-    return {"desligado": False, "ligado": True, "nao_desliga": True}.get(v)
-
-
 def _com_segunda_fonte(disp: List[dict], inst: List[dict]) -> List[dict]:
-    """Regra de decisão: apagar/trocar só com ≥2 fontes concordando (régua local + nota pública). Sem rede."""
+    """Regra de decisão: apagar/trocar só com ≥2 fontes concordando (notas daqui + nota pública). Sem rede."""
     from . import publico
-    rac = {m["id"]: raciocinio_local(m) for m in inst}
     for d in disp:
         fica = d.get("substituto") or next(iter((d.get("herdeiros") or {}).values()), None)
         try:
-            d["segunda_fonte"] = publico.segunda_fonte(d["modelo"], fica, rac)
-        except Exception as e:   # snapshot corrompido não derruba a mesa
+            d["segunda_fonte"] = publico.segunda_fonte(d["modelo"], fica)
+        except Exception as e:   # dado corrompido não derruba a mesa
             d["segunda_fonte"] = {"concorda": None, "texto": f"nota pública indisponível ({type(e).__name__})"}
     return disp
 
