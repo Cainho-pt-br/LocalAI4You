@@ -5,7 +5,7 @@ atualizada o digest muda e os resultados antigos deixam de valer para o modelo n
 """
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from typing import Dict, List, Optional, Tuple
 
 from . import PROTOCOLO, config, papeis
@@ -25,21 +25,35 @@ def carregar(protocolo: Optional[str] = PROTOCOLO) -> List[dict]:
 
 
 def chaves_feitas(modelo: str, digest: str, modo: str, nivel_suites: Optional[set] = None) -> set:
-    """{(suite, item)} já medidos com resposta válida — base do 'retomar de onde parou'."""
+    """{(suite, item, hash da amostra)} já medidos com resposta válida — base do 'retomar de onde parou'.
+    O hash é None em linhas gravadas antes de ele existir."""
     feitos = set()
     for r in carregar():
         if r.get("modelo") == modelo and r.get("digest") == digest and r.get("modo", "base") == modo and r.get("valido") and r.get("suite") != "_meta":
-            feitos.add((r["suite"], r["item"]))
+            feitos.add((r["suite"], r["item"], r.get("amostra")))
     return feitos
 
 
+_MEMO_INDICE: Dict[str, object] = {}
+
+
 def _indice(rows: List[dict]) -> Dict[Tuple[str, str, str], dict]:
-    """(modelo, digest, modo) → {'suites': {suite: {item: 0/1}}, 'tps': [..], 'meta': {...}}"""
+    """(modelo, digest, modo) → {'suites': {suite: {item: 0/1}}, 'tps': [..], 'meta': {...}}
+    Memoizado para a MESMA lista (o Decidir compara dezenas de pares sobre as mesmas linhas)."""
+    chave = (id(rows), len(rows))
+    if _MEMO_INDICE.get("chave") == chave and _MEMO_INDICE.get("rows") is rows:
+        return _MEMO_INDICE["idx"]  # type: ignore[return-value]
+    idx = _construir_indice(rows)
+    _MEMO_INDICE.update(chave=chave, rows=rows, idx=idx)
+    return idx
+
+
+def _construir_indice(rows: List[dict]) -> Dict[Tuple[str, str, str], dict]:
     idx: Dict[Tuple[str, str, str], dict] = {}
     for r in rows:
         k = (r["modelo"], r.get("digest", ""), r.get("modo", "base"))
         e = idx.setdefault(k, {"suites": defaultdict(dict), "tps": [], "meta": {}, "ultima": "", "falhas": defaultdict(dict),
-                               "pensou": {}})
+                               "pensou": {}, "raciocinio": {}, "amostra": defaultdict(dict)})
         e["ultima"] = max(e["ultima"], r.get("ts", ""))
         if r.get("suite") == "_meta":
             e["meta"] = r.get("det", {})
@@ -50,6 +64,8 @@ def _indice(rows: List[dict]) -> Dict[Tuple[str, str, str], dict]:
         # a última tentativa de cada item é a que vale (mesma regra das notas acima)
         e["falhas"][r["suite"]][r["item"]] = r.get("falha") or ""
         e["pensou"][(r["suite"], r["item"])] = bool(r.get("pensou"))
+        e["raciocinio"][(r["suite"], r["item"])] = r.get("raciocinio")
+        e["amostra"][r["suite"]][r["item"]] = r.get("amostra")
         if r.get("tps"):
             e["tps"].append(r["tps"])
     return idx
@@ -89,11 +105,35 @@ def resumo(modelo: str, digest: Optional[str] = None, modo: str = "base", rows: 
             suites[s]["falhas"] = n_f
             suites[s]["taxa_corte"] = round(100 * n_f["cortado"] / suites[s]["n"], 1) if suites[s]["n"] else 0.0
     n_total = sum(x["n"] for x in suites.values())
+    amostras_s = {}
+    for s, itens in e["amostra"].items():
+        hs = {h for h in itens.values() if h}
+        amostras_s[s] = (hs.pop() if len(hs) == 1 else "misto") if hs else None
+        if s in suites:
+            suites[s]["amostra"] = amostras_s[s]
     return {"modelo": modelo, "digest": dg, "modo": modo, "suites": suites, "papeis": pap,
             "falhas": falhas, "taxa_corte": round(100 * falhas["cortado"] / n_total, 1) if n_total else 0.0,
             "pensou_pct": round(100 * sum(e["pensou"].values()) / len(e["pensou"]), 1) if e["pensou"] else 0.0,
+            "raciocinio": _modo_raciocinio(e["raciocinio"].values(), modo), "amostras": amostras_s,
             "tps_mediana": stats.mediana(e["tps"]), "meta": e["meta"], "ultima": e["ultima"],
             "n_itens": sum(len(i) for s, i in e["suites"].items() if s not in ("visao_leve", "visao_fotos"))}   # extras não contam para "nível atingido"
+
+
+def _modo_raciocinio(valores, modo: str) -> str:
+    """"desligado" | "ligado" | "nao_desliga" | "misto". Linhas antigas (sem o campo) valem pelo modo da rodada."""
+    vs = Counter(v or ("ligado" if modo == "think" else "desligado") for v in valores)
+    if not vs:
+        return "ligado" if modo == "think" else "desligado"
+    return next(iter(vs)) if len(vs) == 1 else "misto"
+
+
+def _identidade(modelo: str, digest: str, modo: str, rows: List[dict]) -> Tuple[str, Dict[str, set]]:
+    """(modo de raciocínio, {suíte: hashes de amostra}) de um modelo — para saber se a comparação é justa."""
+    idx = _indice(rows)
+    e = idx.get((modelo, digest, modo))
+    if not e:
+        return _modo_raciocinio([], modo), {}
+    return _modo_raciocinio(e["raciocinio"].values(), modo), {s: {h for h in it.values() if h} for s, it in e["amostra"].items()}
 
 
 def acertos(modelo: str, digest: str, modo: str = "base", rows: Optional[List[dict]] = None) -> Dict[str, Dict[str, int]]:
@@ -116,11 +156,23 @@ def comparar(a: Tuple[str, str], b: Tuple[str, str], papel_id: str, modo: str = 
         return None
     ca = acertos(a[0], a[1], modo, rows)
     cb = acertos(b[0], b[1], modo, rows)
+    ra, ha = _identidade(a[0], a[1], modo, rows)
+    rb, hb = _identidade(b[0], b[1], modo, rows)
+    # suítes respondidas com amostras diferentes (itens não idênticos) ficam fora da comparação
+    diferentes = sorted(s for s in set(ha) & set(hb) if ha[s] and hb[s] and ha[s] != hb[s])
+    for s in diferentes:
+        ca.pop(s, None)
+        cb.pop(s, None)
     c = stats.comparar_pareado(ca, cb, pesos, reps=reps)
     if not c:
         return None
     c["veredito"] = stats.veredito_pareado(c)
     c["papel"] = papel_id
+    c["raciocinio"] = {"a": ra, "b": rb}
+    if ra != rb:
+        c["aviso"] = f"raciocínio diferente nas duas medições ({ra} × {rb}): a diferença mistura modelo e modo de pensar"
+    if diferentes:
+        c["amostras_diferentes"] = diferentes
     return c
 
 

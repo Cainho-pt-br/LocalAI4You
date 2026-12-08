@@ -3,7 +3,11 @@
 Regras: (1) determinísticas — o mesmo item vai para todo modelo, hoje e daqui a dois meses;
 (2) ordenadas de forma balanceada — qualquer prefixo da lista (nível "rápido" ⊂ "padrão" ⊂ "profundo")
 mantém o equilíbrio entre domínios/dificuldades, então resultados de níveis diferentes são comparáveis
-nos itens em comum; (3) congeladas em data/amostras/ depois da 1ª vez, para funcionar sem internet.
+nos itens em comum; (3) congeladas em data/amostras/ e versionadas no repositório, com sha256.
+
+Na hora de medir, os itens vêm SÓ do arquivo congelado (conferido pelo sha256): nada é buscado na rede, então os itens
+são idênticos em qualquer máquina e o hash vai junto de cada resultado. Reconstruir a partir dos conjuntos públicos é
+comando de desenvolvimento (`python cli.py amostras --reconstruir <suite>`), e muda o hash: exige nova régua (PROTOCOLO).
 """
 from __future__ import annotations
 
@@ -192,18 +196,42 @@ CONSTRUTORES = {"mmlu_pt": _mmlu_pt, "mmlu_pro": _mmlu_pro, "capitu": _capitu, "
 _ARQUIVO = {"bfcl_prompt": "bfcl", "bfcl_native": "bfcl"}
 
 
-def carregar(suite: str, forcar: bool = False) -> dict:
-    """Amostra congelada da suíte (constrói e grava na 1ª vez)."""
+class AmostraIndisponivel(Exception):
+    """O arquivo congelado da suíte falta, é de outra versão ou não confere com o próprio sha256."""
+
+
+_CACHE: Dict[str, dict] = {}
+
+
+def _hash_itens(itens: List[dict]) -> str:
+    return sha256_texto(json.dumps(itens, sort_keys=True, ensure_ascii=False))
+
+
+def reconstruir(suite: str) -> dict:
+    """DESENVOLVIMENTO: refaz a amostra a partir dos conjuntos públicos (rede) e grava o arquivo congelado."""
     base = _ARQUIVO.get(suite, suite)
-    arq = config.AMOSTRAS / f"{base}.json"
-    dado = None if forcar else ler_json(arq)
-    if not dado or dado.get("versao") != VERSAO_AMOSTRAS:
-        maximo = max(n[suite] for n in NIVEIS.values())
-        itens = CONSTRUTORES[base](maximo)
-        dado = {"suite": base, "versao": VERSAO_AMOSTRAS, "gerado_em": agora_iso(), "n": len(itens),
-                "sha256": sha256_texto(json.dumps(itens, sort_keys=True, ensure_ascii=False)), "itens": itens}
-        gravar_json(arq, dado, indent=0)
-    return _ids_unicos(dado)
+    maximo = max(n[suite] for n in NIVEIS.values())
+    itens = CONSTRUTORES[base](maximo)
+    dado = {"suite": base, "versao": VERSAO_AMOSTRAS, "gerado_em": agora_iso(), "n": len(itens), "sha256": _hash_itens(itens), "itens": itens}
+    gravar_json(config.AMOSTRAS / f"{base}.json", dado, indent=0)
+    _CACHE.pop(base, None)
+    return dado
+
+
+def carregar(suite: str) -> dict:
+    """Amostra congelada da suíte, conferida pelo sha256. Nunca vai à rede."""
+    base = _ARQUIVO.get(suite, suite)
+    if base not in _CACHE:
+        arq = config.AMOSTRAS / f"{base}.json"
+        dado = ler_json(arq)
+        if not dado or not dado.get("itens"):
+            raise AmostraIndisponivel(f"amostra congelada de {base} não encontrada ({arq.name})")
+        if dado.get("versao") != VERSAO_AMOSTRAS:
+            raise AmostraIndisponivel(f"amostra de {base} é da versão {dado.get('versao')}, esperada {VERSAO_AMOSTRAS}")
+        if _hash_itens(dado["itens"]) != dado.get("sha256"):
+            raise AmostraIndisponivel(f"amostra de {base} não confere com o próprio sha256 (arquivo alterado ou corrompido)")
+        _CACHE[base] = _ids_unicos(dado)
+    return _CACHE[base]
 
 
 def _ids_unicos(dado: dict) -> dict:
@@ -218,6 +246,16 @@ def _ids_unicos(dado: dict) -> dict:
 
 
 FOTOS = DADOS / "fotos-visao"   # fotos reais (opcionais) + gabarito.json (ver visao_gerador.itens_fotos)
+
+
+def hash_da_suite(suite: str, nivel: str) -> str:
+    """Identidade dos itens de uma suíte num nível (16 hex). Vai em cada resultado: só se comparam/reaproveitam
+    respostas dadas aos MESMOS itens. Suítes congeladas: o sha256 do arquivo (os níveis são prefixos dele)."""
+    if suite in ("visao_leve", "visao_fotos"):
+        itens = itens_do_nivel(suite, nivel)
+        chave = [{k: v for k, v in it.items() if k not in ("imagem", "detector")} for it in itens]
+        return ("fotos:" if suite == "visao_fotos" else "") + _hash_itens(chave)[:16]
+    return carregar(suite)["sha256"][:16]
 
 
 def itens_do_nivel(suite: str, nivel: str) -> List[dict]:

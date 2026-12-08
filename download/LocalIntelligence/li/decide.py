@@ -425,12 +425,27 @@ def ranking_por_papel(inst: List[dict], titulares: Dict[str, str]) -> Dict[str, 
             vs = None
             if tit and tit["id"] != m["id"]:
                 c = resultados.comparar((m["id"], m["digest"]), (tit["id"], tit["digest"]), p["id"], reps=500, rows=rows)
-                vs = {"veredito": stats.veredito_pareado(c), "dif": c["dif"], "ic": c["ic"]} if c else None
+                vs = {"veredito": stats.veredito_pareado(c), "dif": c["dif"], "ic": c["ic"], "aviso": c.get("aviso")} if c else None
             ip = indice_pratico(m, p["id"])
-            linhas.append({"modelo": m["id"], "nota": r["nota"], "ic": r.get("ic"), "atende": _atende(m, p), "titular": bool(tit and tit["id"] == m["id"]),
+            linhas.append({"modelo": m["id"], "digest": m["digest"], "nota": r["nota"], "ic": r.get("ic"), "atende": _atende(m, p),
+                           "titular": bool(tit and tit["id"] == m["id"]),
                            "tps": (m.get("medido") or {}).get("tps_mediana"), "bytes": m["bytes"], "ctx_gpu": _ctx_gpu_efetivo(m),
-                           "indice_pratico": ip["total"] if ip else None, "vs_titular": vs})
-        out[p["id"]] = sorted(linhas, key=lambda x: (-x["nota"], -(x.get("indice_pratico") or 0)))
+                           "indice_pratico": ip["total"] if ip else None, "vs_titular": vs,
+                           "raciocinio": (m.get("medido") or {}).get("raciocinio")})
+        linhas.sort(key=lambda x: (-x["nota"], -(x.get("indice_pratico") or 0)))
+        # Quem empata estatisticamente com o 1º (mesmos itens, bootstrap pareado) é marcado: a ordem entre eles é ruído,
+        # não decisão. Reaproveita a comparação com o titular quando o líder é o titular.
+        if linhas:
+            lider = linhas[0]
+            lider["lider"] = True
+            for x in linhas[1:]:
+                if lider["titular"] and x.get("vs_titular"):
+                    ver = x["vs_titular"]["veredito"]
+                else:
+                    c = resultados.comparar((x["modelo"], x["digest"]), (lider["modelo"], lider["digest"]), p["id"], reps=500, rows=rows)
+                    ver = stats.veredito_pareado(c) if c else None
+                x["empate_lider"] = ver == "empate"
+        out[p["id"]] = linhas
     _RANK_CACHE.clear()
     _RANK_CACHE[chave] = out
     return out

@@ -89,6 +89,7 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
     plano = []  # (modelo, suite, item) pendentes — define o total honesto da barra de progresso
     resumo_final: Dict[str, dict] = {}
     ja_feitos_total = 0
+    hashes: Dict[str, str] = {}   # suíte → identidade dos itens deste nível (vai em cada resultado)
     for m in modelos:
         feitos = set() if refazer else resultados.chaves_feitas(m["id"], m["digest"], modo)
         pulados = []
@@ -106,8 +107,16 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
                 if pontuacao.capitu_registro() is None:
                     pulados.append({"suite": s, "motivo": "nltk indisponível (pip install nltk)"})
                     continue
-            for it in amostras.itens_do_nivel(s, nivel):
-                if (s, it["id"]) not in feitos:
+            try:
+                if s not in hashes:
+                    hashes[s] = amostras.hash_da_suite(s, nivel)
+                itens_s = amostras.itens_do_nivel(s, nivel)
+            except amostras.AmostraIndisponivel as e:
+                pulados.append({"suite": s, "motivo": str(e)})
+                continue
+            for it in itens_s:
+                # só reaproveita resposta dada aos MESMOS itens (mesmo hash da amostra)
+                if (s, it["id"], hashes[s]) not in feitos and (s, it["id"], None) not in feitos:
                     plano.append((m, s, it))
                 else:
                     ja_feitos_m += 1
@@ -154,7 +163,8 @@ def executar(oll: Ollama, modelos: List[dict], nivel: str = "padrao", suites_ped
         if cancelar.is_set():
             break
         resultados.anexar({"modelo": mid, "digest": m["digest"], "suite": s, "item": it["id"], "modo": modo,
-                           "ctx": g.get("ctx"), "gpu": g.get("ok"), **res})
+                           "ctx": g.get("ctx"), "gpu": g.get("ok"), "amostra": hashes.get(s),
+                           "raciocinio": suites.rotulo_raciocinio(modo, g.get("think_base", False)), **res})
         resumo_final[mid]["feitos"] += 1
         feitos_n += 1
         lat_acum += res.get("lat", 0) or 0
