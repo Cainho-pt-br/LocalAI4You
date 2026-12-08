@@ -1150,6 +1150,12 @@ window.LI_I18N_DADOS = [
 ["O catálogo foi atualizado com versões e lançamentos novos.", "The catalog was updated with new versions and releases.", "El catálogo se actualizó con versiones y lanzamientos nuevos."],
 ["Entendi", "Got it", "Entendido"],
 // v1.18: textos da jornada do iniciante (#33), calculadora e guias
+["Tarefas práticas brasileiras: nota fiscal em JSON, valor por extenso, R$, datas, CEP, e-mail formal.", "Brazilian practical tasks: invoice to JSON, amounts in words, R$, dates, postal code, formal e-mail.", "Tareas prácticas brasileñas: factura a JSON, importe en letras, R$, fechas, código postal, correo formal."],
+["Tarefas de várias etapas com ferramentas de arquivo reais: a nota sai dos arquivos que ficaram no fim.", "Multi-step tasks with real file tools: the score comes from the files left at the end.", "Tareas de varios pasos con herramientas de archivos reales: la nota sale de los archivos que quedan al final."],
+["Perguntas sobre documentos de ~8 a 24 mil tokens: acha o dado, conta e cruza duas partes do texto.", "Questions about documents of ~8 to 24 thousand tokens: find the fact, count, and join two parts of the text.", "Preguntas sobre documentos de ~8 a 24 mil tokens: encontrar el dato, contar y cruzar dos partes del texto."],
+["Prático PT-BR (tarefas brasileiras verificáveis)", "Practical PT-BR (verifiable Brazilian tasks)", "Práctico PT-BR (tareas brasileñas verificables)"],
+["Agente (várias etapas com ferramentas reais)", "Agent (multi-step with real tools)", "Agente (varios pasos con herramientas reales)"],
+["Contexto longo (documentos de 8–24 mil tokens)", "Long context (documents of 8–24 thousand tokens)", "Contexto largo (documentos de 8–24 mil tokens)"],
 ["Matemática de competição (MATH, níveis 3 e 4): álgebra, contagem, geometria, teoria dos números.", "Competition math (MATH, levels 3 and 4): algebra, counting, geometry, number theory.", "Matemáticas de competición (MATH, niveles 3 y 4): álgebra, conteo, geometría, teoría de números."],
 ["Problemas de programação recentes (LiveCodeBench): programa completo que passa nos testes do juiz.", "Recent programming problems (LiveCodeBench): a full program that passes the judge's tests.", "Problemas de programación recientes (LiveCodeBench): programa completo que pasa las pruebas del juez."],
 ["MATH 3–4 (matemática de competição)", "MATH 3–4 (competition math)", "MATH 3–4 (matemáticas de competición)"],

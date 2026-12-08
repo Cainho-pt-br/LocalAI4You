@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Dict, List
 
-# suítes: mmlu_pt, mmlu_pro, capitu, ifeval, bfcl_prompt, bfcl_native, humaneval, lcb, gsm8k, math, visao
+# suítes: mmlu_pt, mmlu_pro, capitu, ifeval, pratico_pt, bfcl_prompt, bfcl_native, agente, humaneval, lcb, gsm8k, math, contexto_longo, visao
 PAPEIS: List[dict] = [
     {
         "id": "chat_pt", "rotulo": "Assistente do dia a dia (português)", "icone": "💬",
@@ -69,6 +69,9 @@ SUITES = {
     "gsm8k": "GSM8K (problemas de matemática)",
     "math": "MATH 3–4 (matemática de competição)",
     "lcb": "LiveCodeBench (programas que passam no juiz)",
+    "pratico_pt": "Prático PT-BR (tarefas brasileiras verificáveis)",
+    "agente": "Agente (várias etapas com ferramentas reais)",
+    "contexto_longo": "Contexto longo (documentos de 8–24 mil tokens)",
     "visao": "Visão (OCR de notas, gráficos de barras e painéis)",
     "visao_leve": "Visão leve (contar, cor, forma, posição, ler número) — modelos pequenos",
     "visao_fotos": "Visão em fotos suas (contagem) × detector atual",

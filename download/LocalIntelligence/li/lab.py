@@ -25,6 +25,9 @@ SUITE_EXPLICA = {
     "gsm8k": "Problemas de matemática escolar em linguagem natural: raciocina até o resultado certo?",
     "math": "Matemática de competição (MATH, níveis 3 e 4): álgebra, contagem, geometria, teoria dos números.",
     "lcb": "Problemas de programação recentes (LiveCodeBench): programa completo que passa nos testes do juiz.",
+    "pratico_pt": "Tarefas práticas brasileiras: nota fiscal em JSON, valor por extenso, R$, datas, CEP, e-mail formal.",
+    "agente": "Tarefas de várias etapas com ferramentas de arquivo reais: a nota sai dos arquivos que ficaram no fim.",
+    "contexto_longo": "Perguntas sobre documentos de ~8 a 24 mil tokens: acha o dado, conta e cruza duas partes do texto.",
     "visao": "Ler notas fiscais (OCR), comparar barras em gráficos e extrair JSON de painéis de sistema.",
 }
 

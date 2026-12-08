@@ -156,8 +156,8 @@ class TestPlanoDeMedicao(_Isolado):
         self.assertTrue(all(t["mede"] for t in pl["testes"]))
 
     def test_modelo_sem_ferramentas_nao_e_cobrado_pelo_teste_que_nao_pode_fazer(self):
-        # sem 'tools' e sem 'vision', bfcl_native e visao são pulados
-        n = sum(v for s, v in amostras.NIVEIS["padrao"].items() if s not in ("bfcl_native", "visao", "visao_leve", "visao_fotos"))
+        # sem 'tools' e sem 'vision', as suítes que exigem isso (bfcl_native, agente, visão) são puladas
+        n = sum(v for s, v in amostras.NIVEIS["padrao"].items() if s in suites.ORDEM and not suites.EXIGE.get(s))
         self.assertEqual(lab._esperado([], "padrao"), n)
         self.assertEqual(lab._nivel_atingido(n, []), "padrao")
         self.assertEqual(lab._nivel_atingido(n, ["tools"]), "rapido")
