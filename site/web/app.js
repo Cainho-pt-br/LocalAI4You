@@ -65,22 +65,34 @@ async function carregarMesa() {
 async function carregarJobs() {
   let ext = null;
   try { const d = await api('/api/jobs'); S.jobs = d.jobs; ext = d.externa; } catch (e) { return; }
-  const rod = S.jobs.find(j => j.estado === 'rodando');
+  // todas as tarefas rodando, a pesada (benchmark, download…) em cima: a varredura não pode esconder o progresso do benchmark
+  const PESADAS = ['bench', 'sonda', 'desafio', 'duelo', 'atualizar', 'baixar', 'download', 'exportar', 'verificar'];
+  S.jobsOcultos = S.jobsOcultos || new Set();
+  S.jobsCancelados = S.jobsCancelados || new Set();
+  const rodando = S.jobs.filter(j => j.estado === 'rodando' && !S.jobsOcultos.has(j.id))
+    .sort((a, b) => (PESADAS.includes(b.tipo) ? 1 : 0) - (PESADAS.includes(a.tipo) ? 1 : 0));
   const barra = $('#tarefa-barra');
-  if (!rod && ext) {  // tarefa pesada rodando no terminal (python cli.py bench…): o painel mostra e não deixa disputar a GPU
+  const faixa = (titulo, msg, pct, eta, extra, cls) => h('div', { class: 'tarefa' + (cls ? ' ' + cls : '') },
+    h('div', { class: 'tarefa-txt' }, h('span', {}, `${titulo} — ${msg || ''}`),
+      h('span', {}, [pct != null ? Math.round(pct) + '%' : '', eta ? ` · faltam ~${Math.ceil(eta / 60)} min` : ''].join(''), ' ', extra || null)),
+    h('div', { class: 'barra' }, h('i', { style: `width:${pct || 3}%` })));
+  const faixas = rodando.map(rod => {
+    const cancelando = S.jobsCancelados.has(rod.id) || /^cancelando/.test(rod.msg || '');
+    if (cancelando) {
+      // o servidor para na próxima etapa (uma varredura pode levar alguns minutos para soltar): explica e deixa esconder
+      return h('div', { class: 'tarefa cancelando' }, h('div', { class: 'tarefa-txt' },
+        h('span', {}, `⏹ ${rod.titulo}: cancelando. Ela para ao fim da etapa atual (pode levar alguns minutos) e não atrapalha as outras tarefas.`),
+        h('button', { class: 'btn mini', title: 'Esconder este aviso. A tarefa termina sozinha em segundo plano.', onclick: () => { S.jobsOcultos.add(rod.id); carregarJobs(); } }, 'Esconder')));
+    }
+    return faixa(rod.titulo, rod.msg, rod.pct, rod.eta_s,
+      h('button', { class: 'btn mini', onclick: () => { S.jobsCancelados.add(rod.id); carregarJobs(); api('/api/cancelar', { job: rod.id }).then(() => toast('Cancelando: a tarefa para ao fim da etapa atual.')); } }, 'Cancelar'));
+  });
+  if (ext && !rodando.some(j => PESADAS.includes(j.tipo))) {  // tarefa pesada rodando no terminal (python cli.py bench…): o painel mostra e não deixa disputar a GPU
     const pct = ext.total ? Math.round(100 * (ext.feitos || 0) / ext.total) : null;
-    barra.className = 'on';
-    barra.replaceChildren(h('div', { class: 'tarefa' },
-      h('div', { class: 'tarefa-txt' }, h('span', {}, `${ext.titulo} — ${ext.msg || ''}`), h('span', {}, [pct != null ? pct + '%' : '', ext.eta_s ? ` · faltam ~${Math.ceil(ext.eta_s / 60)} min` : ''].join(''))),
-      h('div', { class: 'barra' }, h('i', { style: `width:${pct || 3}%` }))));
-  } else if (rod) {
-    barra.className = 'on';
-    barra.replaceChildren(h('div', { class: 'tarefa' },
-      h('div', { class: 'tarefa-txt' }, h('span', {}, `${rod.titulo} — ${rod.msg || ''}`),
-        h('span', {}, [rod.pct != null ? Math.round(rod.pct) + '%' : '', rod.eta_s ? ` · faltam ~${Math.ceil(rod.eta_s / 60)} min` : ''].join(''), ' ',
-          h('button', { class: 'btn mini', onclick: () => api('/api/cancelar', { job: rod.id }).then(() => toast('Cancelando…')) }, 'Cancelar'))),
-      h('div', { class: 'barra' }, h('i', { style: `width:${rod.pct || 3}%` }))));
-  } else { barra.className = ''; barra.replaceChildren(); }
+    faixas.unshift(faixa(ext.titulo, ext.msg, pct, ext.eta_s));
+  }
+  barra.className = faixas.length ? 'on' : '';
+  barra.replaceChildren(...faixas);
   for (const j of S.jobs) {
     const antes = S.jobsVistos[j.id];
     S.jobsVistos[j.id] = j.estado;

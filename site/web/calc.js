@@ -251,12 +251,25 @@
 
   // ---------------------------------------------------------------- escolhas por atividade
   const PADRAO_OPCOES = { kv: 'q8_0', ctx: null, comunidade: false, antigos: false, offload: false };
+  /* Modelo feito para UMA tarefa estreita (medicina, OCR, agente de tela, tradução, filtro…): não é assistente de conversa.
+     O catálogo já traz `especializado` (li/scout.py); a mesma regra roda aqui para pegar catálogos gerados antes dela. */
+  const RE_ESPECIAL = /(computer[- ]use|gui[- ]agent|desktop[- ]agent|web[- ]agent|browser[- ]automation|\bocr\b|ui-mate|embodied|\brobot|medgemma|\bmed[- ]|biomed|health|medical|clinical|protein|biolog|chemistry|agent[- ]?world|world[- ]model|translat|(?<!van)guard(?:ian)?\b|\breward\b|\bjudge\b|decision model|retriev(?!al[- ]augmented)|\bembed|rerank|(?<!text and )speech|\btts\b|\basr\b|text-to-sql|\bsql|context-management|visual-text-compression|\bmedia\b|\bsports?\b|\btennis\b|\bfara\b|lensvlm|autonomous[- ]driving|time[- ]series|forecast|geospatial|\blegal\b|\bfinance\b|\bfinancial\b)/i;
+  function especialidade(c) {
+    if (!c) return null;
+    const m = RE_ESPECIAL.exec([c.nome, String(c.id || '').replace(/^(hf|ollama):/, ''), c.descricao || ''].join(' '));
+    const k = c.especializado ? String(c.especializado).toLowerCase() : null;
+    // catálogos antigos marcavam modelo geral por citar "retrieval-augmented" (Granite) ou "text and speech" (omni) na descrição
+    if (k && !((k === 'retriev' || k === 'speech') && !m)) return k;
+    return m ? m[1].toLowerCase() : null;
+  }
   function elegivel(c, papel, op) {
     if (c.confianca === 'comunidade' && !op.comunidade) return false;
     if (!op.antigos && (c.dias || 0) > 270) return false;
     if (c.origem === 'hf' && (c.pop || 0) < 4000) return false;
     const idPrio = papel.id === 'contexto' ? 'chat_pt' : papel.id;
-    if (c.especializado && !(papel.id === 'visao' && c.especializado === 'ocr')) return false;
+    // especializado só entra na lista à parte (op.so_especiais); o de OCR segue valendo para "Imagens e documentos"
+    const esp = especialidade(c), vale = !esp || (papel.id === 'visao' && esp === 'ocr');
+    if (op.so_especiais ? vale : !vale) return false;
     // Modelos de decisão (respondem sim/não, nota ou escolha numa passada) não conversam e não rodam no Ollama: nunca são recomendação.
     if ((c.caps || []).includes('decision')) return false;
     if (!(c.papeis || []).includes(idPrio)) return false;
@@ -462,5 +475,5 @@
 
   return { K, configurar, GB, GIB, BPW_QUANT, camadasPorTipo, kvBytes, vramTotal, orcamentoBytes, ctxMaximo, avaliarEncaixe, bpw, faixaQualidade,
     simdDaMaquina, estimarTps, pesoAtivo, escolherVariante, ctxPara, encaixeCandidato, fatorVelocidade, prioridade, capacidade, porteEfetivo, kvGuia,
-    hibridoVariante, encaixeHibrido, elegivel, avaliar, escolher, ranking, naoCabem, perfilGpu, perfilUnificado, perfilCpu, memBw, classeTps, archGenerica, modeloLivre, mapaTamanhos };
+    hibridoVariante, encaixeHibrido, especialidade, elegivel, avaliar, escolher, ranking, naoCabem, perfilGpu, perfilUnificado, perfilCpu, memBw, classeTps, archGenerica, modeloLivre, mapaTamanhos };
 });

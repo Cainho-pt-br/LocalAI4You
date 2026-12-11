@@ -125,7 +125,9 @@ async function pRadar() {
       rapido: (a, b) => ((b.encaixe.tps_est?.[0] || 0) + (b.encaixe.tps_est?.[1] || 0)) - ((a.encaixe.tps_est?.[0] || 0) + (a.encaixe.tps_est?.[1] || 0)),
       recente: (a, b) => (a.dias ?? 1e9) - (b.dias ?? 1e9)
     }[f.ordem] || ((a, b) => 0);
-    const todos = r.candidatos.filter(c => !f.cap || (c.caps || []).includes(f.cap)).sort(ordenar);
+    const filtrados = r.candidatos.filter(c => !f.cap || (c.caps || []).includes(f.cap)).sort(ordenar);
+    const ehEsp = c => !!infoEspecial(c) && !(c.papel === 'visao' && /ocr/.test(Calc.especialidade ? Calc.especialidade(c) : ''));
+    const todos = filtrados.filter(c => !ehEsp(c)), especiais = filtrados.filter(ehEsp);
     const POR_PAGINA = 12, paginas = Math.max(1, Math.ceil(todos.length / POR_PAGINA));
     f.pagina = Math.min(Math.max(f.pagina || 0, 0), paginas - 1);
     const fatia = todos.slice(f.pagina * POR_PAGINA, (f.pagina + 1) * POR_PAGINA);
@@ -137,7 +139,11 @@ async function pRadar() {
     lista.replaceChildren(
       bannerNovos,
       titulo(`Melhores opções para ${(maqLista.find(m => m.id === f.maquina) || {}).nome || f.maquina}`, 'Cada cartão mostra a comparação direta com o seu modelo atual naquele uso para você saber na hora se vale a pena testar. Clique no nome para ver o mesmo modelo em outros tamanhos.'),
-      fatia.length ? [h('div', { class: 'radar-grid-3' }, fatia.map((c, i) => cartaoCandidato(c, f.ordem === 'prioridade' ? f.pagina * POR_PAGINA + i : null))), nav()] : h('div', { class: 'vazio' }, 'Nenhum candidato cabe nessa máquina com esses filtros.'));
+      fatia.length ? [h('div', { class: 'radar-grid-3' }, fatia.map((c, i) => cartaoCandidato(c, f.ordem === 'prioridade' ? f.pagina * POR_PAGINA + i : null))), nav()] : h('div', { class: 'vazio' }, 'Nenhum candidato cabe nessa máquina com esses filtros.'),
+      especiais.length ? h('details', { class: 'cartao radar-especiais' },
+        h('summary', {}, `🎯 Modelos de uso específico (${especiais.length}) — não são para conversar`),
+        h('p', { class: 'sub' }, 'Medicina, leitura de documentos, agentes de tela, tradução, filtros… Ficam fora da fila principal porque foram treinados para uma tarefa só. O “?” de cada cartão explica para que serve.'),
+        h('div', { class: 'radar-grid-3' }, especiais.slice(0, 30).map(c => cartaoCandidato(c, null)))) : null);
   } catch (e) { $('#radar-lista')?.replaceChildren(h('div', { class: 'aviso-caixa' }, e.message)); }
 }
 // ---------------------------------------------------------------- RADAR do site (e do painel sem Ollama): tudo que cabe, em ordem
@@ -145,6 +151,40 @@ const USO_CURTO = { chat_pt: 'Conversa', codigo: 'Código', agente: 'Agentes', r
 const SELO_RADAR = { parrudo: ['🏆 O mais capaz que cabe', 'O modelo mais capaz que cabe com folga para esse uso'], equilibrado: ['⚖ Melhor equilíbrio', 'Bom porte sem ocupar toda a memória: sobra espaço para contexto'], leve: ['⚡ Leve e rápido', 'Pequeno e veloz: bom para tarefas simples e máquinas modestas'] };
 const POR_LOTE = 20;
 const FAIXA_TOP = ['★ Melhor aposta', '2º lugar', '3º lugar', 'Top 4', 'Top 5'];
+/* Modelos de uso específico (medicina, OCR, agente de tela, tradução…): parecem assistentes, mas não são para conversar.
+   Ficam fora da lista principal, numa seção à parte, com contorno colorido e um "?" que explica o que são. */
+const ESPECIAIS = [
+  [/medgemma|\bmed[- ]|biomed|health|medical|clinical|protein|biolog|chemistry/, '🩺 Medicina e ciência', 'Treinado para textos de medicina ou ciência. Ele responde, mas foi ajustado para esse assunto: para conversar sobre qualquer coisa, um modelo comum vai melhor. Não substitui um profissional de saúde.'],
+  [/agent[- ]?world|world[- ]model|computer[- ]use|gui|desktop|web[- ]agent|browser|ui-mate|embodied|robot|fara|driving/, '🤖 Agente de tela ou de simulação', 'Feito para controlar programas, sites ou robôs, ou para simular ambientes de treino de agentes. Não é um assistente de conversa: no Ollama ele costuma responder de um jeito estranho ou fora do esperado.'],
+  [/ocr|visual-text|lensvlm/, '📄 Ler documentos (OCR)', 'Transforma fotos e PDFs escaneados em texto. Ótimo para isso, fraco para conversar. Aparece na lista principal só em “Imagens e documentos”.'],
+  [/translat/, '🌐 Tradutor', 'Feito para traduzir. Numa conversa comum ele tende a só traduzir o que você escreve, em vez de responder.'],
+  [/guard|reward|judge|decision/, '🛡 Filtro ou avaliador', 'Classifica textos (seguro ou não, nota, sim ou não). Não conversa: serve para outros programas.'],
+  [/embed|retriev|rerank/, '🔎 Busca (embeddings)', 'Transforma textos em números para sistemas de busca. Não escreve respostas.'],
+  [/sql/, '🗄 Consultas SQL', 'Escreve consultas de banco de dados a partir de uma pergunta. Para programar em geral ou conversar, prefira os da lista principal.'],
+  [/speech|tts|asr/, '🔊 Voz e áudio', 'Feito para fala ou áudio, não para conversa por texto.']
+];
+function infoEspecial(c) {
+  const k = typeof Calc !== 'undefined' && Calc.especialidade ? Calc.especialidade(c) : (c && c.especializado);
+  if (!k) return null;
+  const achado = ESPECIAIS.find(([re]) => re.test(k));
+  return achado ? { rotulo: achado[1], texto: achado[2] } : { rotulo: '🎯 Uso específico', texto: `Treinado para uma tarefa estreita (${k}). Para conversar ou para uso geral, prefira os modelos da lista principal.` };
+}
+function seloEspecial(c) {
+  const inf = infoEspecial(c);
+  if (!inf) return null;
+  return h('details', { class: 'esp-info' },
+    h('summary', { title: 'O que isso quer dizer?' }, h('span', {}, inf.rotulo), h('span', { class: 'esp-q', 'aria-label': 'Explicar' }, '?')),
+    h('p', {}, inf.texto, ' ', h('b', {}, 'Só baixe se é exatamente isso que você procura.')));
+}
+/* Na lista "Tudo" entram modelos de programação e de imagens: avisa antes que alguém baixe um deles achando que é de conversa. */
+function chipNaoConversa(c) {
+  const p = c.papeis || [];
+  if (!p.length || p.includes('chat_pt')) return null;
+  const [t, d] = p.includes('codigo') ? ['⌨ Só para programar', 'Feito para escrever código. Para conversar, escolha um com “Conversa” nos usos.']
+    : p.includes('visao') ? ['👁 Foco em imagens', 'Feito para descrever imagens e documentos; em conversa só de texto costuma ser fraco.']
+    : ['Não é para conversa', 'Feito para outro tipo de tarefa. Para conversar, escolha um com “Conversa” nos usos.'];
+  return chip(t, 'warn', d);
+}
 function lembrarUso() { try { return localStorage.getItem('li-radar-uso') || ''; } catch (e) { return ''; } }
 function guardarUso(u) { try { localStorage.setItem('li-radar-uso', u); } catch (e) { /* navegação privada */ } }
 
@@ -221,21 +261,23 @@ function medidoresRadar(x) {
     barra('Velocidade', vel, `~${fmtTps(x.enc.tps_est)} tok/s · ${cl}`, 'm-vel' + (vel >= 1 ? ' cheio' : ''), `Cheia a partir de ~${alvo} tokens/s: mais rápido que isso não muda a posição.`));
 }
 
-function cartaoRadarPublico(x, pos, perfil, dados) {
-  const { c, enc } = x, v = enc.variante, top = pos < 5;
-  const selo = x.selo && SELO_RADAR[x.selo];
+function cartaoRadarPublico(x, pos, perfil, dados, especial = false) {
+  const { c, enc } = x, v = enc.variante, top = !especial && pos < 5;
+  const selo = !especial && x.selo && SELO_RADAR[x.selo];
   const abrirTudo = () => LI_CALC_UI.dialogoModelo({ c, maq: perfil, op: { kv: 'q8_0', ctx: null }, papelId: x.papel, instalados: [], rotuloMaquina: perfil.nome });
-  return h('article', { class: 'radar-item' + (top ? ' radar-top radar-top-' + (pos + 1) : ''), 'data-pos': pos + 1 },
+  return h('article', { class: 'radar-item' + (top ? ' radar-top radar-top-' + (pos + 1) : '') + (especial ? ' radar-especial' : ''), 'data-pos': pos + 1 },
     top ? h('span', { class: 'radar-faixa' }, FAIXA_TOP[pos]) : null,
     h('div', { class: 'radar-item-topo' },
-      h('span', { class: 'radar-pos', title: top ? 'Entre as 5 melhores apostas para o seu computador' : 'Posição na lista' }, top ? String(pos + 1) : '#' + (pos + 1)),
+      especial ? null : h('span', { class: 'radar-pos', title: top ? 'Entre as 5 melhores apostas para o seu computador' : 'Posição na lista' }, top ? String(pos + 1) : '#' + (pos + 1)),
       h('div', { class: 'grow quebra' },
         h('h2', {}, nomeAmigavelModelo(c.nome)),
         h('div', { class: 'chips' }, chipNovo(c, dados), selo ? chip(selo[0], 'ok', selo[1]) : null, x.lento ? chip('⚠ lento demais aqui', 'warn', 'Deve gerar menos de 2 palavras por segundo neste hardware') : x.devagar ? chip('🐢 devagar', 'neutro', 'Funciona, mas a resposta sai devagar neste hardware') : null,
+          especial ? null : chipNaoConversa(c),
           ...LI_CALC_UI.chipsCaps(c), c.confianca === 'comunidade' ? chip('comunidade', 'neutro', 'Ajuste de terceiros') : null)),
       h('div', { class: 'radar-fit' }, h('b', {}, v.quant), h('span', {}, fmtGB(v.bytes)))),
+    especial ? seloEspecial(c) : null,
     medidoresRadar(x),
-    h('p', { class: 'radar-porque' }, porqueDoModelo(x, perfil)),
+    h('p', { class: 'radar-porque' }, especial ? porqueDoModelo(x, perfil).split(' · ')[0] + '.' : porqueDoModelo(x, perfil)),
     !window.LI_PUBLIC_MODE && dados._aoInstalar ? h('div', { class: 'linha', style: 'justify-content:flex-start;gap:8px;flex-wrap:wrap' }, h('button', { class: 'btn mini primario', onclick: () => dados._aoInstalar(c, x.papel, v.pull) }, '⬇ Instalar')) : null,
     h('details', { class: 'radar-mais' }, h('summary', {}, 'Mais sobre este modelo'),
       cmd('ollama run ' + v.pull),
@@ -325,6 +367,9 @@ async function pRadarPublico(raiz) {
   if (f.uso && !papeis.some(p => p.id === f.uso)) f.uso = '';
   const ids = f.uso ? [f.uso] : papeis.map(p => p.id);
   const rk = Calc.ranking(dados, perfil, ids, op);
+  // em "Tudo", o 1º lugar é sempre um modelo de conversa: quem está começando baixa o primeiro e espera poder conversar
+  if (!f.uso) { const i = rk.findIndex(x => (x.c.papeis || []).includes('chat_pt')); if (i > 0) rk.unshift(rk.splice(i, 1)[0]); }
+  const rkEsp = Calc.ranking(dados, perfil, ids, { ...op, so_especiais: true });
   const fora = Calc.naoCabem(dados, perfil, ids, op);
   f.mostrar = Math.max(POR_LOTE, f.mostrar || POR_LOTE);
   const redesenhar = () => pRadarPublico(raiz);
@@ -383,6 +428,10 @@ async function pRadarPublico(raiz) {
     rk.length > 1 ? h('div', { class: 'radar-lista' }, visiveis.slice(1).map((x, i) => cartaoRadarPublico(x, i + 1, perfil, dados))) : rk.length ? null : h('div', { class: 'public-empty' }, h('h2', {}, 'Nada coube'), h('p', {}, 'Tente outro uso, menos contexto ou ligue "usar a RAM do PC" nos ajustes avançados da Calculadora.')),
     rk.length > f.mostrar ? h('div', { class: 'linha', style: 'justify-content:center;margin:18px 0' },
       h('button', { class: 'btn', onclick: () => { f.mostrar += POR_LOTE; redesenhar(); } }, `Mostrar mais ${Math.min(POR_LOTE, rk.length - f.mostrar)} (de ${rk.length - f.mostrar} restantes)`)) : null,
+    rkEsp.length ? h('details', { class: 'cartao radar-especiais' },
+      h('summary', {}, `🎯 Modelos de uso específico que cabem (${rkEsp.length}) — não são para conversar`),
+      h('p', { class: 'sub' }, 'Medicina, leitura de documentos, agentes que controlam a tela, tradução, filtros… Eles cabem no seu computador, mas foram treinados para uma tarefa só. Por isso ficam fora da lista principal. Toque no “?” de cada um para saber para que serve.'),
+      h('div', { class: 'radar-lista' }, rkEsp.slice(0, 30).map((x, i) => cartaoRadarPublico(x, i, perfil, dados, true)))) : null,
     fora.length ? h('details', { class: 'cartao radar-fora' }, h('summary', {}, `Não cabem no seu computador (${fora.length}) — e por quê`),
       h('p', { class: 'sub' }, `Mesmo na menor versão com boa qualidade, estes precisam de mais memória que os ${fmtN(fora[0].orcamento_gb, 1)} GB disponíveis para o modelo. Os primeiros são os que estão mais perto de caber.`),
       h('ul', { class: 'radar-fora-lista' }, fora.slice(0, 40).map(y => h('li', {}, h('b', {}, nomeAmigavelModelo(y.c.nome)), ` — precisa de ~${fmtN(y.precisa_gb, 1)} GB (${y.variante.quant})`))),
@@ -555,7 +604,8 @@ function cartaoCandidato(c, pos = null) {
   const diag = diagnosticoValeTestar(c);
 
   const top = pos != null && pos < 5 && !ehDispensado;
-  return h('div', { class: 'cartao empilha radar-card' + (c.novo ? ' radar-card-novo' : '') + (ehDispensado ? ' dispensado' : '') + (top ? ' radar-top radar-top-' + (pos + 1) : ''), style: 'gap:10px' },
+  const esp = infoEspecial(c) && !(c.papel === 'visao' && /ocr/.test(typeof Calc !== 'undefined' && Calc.especialidade ? Calc.especialidade(c) || '' : '')) ? seloEspecial(c) : null;
+  return h('div', { class: 'cartao empilha radar-card' + (esp ? ' radar-especial' : '') + (c.novo ? ' radar-card-novo' : '') + (ehDispensado ? ' dispensado' : '') + (top ? ' radar-top radar-top-' + (pos + 1) : ''), style: 'gap:10px' },
     top ? h('span', { class: 'radar-pos radar-pos-local', title: 'Entre as 5 primeiras da fila de testes' }, String(pos + 1)) : null,
     h('div', { class: 'linha topo' },
       h('div', { class: 'quebra grow' },
@@ -572,6 +622,7 @@ function cartaoCandidato(c, pos = null) {
       pap ? chip(pap.icone + ' ' + pap.rotulo, 'neutro') : null,
       ...capsDeclaradas(c),
       c.confianca === 'comunidade' ? chip('comunidade', 'neutro') : null),
+    esp,
     h('div', { class: 'radar-vs-titular' },
       h('div', { class: 'radar-vs-veredito' }, diag.resumo),
       diag.titularTxt ? h('div', { class: 'radar-vs-base' }, '👑 ', diag.titularTxt) : null),

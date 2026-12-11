@@ -52,6 +52,8 @@ class Contexto:
             fase = d.get("fase")
             j.arquivo.set(**{k: v for k, v in d.items() if k in ("msg", "pct", "feitos", "total", "eta_s", "modelo")},
                           fase="rodando" if fase in (None, "concluido", "cancelado") else fase)
+        if "msg" in d and self.cancelar.is_set() and not str(d["msg"]).startswith("cancel"):
+            d = {**d, "msg": "cancelando… (termina a etapa atual) · " + str(d["msg"])}
         if "msg" in d:
             j.msg = d["msg"]
             if not j.log or j.log[-1] != d["msg"]:

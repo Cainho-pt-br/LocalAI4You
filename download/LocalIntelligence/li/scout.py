@@ -12,7 +12,9 @@ from typing import Callable, Dict, List, Optional
 
 from . import config, fit
 from .fontes import hf, ollama_lib
-from .util import agora_iso, dias_desde, gravar_json, ler_json, mapa_paralelo
+import threading
+
+from .util import agora_iso, dias_desde, gravar_json, ler_json, mapa_paralelo as _mapa_paralelo
 
 _TAG_TAMANHO = re.compile(r"^(e?\d+(?:\.\d+)?[bm](?:-a\d+(?:\.\d+)?b)?)(?:-|$)")   # "e2b"/"e4b" = parâmetros efetivos (Gemma 3n/4)
 DIAS_FAMILIA_RECENTE = 120   # família do Ollama atualizada há até isto: sempre lida, qualquer que seja o número de downloads
@@ -72,8 +74,8 @@ def papeis_provaveis(nome: str, caps: List[str], params_b: Optional[float], desc
 
 _ESPECIALIZADO = re.compile(
     r"(?i)(computer[- ]use|gui[- ]agent|desktop[- ]agent|web[- ]agent|browser[- ]automation|\bocr\b|ui-mate|embodied|\brobot|"
-    r"medical|clinical|protein|biolog|chemistry|translat|(?<!van)guard(?:ian)?\b|\breward\b|\bjudge\b|decision model|retriev|\bembed|rerank|speech|\btts\b|\basr\b|"
-    r"text-to-sql|\bsql\b|context-management|visual-text-compression|\bmedia\b|\bsports?\b|\btennis\b|\bfara\b|lensvlm|"
+    r"medgemma|\bmed[- ]|biomed|health|agent[- ]?world|world[- ]model|medical|clinical|protein|biolog|chemistry|translat|(?<!van)guard(?:ian)?\b|\breward\b|\bjudge\b|decision model|retriev(?!al[- ]augmented)|\bembed|rerank|(?<!text and )speech|\btts\b|\basr\b|"
+    r"text-to-sql|\bsql|context-management|visual-text-compression|\bmedia\b|\bsports?\b|\btennis\b|\bfara\b|lensvlm|"
     r"autonomous[- ]driving|time[- ]series|forecast|geospatial|\blegal\b|\bfinance\b|\bfinancial\b)")
 _LICENCAS_RESTRITAS = ("cc-by-nc", "other", "research", "non-commercial", "llama", "apple-amlr", "gemma")
 
@@ -342,13 +344,43 @@ def _casar(c_hf: dict, ollama_cands: List[dict]) -> Optional[dict]:
     return None
 
 
+class Cancelada(Exception):
+    """A varredura foi cancelada pelo usuário: para na próxima etapa, sem gravar catálogo pela metade."""
+
+
+_PARAR: Optional[threading.Event] = None  # cancelamento da varredura em andamento (uma por vez)
+
+
+def mapa_paralelo(fn: Callable, itens, workers: int = 6) -> list:
+    """Igual ao de util, mas pula o que falta quando a varredura é cancelada."""
+    return _mapa_paralelo(fn, itens, workers, parar=_PARAR)
+
+
 def varrer(forcar: bool = False, limite_familias: int = 110, ao_progredir: Optional[Callable[[str], None]] = None,
-           com_hf: bool = True) -> dict:
-    prog = ao_progredir or (lambda s: None)
+           com_hf: bool = True, cancelar: Optional[threading.Event] = None) -> dict:
+    global _PARAR
+    _PARAR = cancelar
+    try:
+        return _varrer(forcar, limite_familias, ao_progredir, com_hf, cancelar)
+    finally:
+        _PARAR = None
+
+
+def _varrer(forcar: bool, limite_familias: int, ao_progredir: Optional[Callable[[str], None]], com_hf: bool,
+            cancelar: Optional[threading.Event]) -> dict:
+    avisar = ao_progredir or (lambda s: None)
+
+    def prog(msg: str) -> None:
+        # cada etapa avisa o progresso: é aí que o cancelamento vale (o que já estava em voo termina sozinho)
+        if cancelar is not None and cancelar.is_set():
+            raise Cancelada("Varredura cancelada")
+        avisar(msg)
     config.garantir_pastas()
     fontes = {"ollama": True, "hf": True}
     try:
         cands_o = candidatos_ollama(forcar, limite_familias, prog)
+    except Cancelada:
+        raise
     except Exception as e:
         fontes["ollama"] = f"erro: {e}"
         cands_o = []
@@ -356,6 +388,8 @@ def varrer(forcar: bool = False, limite_familias: int = 110, ao_progredir: Optio
     if com_hf:
         try:
             cands_h = candidatos_hf(forcar, prog)
+        except Cancelada:
+            raise
         except Exception as e:
             fontes["hf"] = f"erro: {e}"
     else:

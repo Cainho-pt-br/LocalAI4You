@@ -319,7 +319,7 @@ def p_varrer(b):
     forcar = bool(b.get("forcar"))
 
     def tarefa(ctx):
-        snap = scout.varrer(forcar=forcar, ao_progredir=lambda s: ctx.prog({"msg": s}))
+        snap = scout.varrer(forcar=forcar, ao_progredir=lambda s: ctx.prog({"msg": s}), cancelar=ctx.cancelar)
         _invalidar()
         n = scout.novidades(snap)
         ctx.prog({"msg": f"{snap['total']} candidatos · {len(n['apareceram'])} novos desde a última varredura"})
