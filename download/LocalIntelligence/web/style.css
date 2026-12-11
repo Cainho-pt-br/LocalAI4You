@@ -1182,3 +1182,21 @@ nav.abas .grupo { color: color-mix(in srgb, var(--muted) 85%, transparent); }
 .fronteira-val { text-align: right; }
 .fronteira-frase { margin: 6px 0 0; font-size: .8rem; }
 .fronteira-avisos { margin: 8px 0 0 18px; font-size: .78rem; color: var(--muted); line-height: 1.5; }
+/* Modelos de uso específico no Radar: contorno colorido + "?" que explica (não são para conversar) */
+.radar-especial { border: 2px dashed var(--warn) !important; background: color-mix(in srgb, var(--warn-soft) 35%, var(--surface)); }
+.esp-info { border-radius: var(--radius-sm); background: var(--warn-soft); padding: 6px 10px; font-size: .84rem; }
+.esp-info > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 8px; font-weight: 600; color: var(--text); }
+.esp-info > summary::marker { content: ''; }
+.esp-info > summary::before { display: none !important; content: none !important; }
+.esp-info .esp-q { margin-left: auto; }
+.esp-info > summary::-webkit-details-marker { display: none; }
+.esp-q { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--warn); color: var(--warn); font-weight: 700; flex: none; }
+.esp-info[open] .esp-q { background: var(--warn); color: var(--surface); }
+.esp-info > p { margin: 6px 0 2px; }
+.radar-especiais { margin-top: 18px; }
+.radar-especiais > summary { cursor: pointer; font-weight: 600; }
+.radar-especiais .radar-lista, .radar-especiais .radar-grid-3 { margin-top: 12px; }
+/* Várias tarefas ao mesmo tempo (benchmark + varredura): uma faixa por tarefa, a pesada em cima */
+#tarefa-barra .tarefa + .tarefa { margin-top: 8px; }
+#tarefa-barra .tarefa.cancelando { opacity: .85; padding: 8px 14px; }
+#tarefa-barra .tarefa.cancelando .barra { display: none; }

@@ -201,12 +201,17 @@ class CacheDisco:
 ERROS_PARALELO: list = []  # últimas exceções engolidas por mapa_paralelo (o radar mostra a contagem)
 
 
-def mapa_paralelo(fn: Callable, itens: Iterable, workers: int = 6) -> list:
-    """map com threads; exceções viram None, mas ficam registradas em ERROS_PARALELO (nunca somem em silêncio)."""
+def mapa_paralelo(fn: Callable, itens: Iterable, workers: int = 6, parar: Optional[threading.Event] = None) -> list:
+    """map com threads; exceções viram None, mas ficam registradas em ERROS_PARALELO (nunca somem em silêncio).
+    Com `parar` ligado (cancelamento), os itens que ainda não começaram são pulados e viram None."""
     def seguro(x):
+        if parar is not None and parar.is_set():
+            return None
         try:
             return fn(x)
         except Exception as e:
+            if parar is not None and parar.is_set():
+                return None
             ERROS_PARALELO.append(f"{getattr(fn, '__name__', 'fn')}: {type(e).__name__}: {e}"[:300])
             del ERROS_PARALELO[:-50]
             return None
