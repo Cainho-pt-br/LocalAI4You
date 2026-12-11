@@ -24,13 +24,27 @@ def carregar(protocolo: Optional[str] = PROTOCOLO) -> List[dict]:
     return [r for r in rows if protocolo is None or r.get("protocolo") == protocolo]
 
 
+# Itens que pararam no limite de tokens quando o teto era menor: voltam para a fila sozinhos na próxima medição
+# (só eles, não a suíte inteira). A resposta nova substitui a antiga (vale a última tentativa de cada item).
+REMEDIR_CORTADOS = {"math": 3072, "lcb": 3072}   # = suites.TETO_LONGO
+
+
+def _remedir(r: dict) -> bool:
+    teto = REMEDIR_CORTADOS.get(r.get("suite"))
+    return bool(teto) and r.get("falha") == "cortado" and int(r.get("teto") or 0) < teto
+
+
 def chaves_feitas(modelo: str, digest: str, modo: str, nivel_suites: Optional[set] = None) -> set:
     """{(suite, item, hash da amostra)} já medidos com resposta válida — base do 'retomar de onde parou'.
-    O hash é None em linhas gravadas antes de ele existir."""
+    O hash é None em linhas gravadas antes de ele existir. Cortado com teto antigo não conta como feito."""
     feitos = set()
     for r in carregar():
         if r.get("modelo") == modelo and r.get("digest") == digest and r.get("modo", "base") == modo and r.get("valido") and r.get("suite") != "_meta":
-            feitos.add((r["suite"], r["item"], r.get("amostra")))
+            k = (r["suite"], r["item"], r.get("amostra"))
+            if _remedir(r):
+                feitos.discard(k)
+            else:
+                feitos.add(k)
     return feitos
 
 

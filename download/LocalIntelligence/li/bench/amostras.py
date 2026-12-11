@@ -34,7 +34,9 @@ NIVEIS = {
                  "agente": 2, "pratico_pt": 3, "contexto_longo": 0, "visao": 0, "visao_leve": 5, "visao_fotos": 3},
     "rapido":   {"mmlu_pt": 16, "mmlu_pro": 14, "capitu": 12, "ifeval": 9, "bfcl_prompt": 12, "bfcl_native": 12, "humaneval": 10, "lcb": 8, "gsm8k": 10, "math": 10,
                  "agente": 4, "pratico_pt": 5, "contexto_longo": 4, "visao": 6, "visao_leve": 10, "visao_fotos": 8},
-    "padrao":   {"mmlu_pt": 40, "mmlu_pro": 42, "capitu": 24, "ifeval": 18, "bfcl_prompt": 16, "bfcl_native": 16, "humaneval": 16, "lcb": 16, "gsm8k": 12, "math": 20,
+    # 3d: MMLU-PT, HumanEval e GSM8K passaram de 90% nos 3 modelos medidos (dez/2026): cedem itens para pagar o teto maior
+    # de tokens do MATH e do LiveCodeBench. Medições antigas com mais itens continuam valendo (níveis são prefixos).
+    "padrao":   {"mmlu_pt": 20, "mmlu_pro": 42, "capitu": 18, "ifeval": 12, "bfcl_prompt": 16, "bfcl_native": 16, "humaneval": 10, "lcb": 16, "gsm8k": 10, "math": 20,
                  "agente": 8, "pratico_pt": 8, "contexto_longo": 8, "visao": 12, "visao_leve": 20, "visao_fotos": 20},
     "profundo": {"mmlu_pt": 96, "mmlu_pro": 98, "capitu": 72, "ifeval": 45, "bfcl_prompt": 48, "bfcl_native": 48, "humaneval": 40, "lcb": 40, "gsm8k": 40, "math": 70,
                  "agente": 8, "pratico_pt": 10, "contexto_longo": 12, "visao": 18, "visao_leve": 30, "visao_fotos": 60},
