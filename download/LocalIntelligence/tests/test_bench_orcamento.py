@@ -43,7 +43,8 @@ class TestConta(unittest.TestCase):
         from li.bench import amostras
         teto = sum(orcamento.da_suite(s, n, 90) or 0 for s, n in amostras.NIVEIS["padrao"].items() if s in suites.ORDEM and s != "visao")
         esperado = sum(n * (orcamento.seg_item(s, 90)) for s, n in amostras.NIVEIS["padrao"].items() if s in suites.ORDEM and s != "visao")
-        self.assertLess(esperado, 10.5 * 60)
+        # 3d: o teto de 3072 tokens no MATH e no LiveCodeBench custa ~1 min a mais; as suítes saturadas cederam itens
+        self.assertLess(esperado, 11.5 * 60)
         self.assertLess(teto, 25 * 60)
 
 

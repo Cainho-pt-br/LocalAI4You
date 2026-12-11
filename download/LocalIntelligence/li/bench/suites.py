@@ -18,6 +18,9 @@ SUITES_EXTRAS = ["visao_leve", "visao_fotos"]  # capacidade que o modelo precisa
 SUITES_THINK = ["mmlu_pro", "gsm8k", "math", "humaneval", "lcb", "agente", "contexto_longo"]
 # Suítes com resposta curta de propósito (pergunta natural, a nota lê a 1ª menção): bater no limite ali não é "cortado".
 CORTE_TOLERADO = {"visao_leve", "visao_fotos"}
+# Teto de tokens das suítes de conta e de programa longo. Com 1536, de 1/4 a 1/3 das respostas de LiveCodeBench e até 7
+# de 20 do MATH paravam no meio (medição de dez/2026 com 3 modelos): a nota punia quem raciocina mais, não quem erra.
+TETO_LONGO = 3072
 # timeout da chamada deste item (o runner o tira do orçamento da suíte: ver orcamento.timeout_item)
 _TIMEOUT = contextvars.ContextVar("timeout_item", default=900.0)
 
@@ -138,7 +141,7 @@ def s_math(oll, modelo, item, ctx, think, mult):
     """MATH níveis 3–4 (resposta inteira): mesmo formato de saída do GSM8K, conta mais longa."""
     p = f"{item['pergunta']}\n\nSolve the problem step by step. The answer is an integer. Conclude on the last line with: #### <final_integer>"
     r, rei, lat = _perguntar(oll, modelo, [{"role": "system", "content": "You are a precise mathematician. Show the key steps and end strictly with '#### <integer>'."},
-                                           {"role": "user", "content": p}], ctx, 1536 * mult, think)
+                                           {"role": "user", "content": p}], ctx, TETO_LONGO * mult, think)
     ok, got = P.gsm8k((r.get("message") or {}).get("content", ""), item["resposta"])
     return ok, {"previsto": got, "esperado": item["resposta"], "tipo": item.get("tipo"), "nivel": item.get("nivel")}, r, rei, lat
 
@@ -148,7 +151,7 @@ def s_lcb(oll, modelo, item, ctx, think, mult):
     p = ("Solve the following programming problem in Python 3. Read the input from standard input and print the answer to "
          "standard output. Return ONLY the complete program inside a ```python block. Do not explain.\n\n" + item["enunciado"])
     r, rei, lat = _perguntar(oll, modelo, [{"role": "system", "content": "You are an expert competitive programmer. Output code only."},
-                                           {"role": "user", "content": p}], ctx, 1536 * mult, think)
+                                           {"role": "user", "content": p}], ctx, TETO_LONGO * mult, think)
     ok, why = P.lcb(item, (r.get("message") or {}).get("content", ""))
     return ok, {"checagem": why, "dificuldade": item.get("dificuldade")}, r, rei, lat
 
@@ -287,7 +290,7 @@ def _executar_item(oll: Ollama, suite: str, modelo: str, item: dict, ctx: int, t
         if msg.get("tool_calls") and not resp:
             resp = json.dumps(msg["tool_calls"], ensure_ascii=False)
         out = {"ok": bool(ok), "valido": not m["truncado"], "det": det, "resp": resp[:1200], **m,
-               "pensou": bool(msg.get("thinking")), "cortado": cortado(r)}
+               "pensou": bool(msg.get("thinking")), "cortado": cortado(r), "teto": int(r.get("_max_tokens") or 0)}
         if out["cortado"] and suite not in CORTE_TOLERADO:
             # parou no limite de tokens: um acerto aqui seria sorte (o GSM8K pegava o "último número" do meio da conta)
             out["ok"] = False
