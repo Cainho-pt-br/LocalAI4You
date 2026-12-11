@@ -22,12 +22,27 @@ const APOIO_SEGUNDOS = 7;
 function _apoioOculto() { try { return sessionStorage.getItem(APOIO_SESSAO) === '1'; } catch (e) { return false; } }
 function _apoioOcultar() { try { sessionStorage.setItem(APOIO_SESSAO, '1'); } catch (e) { /* navegação privada */ } }
 
+const LINK_SITE = 'https://localai4you.com.br';
+
+/* Indicar o projeto: usa o compartilhar do sistema (WhatsApp, e-mail…) quando existe; senão copia o link. */
+async function compartilharProjeto() {
+  if (typeof registrarEvento === 'function') registrarEvento('uso', { acao: 'compartilhar_projeto' });
+  const T = window.LI_T || (x => x);
+  const texto = T('Achei este app grátis que mostra quais IAs rodam bem no seu computador e ajuda a instalar:');
+  if (navigator.share) {
+    try { await navigator.share({ title: 'Local AI 4 You', text: texto, url: LINK_SITE }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }   // sem suporte/permissão: cai para a cópia
+  }
+  try { await navigator.clipboard.writeText(`${texto} ${LINK_SITE}`); toast(T('Link copiado. É só colar na conversa (WhatsApp, e-mail…).')); }
+  catch (e) { toast(LINK_SITE, 12000); }
+}
+
 function abrirApoio() {
   if (typeof registrarEvento === 'function') registrarEvento('apoio', {});
   const linhas = [
     h('li', {}, '⭐ ', h('a', { href: LINK_REPO, target: '_blank', rel: 'noopener' }, 'Dar uma estrela no GitHub'), ' — ajuda outras pessoas a encontrar o projeto.'),
     h('li', {}, '💬 ', h('a', { href: LINK_REPO + '/issues', target: '_blank', rel: 'noopener' }, 'Contar o que achou ou relatar um problema'), '.'),
-    h('li', {}, '🔗 Mostrar para quem está começando com IA local.'),
+    h('li', {}, '🔗 ', h('a', { href: LINK_SITE, onclick: ev => { ev.preventDefault(); compartilharProjeto(); } }, 'Mostrar para quem está começando com IA local'), ' — manda o link do site.'),
   ];
   const canais = typeof linksCanais === 'function' ? linksCanais('apoio') : [];
   if (canais.length) linhas.push(h('li', {}, '📣 Acompanhar o projeto:', ' ', canais.flatMap((a, i) => i ? [' · ', a] : [a])));
