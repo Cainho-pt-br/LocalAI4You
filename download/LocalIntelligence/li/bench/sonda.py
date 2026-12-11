@@ -51,7 +51,48 @@ def degraus_sonda(m: dict, vram_gb: float = 16.0, ate_ctx: Optional[int] = None,
     if (ate_ctx and ate_ctx >= 1048576) or (vram_gb > 0 and peso_gb <= vram_gb * 0.22):
         alvos.append(1048576)
     degraus = sorted({min(c, teto_modelo) for c in alvos if c <= teto_modelo or c == 4096})
+    # Trava contra travamento: mesmo pedindo até 1M, só sonda o que a conta diz que cabe na placa e UM degrau além
+    # (para achar o limite real), e esse degrau extra não pode passar de 25% da VRAM. O que transborda vai para a RAM
+    # do PC; num computador com pouca memória, transbordar muito faz o Windows paginar e congelar.
+    arch = m.get("arch") or {}
+    if vram_gb > 0 and m.get("bytes") and arch.get("camadas"):   # sem arquitetura não há conta: valem a parada no 1º transbordo e a trava de RAM
+        peso = int(m["bytes"])
+        cabe = fit.ctx_maximo(peso, arch, int(vram_gb * fit.GIB), kv_tipo)
+        folga = fit.ctx_maximo(peso, arch, int(vram_gb * 1.25 * fit.GIB), kv_tipo)
+        dentro = [c for c in degraus if c <= max(cabe, 4096)]
+        alem = [c for c in degraus if c > max(cabe, 4096) and c <= folga][:1]
+        degraus = dentro + alem
     return degraus or [4096]
+
+
+def ram_livre_gb() -> Optional[float]:
+    """RAM livre do PC agora (Windows e Linux). None quando não dá para ler: aí vale só a trava por estimativa."""
+    try:
+        import sys
+        if sys.platform == "win32":
+            import ctypes
+
+            class _Mem(ctypes.Structure):
+                _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                            ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                            ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                            ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                            ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+            st = _Mem()
+            st.dwLength = ctypes.sizeof(_Mem)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(st)):
+                return st.ullAvailPhys / GB
+            return None
+        with open("/proc/meminfo") as f:
+            for linha in f:
+                if linha.startswith("MemAvailable:"):
+                    return int(linha.split()[1]) * 1024 / GB
+    except Exception:
+        return None
+    return None
+
+
+RAM_MIN_GB = 1.5   # abaixo disso a sonda para: o próximo contexto poderia empurrar o PC para a paginação
 
 
 def _prompt_com_aprox_tokens(n_tokens: int) -> str:
@@ -126,6 +167,12 @@ def sondar_modelo(oll: Ollama, modelo: str, digest: str, ctxs: List[int],
             break
         idx = passo_inicial + i
         ctx_k = f"{ctx // 1024}k" if ctx >= 1024 else str(ctx)
+        livre = ram_livre_gb()
+        if livre is not None and livre < RAM_MIN_GB and i > 0:
+            resultado[str(ctx)] = {"ok": False, "pouca_ram": True, "em": agora_iso(),
+                                   "erro": f"Parou antes de {ctx_k}: só {livre:.1f} GB de RAM livre (proteção contra travar o PC)"}
+            _prog(f"{modelo}: parou antes de {ctx_k} para não travar o PC (pouca RAM livre)", idx + 1.0)
+            break
         _prog(f"{modelo}: preparando contexto {ctx_k} ({ctx})", idx)
 
         oll.descarregar(modelo)
@@ -208,8 +255,8 @@ def sondar_modelo(oll: Ollama, modelo: str, digest: str, ctxs: List[int],
             "prompt_tokens": pe, "ctx_reportado": ctx_rep or linha.get("context_length"), "em": agora_iso(),
         }
         _prog(f"{modelo}: concluído contexto {ctx_k}", idx + 1.0)
-        # Se neste contexto já vazou para a RAM do sistema, não força contextos maiores (evita travar a máquina em 64k/128k na RAM)
-        if not gpu_integral and ctx >= 16384:
+        # Se neste contexto já vazou para a RAM do sistema, não força contextos maiores (evita travar a máquina na RAM)
+        if not gpu_integral:
             break
     oll.cancelar = None   # o descarregar final precisa passar mesmo depois de um cancelamento
     oll.descarregar(modelo)

@@ -873,9 +873,15 @@ function painelSweetSpot(m, papeisNota) {
   const vramTotal = !semGpuMapa ? maqMapa.gpu.vram_gb
     : (maqMapa.ram_gb ? Math.max(0.5, Math.round(Math.min(maqMapa.ram_gb - reservaMapa, maqMapa.max_modelo_gb || 1e9) * 10) / 10) : 16);
 
-  function notaDoModelo(x) {
-    if (E.papel === 'geral') return mediaGeralModelo(x, papeisNota);
-    return x.medido?.papeis?.[E.papel]?.nota ?? null;
+  E.papel = 'geral';   // a nota por função fica na vista "Notas e velocidade": aqui só a Média, igual à tabela
+  function notaDoModelo(x) { return mediaGeralModelo(x, papeisNota); }
+  /* A sonda já mede todos os contextos: em vez de simular um tamanho escolhido, cada modelo mostra o MAIOR contexto
+     que cabe inteiro na placa (com o KV selecionado). É o número que decide se ele trava ou não. */
+  function maiorCtxQueCabe(x) {
+    const teto = x.sonda?.teto_nativo || x.ctx_max || x.arch?.ctx_max || 262144;
+    let melhor = 4096;
+    for (const c of DEGRAUS) { if (c > teto) break; if (dadosNoCtx(x, c, E.kv).cabe) melhor = c; }
+    return melhor;
   }
 
   function dadosNoCtx(x, ctx, kv) {
@@ -1033,10 +1039,11 @@ function painelSweetSpot(m, papeisNota) {
   function desenhar() {
     const avaliados = inst.map(x => {
       const nota = notaDoModelo(x);
-      const sim = dadosNoCtx(x, E.ctxSim, E.kv);
+      const ctxBar = maiorCtxQueCabe(x);
+      const sim = dadosNoCtx(x, ctxBar, E.kv);
       const ctxMaxEst = x.ctx_por_kv?.[E.kv]?.ctx_max || 32768;
       const ctxMaxSonda = x.sonda?.por_kv?.[E.kv]?.ctx_max_gpu ?? (E.kv === 'q8_0' ? (x.sonda?.ctx_max_gpu || 0) : 0);
-      return { x, nota, sim, ctxMax: Math.max(ctxMaxEst, ctxMaxSonda), ctxMaxSonda };
+      return { x, nota, sim, ctxBar, ctxMax: Math.max(ctxMaxEst, ctxMaxSonda), ctxMaxSonda };
     }).sort((a, b) => {
       let va, vb;
       if (E.ord === 'nome') return E.dir * a.x.id.localeCompare(b.x.id);
@@ -1066,8 +1073,8 @@ function painelSweetSpot(m, papeisNota) {
       const tetoNativo = x.sonda?.teto_nativo || x.ctx_max || x.arch?.ctx_max || 262144;
       const celulasCtx = DEGRAUS.map(c => {
         const d = dadosNoCtx(x, c, E.kv);
-        const sel = c === E.ctxSim ? ' sel' : '';
-        const clicarCtx = () => { E.ctxSim = c; atualizarTudo(); };
+        const sel = c === item.ctxBar ? ' sel' : '';
+        const clicarCtx = undefined;
         if (c > tetoNativo && !d.medido) {
           return h('td', {
             class: 'sw-cell' + sel,
@@ -1130,12 +1137,12 @@ function painelSweetSpot(m, papeisNota) {
             h('b', { title: x.id }, nomeL),
             ehEquil ? chip('⚖ Equilíbrio', 'ok') : null,
             ehCapaz ? chip('🧠 Mais Capaz', 'estimado') : null),
-          h('div', { class: 'sub', title: 'Velocidade medida pela sonda NESTE contexto. A coluna tok/s da tabela acima é a do benchmark (contexto curto), por isso pode ser maior.' }, `${qL ? qL + ' · ' : ''}${fmtGB(x.bytes)}${s.tps ? ` · ${fmtN(s.tps, 0)} tok/s com ${fmtCtx(E.ctxSim)} de contexto` : ''}`)),
-        h('td', { class: 'num', title: E.papel === 'geral' ? 'Média = mesma coluna “Média” da tabela acima (só acertos).\n⚡ Índice = mesma coluna “Índice” da tabela: soma acertos, velocidade, tamanho e contexto.' : 'Mesma nota da coluna desta função na tabela acima.' },
+          h('div', { class: 'sub', title: 'Velocidade medida pela sonda NESTE contexto. A coluna tok/s da vista “Notas e velocidade” é a do benchmark (contexto curto), por isso pode ser maior.' }, `${qL ? qL + ' · ' : ''}${fmtGB(x.bytes)}${s.tps ? ` · ${fmtN(s.tps, 0)} tok/s com ${fmtCtx(item.ctxBar)} de contexto` : ''}`)),
+        h('td', { class: 'num', title: E.papel === 'geral' ? 'Média = mesma coluna “Média” da vista “Notas e velocidade” (só acertos).\n⚡ Índice = mesma coluna “Índice” da tabela: soma acertos, velocidade, tamanho e contexto.' : 'Mesma nota da coluna desta função na tabela acima.' },
           item.nota != null ? h('span', { class: 'nota ' + notaClasse(item.nota) }, h('b', { style: 'font-size:1.02rem' }, fmtN(item.nota, 1))) : '—',
           E.papel === 'geral' && x.indice_pratico?.total != null ? h('div', { class: 'sub', style: 'font-size:.72rem' }, `⚡ Índice ${fmtN(x.indice_pratico.total, 1)}`) : null),
         h('td', { style: 'width:140px;min-width:110px' },
-          h('div', { class: 'sw-vram-bar', title: `${semGpuMapa ? 'Na RAM reservada a modelos' : 'Na Placa (Gerenciador de Tarefas)'}: ${fmtN(s.totalGpuGb, 1)} GB de ${vramTotal} GB\n· Pesos do modelo: ${fmtN(s.pesoGb, 1)} GB\n· Contexto/KV (${fmtCtx(E.ctxSim)}, ${E.kv}): ${fmtN(s.kvGb, 1)} GB\n· ${semGpuMapa ? 'Runtime do Ollama' : 'Windows + CUDA runtime'}: ${fmtN(s.sysGb, 1)} GB\n· Folga ${semGpuMapa ? 'na RAM' : 'física real na GPU'}: ${fmtN(s.folgaGpuGb, 1)} GB livres` },
+          h('div', { class: 'sw-vram-bar', title: `${semGpuMapa ? 'Na RAM reservada a modelos' : 'Na Placa (Gerenciador de Tarefas)'}: ${fmtN(s.totalGpuGb, 1)} GB de ${vramTotal} GB\n· Pesos do modelo: ${fmtN(s.pesoGb, 1)} GB\n· Contexto/KV (${fmtCtx(item.ctxBar)}, ${E.kv}): ${fmtN(s.kvGb, 1)} GB\n· ${semGpuMapa ? 'Runtime do Ollama' : 'Windows + CUDA runtime'}: ${fmtN(s.sysGb, 1)} GB\n· Folga ${semGpuMapa ? 'na RAM' : 'física real na GPU'}: ${fmtN(s.folgaGpuGb, 1)} GB livres` },
             h('span', { class: 'p-peso', style: `width:${pctPeso.toFixed(1)}%` }),
             h('span', { class: 'p-kv' + (s.cabe ? '' : ' p-over'), style: `width:${pctKv.toFixed(1)}%` }),
             h('span', { class: 'p-sys', style: `width:${pctSys.toFixed(1)}%` })),
@@ -1149,11 +1156,8 @@ function painelSweetSpot(m, papeisNota) {
             h('button', { class: 'btn mini', title: `Sondar na prática na GPU com KV ${E.kv} até 512k / 1M`, onclick: async () => {
               try { await api('/api/sonda', { modelos: [x.id], ate_ctx: 1048576, kv_cache: E.kv }); toast(`Sonda (${E.kv}) até 1M iniciada para ${nomeAmigavelModelo(x.id)}.`); await carregarJobs(); } catch (e) { toast(e.message, 8000); }
             } }, item.ctxMaxSonda >= 65536 ? `Ressondar` : `Sondar`),
-            h('button', { class: 'btn mini', onclick: () => fixarContextoDialogo(x.id, E.ctxSim) }, `Fixar`))));
+            h('button', { class: 'btn mini', onclick: () => fixarContextoDialogo(x.id, item.ctxBar) }, `Fixar`))));
     });
-
-    const segCtx = h('div', { class: 'seg', role: 'group' }, DEGRAUS.map(c =>
-      h('button', { 'aria-pressed': String(E.ctxSim === c), onclick: () => { E.ctxSim = c; desenhar(); } }, fmtCtx(c))));
 
     zona.replaceChildren(
       semGpuMapa && maqMapa.ram_gb ? h('div', { class: 'info-caixa', style: 'margin-bottom:8px' },
@@ -1165,8 +1169,8 @@ function painelSweetSpot(m, papeisNota) {
           h('thead', {}, h('tr', {},
             h('th', { style: 'cursor:pointer;user-select:none', onclick: () => ordenarMatriz('nome'), title: 'Clique para ordenar por nome' }, 'Modelo instalado' + setaM('nome')),
             h('th', { class: 'num', style: 'cursor:pointer;user-select:none', onclick: () => ordenarMatriz('nota'), title: 'Clique para ordenar pela nota' }, (E.papel === 'geral' ? 'Média' : (papelPorId(E.papel)?.rotulo || 'Nota')) + setaM('nota')),
-            h('th', { style: 'cursor:pointer;user-select:none;width:140px', onclick: () => ordenarMatriz('vram'), title: 'Uso total de VRAM na placa física (idêntico ao Gerenciador de Tarefas do Windows: Modelo + KV + CUDA + Sistema)' }, `${semGpuMapa ? 'Uso RAM' : 'Uso GPU'} (${vramTotal}G)` + setaM('vram')),
-            ...DEGRAUS.map(c => h('th', { class: 'sw-th-ctx' + (c === E.ctxSim ? ' sel' : ''), onclick: () => { E.ctxSim = c; atualizarTudo(); }, title: 'Clique para simular este contexto' }, fmtCtx(c))),
+            h('th', { style: 'cursor:pointer;user-select:none;width:140px', onclick: () => ordenarMatriz('vram'), title: 'Uso de memória no maior contexto que cabe inteiro (Modelo + KV + CUDA + Sistema, como no Gerenciador de Tarefas)' }, `${semGpuMapa ? 'Uso RAM' : 'Uso GPU'} (${vramTotal}G)` + setaM('vram')),
+            ...DEGRAUS.map(c => h('th', { class: 'sw-th-ctx' }, fmtCtx(c))),
             h('th', {}, ''))),
           h('tbody', {}, linhasMatriz))),
       h('div', { class: 'legenda' },
@@ -1179,20 +1183,13 @@ function painelSweetSpot(m, papeisNota) {
         h('span', {}, h('b', {}, '~est '), 'Estimado pela arquitetura do modelo')));
   }
 
-  const selPapel = h('select', { onchange: ev => { E.papel = ev.target.value; desenhar(); } },
-    h('option', { value: 'geral', selected: E.papel === 'geral' }, '⭐ Média geral de todas as funções'),
-    papeisNota.map(p => h('option', { value: p.id, selected: p.id === E.papel }, `${p.icone} ${p.rotulo}`)));
   const selKv = h('select', { onchange: ev => { E.kv = ev.target.value; desenhar(); } },
     KVS.map(([id, rot]) => h('option', { value: id, selected: id === E.kv }, rot)));
 
   const barraTopo = () => {
-    const segCtx = h('div', { class: 'seg' }, DEGRAUS.map(c =>
-      h('button', { 'aria-pressed': String(E.ctxSim === c), onclick: () => { E.ctxSim = c; atualizarTudo(); } }, fmtCtx(c))));
-    return h('div', { class: 'filtros', style: 'margin:0;justify-content:space-between' },
-      h('div', { class: 'linha', style: 'gap:12px' },
-        h('label', { class: 'campo' }, 'Função avaliada', selPapel),
-        h('label', { class: 'campo' }, 'Quantização do Cache KV', selKv)),
-      h('div', { class: 'campo', style: 'display:flex;flex-direction:column;gap:3px;font-size:.76rem;color:var(--muted);font-weight:600' }, 'Simular janela de contexto na GPU', segCtx));
+    return h('div', { class: 'filtros', style: 'margin:0;align-items:flex-end;gap:14px' },
+      h('label', { class: 'campo', title: 'Muda quanto contexto cabe inteiro na placa: q4_0 cabe mais, f16 cabe menos' }, 'Quantização do Cache KV', selKv),
+      h('p', { class: 'sub', style: 'margin:0;max-width:520px' }, 'A célula destacada em cada linha é o maior contexto que cabe 100% na placa. A barra mostra o uso de memória nesse contexto.'));
   };
 
   const wrapTopo = h('div');
@@ -1303,7 +1300,7 @@ async function pModelos() {
     { rot: 'Ctx GPU', col: 'ctx', num: true, tit: 'Ordenar por teto de contexto 100% GPU' },
     { rot: 'tok/s', col: 'tps', num: true, tit: 'Ordenar por velocidade (tok/s)' },
     { rot: '⚡ Índice', col: 'indice', num: true, tit: 'Índice: acertos (64%) + velocidade (18%) + tamanho (9%) + contexto na placa (9%). Por somar velocidade e tamanho, é diferente da Média.' },
-    { rot: 'Média', col: 'media', num: true, tit: 'Média pura de acertos (sem velocidade). É o mesmo número da coluna “Média” do Mapa de Equilíbrio abaixo.' },
+    { rot: 'Média', col: 'media', num: true, tit: 'Média pura de acertos (sem velocidade). É o mesmo número da coluna “Média” na vista “Memória e contexto”.' },
     ...papeisNota.map(p => ({ rot: p.icone, col: p.id, num: true, tit: `Ordenar por ${p.rotulo}` })),
     { rot: '', col: null, num: false }
   ];
@@ -1339,6 +1336,33 @@ async function pModelos() {
       h('small', {}, 'Histórico & Aposentados'),
       h('b', { style: 'color:var(--muted)' }, `${listaAposentados.length} modelos ▾`)));
 
+  /* Modelos instalados e Mapa de Equilíbrio são a mesma lista vista de dois jeitos: um seletor troca entre
+     as notas (tabela) e a memória/contexto (sonda), sem repetir os modelos em duas seções. */
+  const VISTAS = [['notas', '📊 Notas e velocidade'], ['memoria', '🧠 Memória e contexto (sonda)']];
+  let vista = 'notas';
+  try { if (localStorage.getItem('li-instalados-vista') === 'memoria') vista = 'memoria'; } catch (x) { }
+  function painelInstalados() {
+    const corpo = h('div');
+    const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'O que ver dos modelos instalados' });
+    const tabela = () => [
+      h('p', { class: 'sub', style: 'margin:4px 0 12px' }, 'Notas do benchmark. O ⚡ Índice soma acertos, velocidade, tamanho e contexto; a Média conta só acertos. Clique nas colunas para ordenar.'),
+      m.instalados.length ? h('div', { class: 'tabela-wrap' }, h('table', { class: 'tabela-compacta' }, h('thead', {}, h('tr', {}, colsPlacar.map(c => h('th', {
+        class: c.num ? 'num' : '',
+        style: c.col ? 'cursor:pointer;user-select:none' : '',
+        title: c.tit || '',
+        onclick: c.col ? () => ordenarPlacar(c.col) : undefined
+      }, c.rot + (c.col ? setaP(c.col) : ''))))), h('tbody', {}, linhas)))
+        : h('div', { class: 'vazio' }, m.ollama_no_ar ? 'Nenhum modelo instalado.' : 'Ollama desligado.')];
+    const mapa = () => [
+      h('p', { class: 'sub', style: 'margin:4px 0 12px' }, 'Quanta memória da placa (ou RAM) cada modelo ocupa e quão rápido fica em cada tamanho de contexto, de 4k a 1M. ✔ = medido pela sonda; ~est = estimado. As notas são as mesmas da outra vista.'),
+      painelSweetSpot(m, papeisNota)];
+    const mostrar = () => {
+      seg.replaceChildren(...VISTAS.map(([id, rot]) => h('button', { type: 'button', 'aria-pressed': String(vista === id), onclick: () => { vista = id; try { localStorage.setItem('li-instalados-vista', id); } catch (x) { } mostrar(); } }, rot)));
+      corpo.replaceChildren(...(vista === 'memoria' ? mapa() : tabela()));
+    };
+    mostrar();
+    return h('div', { class: 'painel-conteudo' }, h('div', { style: 'margin:2px 0 10px' }, seg), corpo);
+  }
   const blocoInstalados = h('details', {
     class: 'painel-colapsavel',
     open: abertoIni,
@@ -1351,15 +1375,7 @@ async function pModelos() {
       h('div', { class: 'linha', style: 'gap:8px' },
         h('button', { class: 'btn mini primario', onclick: e => { e.preventDefault(); e.stopPropagation(); atualizarModelosInstalados(); } }, '↻ Atualizar modelos atuais'),
         h('span', { class: 'colapsavel-dica' }, 'Clique para recolher/expandir'))),
-    h('div', { class: 'painel-conteudo' },
-      h('p', { class: 'sub', style: 'margin:4px 0 12px' }, 'Modelos ordenados pelo Índice Prático (Conhecimento + Velocidade + Tamanho + Contexto GPU). Clique nas colunas para mudar a ordenação.'),
-      m.instalados.length ? h('div', { class: 'tabela-wrap' }, h('table', { class: 'tabela-compacta' }, h('thead', {}, h('tr', {}, colsPlacar.map(c => h('th', {
-        class: c.num ? 'num' : '',
-        style: c.col ? 'cursor:pointer;user-select:none' : '',
-        title: c.tit || '',
-        onclick: c.col ? () => ordenarPlacar(c.col) : undefined
-      }, c.rot + (c.col ? setaP(c.col) : ''))))), h('tbody', {}, linhas)))
-        : h('div', { class: 'vazio' }, m.ollama_no_ar ? 'Nenhum modelo instalado.' : 'Ollama desligado.')));
+    painelInstalados());
 
   const abertoApos = localStorage.getItem('li-aposentados-aberto') === '1';
   const blocoAposentados = h('details', {
@@ -1380,11 +1396,9 @@ async function pModelos() {
     h('div', { class: 'pagina-topo' },
       h('div', { class: 'eyebrow-tech' }, 'LOCAL AI 4 YOU · PLACAR E DUELOS'),
       h('h1', {}, 'Meus modelos'),
-      h('p', { class: 'sub' }, 'Placar dos modelos instalados, mapa de equilíbrio entre nota e velocidade e duelo entre dois modelos (A × B).')),
+      h('p', { class: 'sub' }, 'Placar dos modelos instalados (notas ou memória e contexto) e duelo entre dois modelos (A × B).')),
     heroStats,
     blocoInstalados,
-    titulo('Mapa de Equilíbrio & VRAM (Sweet Spot)', 'As notas são as mesmas da tabela acima. O que este mapa acrescenta: quanta memória da placa cada modelo usa e quão rápido fica com o contexto escolhido (4k a 1M).'),
-    painelSweetSpot(m, papeisNota),
     h('div', { id: 'sec-arena', class: 'secao-separada' }, titulo('Duelo: compare dois modelos (A × B)', 'Compare dois modelos escolhidos lado a lado — sem misturar com os modelos de outros usos.')),
     comparador(m, papeisNota),
     blocoAposentados,
