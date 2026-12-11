@@ -1373,7 +1373,7 @@ async function pModelos() {
         h('h2', {}, `Modelos Instalados (${m.instalados.length})`),
         chip(`${fmtGB(totalDisco)} no disco`, 'neutro')),
       h('div', { class: 'linha', style: 'gap:8px' },
-        h('button', { class: 'btn mini primario', onclick: e => { e.preventDefault(); e.stopPropagation(); atualizarModelosInstalados(); } }, '↻ Atualizar modelos atuais'),
+        h('button', { class: 'btn mini', title: 'Pergunta ao Ollama se quem publicou algum dos seus modelos lançou um arquivo corrigido com o mesmo nome (ollama pull). Só baixa o que mudou, mas pode ser alguns GB. As notas de um modelo que mudou ficam marcadas como versão antiga até você medir de novo.', onclick: e => { e.preventDefault(); e.stopPropagation(); atualizarModelosInstalados(); } }, '↻ Procurar versões corrigidas'),
         h('span', { class: 'colapsavel-dica' }, 'Clique para recolher/expandir'))),
     painelInstalados());
 
