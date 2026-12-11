@@ -1150,6 +1150,10 @@ window.LI_I18N_DADOS = [
 ["O catálogo foi atualizado com versões e lançamentos novos.", "The catalog was updated with new versions and releases.", "El catálogo se actualizó con versiones y lanzamientos nuevos."],
 ["Entendi", "Got it", "Entendido"],
 // v1.18: textos da jornada do iniciante (#33), calculadora e guias
+  ["Mostrar para quem está começando com IA local", "Show it to someone getting started with local AI", "Mostrarlo a quien empieza con IA local"],
+  ["— manda o link do site.", "— sends the website link.", "— envía el enlace del sitio."],
+  ["Achei este app grátis que mostra quais IAs rodam bem no seu computador e ajuda a instalar:", "I found this free app that shows which AIs run well on your computer and helps you install them:", "Encontré esta app gratuita que muestra qué IA funcionan bien en tu computadora y ayuda a instalarlas:"],
+  ["Link copiado. É só colar na conversa (WhatsApp, e-mail…).", "Link copied. Just paste it into the chat (WhatsApp, email…).", "Enlace copiado. Solo pégalo en la conversación (WhatsApp, correo…)."],
   ["Compare com outras IAs", "Compare with other AIs", "Compara con otras IA"],
   ["Veja onde a IA do seu PC fica perto das IAs famosas da internet (ChatGPT, Claude, Gemini) e de outras que rodam no PC.", "See where the AI on your PC stands next to famous online AIs (ChatGPT, Claude, Gemini) and others that run on a PC.", "Mira dónde queda la IA de tu PC frente a las IA famosas de internet (ChatGPT, Claude, Gemini) y otras que funcionan en un PC."],
   ["IA 1", "AI 1", "IA 1"],
