@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Best local LLMs for the Apple M2 with 24 GB: what actually runs | Local AI 4 You</title>
-<meta name="description" content="More than 30 local AI models fit on the Apple M2 with 24 GB. The top pick is qwen3.8 27B (~6.9 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
+<meta name="description" content="More than 40 local AI models fit on the Apple M2 with 24 GB. The top pick is qwen3.8 27B (~6.9 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
 <link rel="canonical" href="https://localai4you.com.br/en/gpu/m2-24gb.html">
 <link rel="alternate" hreflang="pt-BR" href="https://localai4you.com.br/placa/m2-24gb.html">
 <link rel="alternate" hreflang="en" href="https://localai4you.com.br/en/gpu/m2-24gb.html">
 <link rel="alternate" hreflang="es" href="https://localai4you.com.br/es/gpu/m2-24gb.html">
 <link rel="alternate" hreflang="x-default" href="https://localai4you.com.br/en/gpu/m2-24gb.html">
 <meta property="og:title" content="Best local LLMs for the Apple M2 with 24 GB: what actually runs">
-<meta property="og:description" content="More than 30 local AI models fit on the Apple M2 with 24 GB. The top pick is qwen3.8 27B (~6.9 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
+<meta property="og:description" content="More than 40 local AI models fit on the Apple M2 with 24 GB. The top pick is qwen3.8 27B (~6.9 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://localai4you.com.br/en/gpu/m2-24gb.html">
 <meta property="og:image" content="https://localai4you.com.br/og-en.png">
@@ -44,7 +44,7 @@
   <section class="pg-cab">
     <span class="l-kicker-s">LOCAL AI · ESTIMATED FOR THIS HARDWARE</span>
     <h1>Which AI models run on the Apple M2 with 24 GB?</h1>
-    <p class="l-lead"><b>More than 30 AI models</b> (LLMs) fit on the Apple M2 with 24 GB and run on your own computer, free and offline. The top pick today is <b>qwen3.8 27B</b> (UD-IQ3_XXS, 10.9 GB), which should generate about <b>6.9 tokens per second</b>.</p>
+    <p class="l-lead"><b>More than 40 AI models</b> (LLMs) fit on the Apple M2 with 24 GB and run on your own computer, free and offline. The top pick today is <b>qwen3.8 27B</b> (UD-IQ3_XXS, 10.9 GB), which should generate about <b>6.9 tokens per second</b>.</p>
     <ul class="pg-fatos"><li>24 GB of unified memory</li><li>15.1 GB free for the model</li><li>100 GB/s memory bandwidth</li></ul>
     <div class="l-ctas">
       <a class="btn primario l-btn-grande" href="/app.html?chip=m2&ram=24#radar" data-ev="radar">See the full list for my computer →</a>
@@ -103,6 +103,15 @@
     <li class="pg-item">
       <span class="pg-pos">6</span>
       <div class="pg-info">
+        <h3>granite4.2 30B</h3>
+        <p class="pg-meta"><b>Q3_K_M</b> · 14.0 GB · ~4.2–6.7 tok/s · barely fits: use a smaller context</p>
+        <p class="pg-usos">Good for: chat, data extraction and json, reasoning.</p>
+        <div class="cmd"><code>ollama run granite4.2:30b-q3_K_M</code><button class="btn mini" type="button" data-copiar="ollama run granite4.2:30b-q3_K_M">Copy</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
+      <span class="pg-pos">7</span>
+      <div class="pg-info">
         <h3>MiMo-V2.6-Distill-Qwen-9B</h3>
         <p class="pg-meta"><b>Q6_K</b> · 7.8 GB · ~7.5–12 tok/s · fits comfortably</p>
         <p class="pg-usos">Good for: chat, data extraction and json, images and documents, long documents.</p>
@@ -110,7 +119,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">7</span>
+      <span class="pg-pos">8</span>
       <div class="pg-info">
         <h3>mimo-v2.6 9B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 6.6 GB · ~8.9–14 tok/s · fits comfortably</p>
@@ -119,7 +128,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">8</span>
+      <span class="pg-pos">9</span>
       <div class="pg-info">
         <h3>ornith-1.5 9B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 6.6 GB · ~8.9–14 tok/s · fits comfortably</p>
@@ -128,21 +137,12 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">9</span>
+      <span class="pg-pos">10</span>
       <div class="pg-info">
         <h3>lfm2.5 24B-A2B</h3>
         <p class="pg-meta"><b>UD-Q3_K_XL</b> · 10.9 GB · ~28–44 tok/s · fits comfortably</p>
         <p class="pg-usos">Good for: chat, coding, agents, data extraction and json, reasoning, long documents.</p>
         <div class="cmd"><code>ollama run hf.co/unsloth/LFM2.5-24B-A2B-GGUF:UD-Q3_K_XL</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/LFM2.5-24B-A2B-GGUF:UD-Q3_K_XL">Copy</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
-      <span class="pg-pos">10</span>
-      <div class="pg-info">
-        <h3>molmo3 8B <span class="pg-novo" title="Released in the last month">New</span></h3>
-        <p class="pg-meta"><b>nvfp4</b> · 7.4 GB · ~7.9–13 tok/s · fits comfortably</p>
-        <p class="pg-usos">Good for: chat, data extraction and json, images and documents.</p>
-        <div class="cmd"><code>ollama run molmo3:8b</code><button class="btn mini" type="button" data-copiar="ollama run molmo3:8b">Copy</button></div>
       </div>
     </li>
     </ol>
@@ -168,11 +168,11 @@
     <h2>What does not fit yet</h2>
     <p class="sub">These come closest: even in their smallest good-quality version, they need more than the 15.1 GB available.</p>
     <ul class="pg-fora">
-      <li><b>Qwen-AgentWorld-35B-A3B</b> — needs ~15.5 GB (UD-IQ3_S)</li>
       <li><b>MiniCPM-V-4.7-35B-A3B</b> — needs ~15.8 GB (IQ3_XS)</li>
       <li><b>qwen3.6 35B-A3B</b> — needs ~16.7 GB (UD-IQ3_S)</li>
       <li><b>diffusiongemma-26B-A4B-it</b> — needs ~17.3 GB (Q4_K_M)</li>
       <li><b>nemotron-3.5-bolt E4B</b> — needs ~18.0 GB (Q4_K_M)</li>
+      <li><b>nemotron-cascade-2 30B-A3B</b> — needs ~18.8 GB (IQ2_XXS)</li>
     </ul>
   </section>
 

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Best local LLMs for the RTX 3060 Ti 8 GB: what actually runs | Local AI 4 You</title>
-<meta name="description" content="More than 20 local AI models fit on the RTX 3060 Ti 8 GB. The top pick is MiMo-V2.6-Distill-Qwen-9B (~70 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
+<meta name="description" content="More than 30 local AI models fit on the RTX 3060 Ti 8 GB. The top pick is MiMo-V2.6-Distill-Qwen-9B (~70 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
 <link rel="canonical" href="https://localai4you.com.br/en/gpu/rtx-3060-ti.html">
 <link rel="alternate" hreflang="pt-BR" href="https://localai4you.com.br/placa/rtx-3060-ti.html">
 <link rel="alternate" hreflang="en" href="https://localai4you.com.br/en/gpu/rtx-3060-ti.html">
 <link rel="alternate" hreflang="es" href="https://localai4you.com.br/es/gpu/rtx-3060-ti.html">
 <link rel="alternate" hreflang="x-default" href="https://localai4you.com.br/en/gpu/rtx-3060-ti.html">
 <meta property="og:title" content="Best local LLMs for the RTX 3060 Ti 8 GB: what actually runs">
-<meta property="og:description" content="More than 20 local AI models fit on the RTX 3060 Ti 8 GB. The top pick is MiMo-V2.6-Distill-Qwen-9B (~70 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
+<meta property="og:description" content="More than 30 local AI models fit on the RTX 3060 Ti 8 GB. The top pick is MiMo-V2.6-Distill-Qwen-9B (~70 tokens/s). See the best ones by use, with the Ollama command ready to copy.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://localai4you.com.br/en/gpu/rtx-3060-ti.html">
 <meta property="og:image" content="https://localai4you.com.br/og-en.png">
@@ -44,7 +44,7 @@
   <section class="pg-cab">
     <span class="l-kicker-s">LOCAL AI · ESTIMATED FOR THIS HARDWARE</span>
     <h1>Which AI models run on the RTX 3060 Ti 8 GB?</h1>
-    <p class="l-lead"><b>More than 20 AI models</b> (LLMs) fit on the RTX 3060 Ti 8 GB and run on your own computer, free and offline. The top pick today is <b>MiMo-V2.6-Distill-Qwen-9B</b> (IQ3_M, 4.8 GB), which should generate about <b>70 tokens per second</b>.</p>
+    <p class="l-lead"><b>More than 30 AI models</b> (LLMs) fit on the RTX 3060 Ti 8 GB and run on your own computer, free and offline. The top pick today is <b>MiMo-V2.6-Distill-Qwen-9B</b> (IQ3_M, 4.8 GB), which should generate about <b>70 tokens per second</b>.</p>
     <ul class="pg-fatos"><li>8 GB of video memory (VRAM)</li><li>7.2 GB free for the model on Windows</li><li>448 GB/s memory bandwidth</li></ul>
     <div class="l-ctas">
       <a class="btn primario l-btn-grande" href="/app.html?gpu=rtx-3060-ti#radar" data-ev="radar">See the full list for my computer →</a>
@@ -67,14 +67,23 @@
     <li class="pg-item pg-top">
       <span class="pg-pos">2</span>
       <div class="pg-info">
+        <h3>granite4.2 8B</h3>
+        <p class="pg-meta"><b>Q4_1</b> · 5.6 GB · ~47–75 tok/s · fits comfortably</p>
+        <p class="pg-usos">Good for: chat, data extraction and json, reasoning.</p>
+        <div class="cmd"><code>ollama run granite4.2:8b-q4_1</code><button class="btn mini" type="button" data-copiar="ollama run granite4.2:8b-q4_1">Copy</button></div>
+      </div>
+    </li>
+    <li class="pg-item pg-top">
+      <span class="pg-pos">3</span>
+      <div class="pg-info">
         <h3>mimo-v2.6 9B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 6.6 GB · ~40–64 tok/s · barely fits: use a smaller context</p>
         <p class="pg-usos">Good for: coding, agents, images and documents.</p>
         <div class="cmd"><code>ollama run mimo-v2.6:9b-q4_K_M</code><button class="btn mini" type="button" data-copiar="ollama run mimo-v2.6:9b-q4_K_M">Copy</button></div>
       </div>
     </li>
-    <li class="pg-item pg-top">
-      <span class="pg-pos">3</span>
+    <li class="pg-item">
+      <span class="pg-pos">4</span>
       <div class="pg-info">
         <h3>ornith-1.5 9B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 6.6 GB · ~40–64 tok/s · barely fits: use a smaller context</p>
@@ -83,7 +92,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">4</span>
+      <span class="pg-pos">5</span>
       <div class="pg-info">
         <h3>MiniCPM5-15B-A2.5B <span class="pg-novo" title="Released in the last month">New</span></h3>
         <p class="pg-meta"><b>Q2_K</b> · 6.0 GB · ~135–216 tok/s · fits comfortably</p>
@@ -92,25 +101,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">5</span>
-      <div class="pg-info">
-        <h3>medgemma-2-E4B-it <span class="pg-novo" title="Released in the last month">New</span></h3>
-        <p class="pg-meta"><b>UD-Q3_K_XL</b> · 4.6 GB · ~57–91 tok/s · fits comfortably</p>
-        <p class="pg-usos">Good for: chat, data extraction and json, images and documents.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/medgemma-2-E4B-it-GGUF:UD-Q3_K_XL</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/medgemma-2-E4B-it-GGUF:UD-Q3_K_XL">Copy</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
       <span class="pg-pos">6</span>
-      <div class="pg-info">
-        <h3>NVIDIA-Nemotron-3.5-Bolt-E4B-BF16</h3>
-        <p class="pg-meta"><b>UD-Q4_K_XL</b> · 5.1 GB · ~52–83 tok/s · fits comfortably</p>
-        <p class="pg-usos">Good for: chat, data extraction and json, images and documents.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF:UD-Q4_K_XL</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF:UD-Q4_K_XL">Copy</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
-      <span class="pg-pos">7</span>
       <div class="pg-info">
         <h3>WeVisOne-VL-4B</h3>
         <p class="pg-meta"><b>Q6_K</b> · 3.6 GB · ~72–116 tok/s · fits comfortably</p>
@@ -119,7 +110,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">8</span>
+      <span class="pg-pos">7</span>
       <div class="pg-info">
         <h3>gemma4 E4B</h3>
         <p class="pg-meta"><b>padrão</b> · 6.1 GB · ~43–69 tok/s · barely fits: use a smaller context</p>
@@ -128,7 +119,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">9</span>
+      <span class="pg-pos">8</span>
       <div class="pg-info">
         <h3>Mage-VL</h3>
         <p class="pg-meta"><b>Q6_K</b> · 3.6 GB · ~72–116 tok/s · fits comfortably</p>
@@ -137,12 +128,21 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">10</span>
+      <span class="pg-pos">9</span>
       <div class="pg-info">
         <h3>molmo3 4B <span class="pg-novo" title="Released in the last month">New</span></h3>
         <p class="pg-meta"><b>nvfp4</b> · 4.5 GB · ~58–93 tok/s · fits comfortably</p>
         <p class="pg-usos">Good for: chat, data extraction and json, fast and light, images and documents.</p>
         <div class="cmd"><code>ollama run molmo3:4b</code><button class="btn mini" type="button" data-copiar="ollama run molmo3:4b">Copy</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
+      <span class="pg-pos">10</span>
+      <div class="pg-info">
+        <h3>nemotron-3-nano 4B</h3>
+        <p class="pg-meta"><b>Q4_K_M</b> · 2.9 GB · ~90–145 tok/s · fits comfortably</p>
+        <p class="pg-usos">Good for: chat, coding, agents, data extraction and json, reasoning, fast and light.</p>
+        <div class="cmd"><code>ollama run nemotron-3-nano:4b</code><button class="btn mini" type="button" data-copiar="ollama run nemotron-3-nano:4b">Copy</button></div>
       </div>
     </li>
     </ol>
@@ -157,7 +157,7 @@
         <tr><td>👨‍💻 Coding</td><td><b>mimo-v2.6 9B</b></td><td>Q4_K_M · 6.6 GB</td><td>~40–64 tok/s</td></tr>
         <tr><td>🛠️ Agents</td><td><b>mimo-v2.6 9B</b></td><td>Q4_K_M · 6.6 GB</td><td>~40–64 tok/s</td></tr>
         <tr><td>📋 Data extraction and JSON</td><td><b>MiMo-V2.6-Distill-Qwen-9B</b></td><td>IQ4_XS · 5.2 GB</td><td>~50–80 tok/s</td></tr>
-        <tr><td>🧠 Reasoning</td><td><b>ornith-1.5 9B</b></td><td>Q4_K_M · 6.6 GB</td><td>~40–64 tok/s</td></tr>
+        <tr><td>🧠 Reasoning</td><td><b>granite4.2 8B</b></td><td>Q3_K_L · 4.7 GB</td><td>~56–89 tok/s</td></tr>
         <tr><td>⚡ Fast and light</td><td><b>molmo3 4B</b></td><td>nvfp4 · 4.5 GB</td><td>~58–93 tok/s</td></tr>
         <tr><td>👁️ Images and documents</td><td><b>MiMo-V2.6-Distill-Qwen-9B</b></td><td>IQ4_XS · 5.2 GB</td><td>~50–80 tok/s</td></tr>
         <tr><td>📚 Long documents</td><td><b>MiniCPM5-2B</b></td><td>Q6_K · 2.1 GB</td><td>~124–199 tok/s</td></tr>

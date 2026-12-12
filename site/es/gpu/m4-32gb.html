@@ -85,6 +85,15 @@
     <li class="pg-item">
       <span class="pg-pos">4</span>
       <div class="pg-info">
+        <h3>granite4.2 30B</h3>
+        <p class="pg-meta"><b>Q3_K_L</b> · 15,0 GB · ~4,7–7,5 tok/s · cabe con holgura</p>
+        <p class="pg-usos">Bueno para: conversación, extraer datos y json, razonamiento.</p>
+        <div class="cmd"><code>ollama run granite4.2:30b-q3_K_L</code><button class="btn mini" type="button" data-copiar="ollama run granite4.2:30b-q3_K_L">Copiar</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
+      <span class="pg-pos">5</span>
+      <div class="pg-info">
         <h3>MiniCPM-V-4.7-35B-A3B</h3>
         <p class="pg-meta"><b>IQ3_M</b> · 15,4 GB · ~23–37 tok/s · cabe con holgura</p>
         <p class="pg-usos">Bueno para: imágenes y documentos.</p>
@@ -92,7 +101,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">5</span>
+      <span class="pg-pos">6</span>
       <div class="pg-info">
         <h3>inkling-2-mini 26B-A5B <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
         <p class="pg-meta"><b>IQ4_NL</b> · 20,0 GB · ~9,7–16 tok/s · cabe justo: usa un contexto menor</p>
@@ -101,7 +110,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">6</span>
+      <span class="pg-pos">7</span>
       <div class="pg-info">
         <h3>Hy-Memory-30B-A3B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 18,2 GB · ~18–28 tok/s · cabe con holgura</p>
@@ -110,21 +119,12 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">7</span>
+      <span class="pg-pos">8</span>
       <div class="pg-info">
         <h3>diffusiongemma-26B-A4B-it</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 16,8 GB · ~14–22 tok/s · cabe con holgura</p>
         <p class="pg-usos">Bueno para: conversación, extraer datos y json, documentos largos.</p>
         <div class="cmd"><code>ollama run hf.co/unsloth/diffusiongemma-26B-A4B-it-GGUF:Q4_K_M</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/diffusiongemma-26B-A4B-it-GGUF:Q4_K_M">Copiar</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
-      <span class="pg-pos">8</span>
-      <div class="pg-info">
-        <h3>Qwen-AgentWorld-35B-A3B</h3>
-        <p class="pg-meta"><b>UD-IQ4_NL</b> · 18,1 GB · ~20–31 tok/s · cabe con holgura</p>
-        <p class="pg-usos">Bueno para: conversación, código, agentes, extraer datos y json, documentos largos.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/Qwen-AgentWorld-35B-A3B-GGUF:UD-IQ4_NL</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/Qwen-AgentWorld-35B-A3B-GGUF:UD-IQ4_NL">Copiar</button></div>
       </div>
     </li>
     <li class="pg-item">
@@ -153,11 +153,11 @@
     <div class="tabela-wrap"><table class="pg-tabela">
       <thead><tr><th>Uso</th><th>Modelo</th><th>Versión</th><th>Velocidad</th></tr></thead>
       <tbody>
-        <tr><td>💬 Conversación</td><td><b>inkling-2-mini 26B-A5B</b></td><td>IQ4_NL · 20,0 GB</td><td>~9,7–16 tok/s</td></tr>
+        <tr><td>💬 Conversación</td><td><b>granite4.2 30B</b></td><td>Q3_K_L · 15,0 GB</td><td>~4,7–7,5 tok/s</td></tr>
         <tr><td>👨‍💻 Código</td><td><b>North-Mini-Code-1.0</b></td><td>UD-Q4_K_S · 18,0 GB</td><td>~12–19 tok/s</td></tr>
         <tr><td>🛠️ Agentes</td><td><b>inkling-2-mini 26B-A5B</b></td><td>IQ4_NL · 20,0 GB</td><td>~9,7–16 tok/s</td></tr>
         <tr><td>📋 Extraer datos y JSON</td><td><b>inkling-2-mini 26B-A5B</b></td><td>IQ4_NL · 20,0 GB</td><td>~9,7–16 tok/s</td></tr>
-        <tr><td>🧠 Razonamiento</td><td><b>inkling-2-mini 26B-A5B</b></td><td>IQ4_NL · 20,0 GB</td><td>~9,7–16 tok/s</td></tr>
+        <tr><td>🧠 Razonamiento</td><td><b>granite4.2 30B</b></td><td>Q3_K_L · 15,0 GB</td><td>~4,7–7,5 tok/s</td></tr>
         <tr><td>⚡ Rápido y ligero</td><td><b>nemotron-3-nano 4B</b></td><td>Q4_K_M · 2,9 GB</td><td>~24–39 tok/s</td></tr>
         <tr><td>👁️ Imágenes y documentos</td><td><b>MiniCPM-V-4.7-35B-A3B</b></td><td>IQ3_M · 15,4 GB</td><td>~23–37 tok/s</td></tr>
         <tr><td>📚 Documentos largos</td><td><b>qwen3.8 27B</b></td><td>UD-IQ3_S · 12,0 GB</td><td>~5,8–9,3 tok/s</td></tr>

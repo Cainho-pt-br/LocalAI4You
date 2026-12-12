@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Qué IA local corre en la Intel Arc A580 de 8 GB? Los mejores modelos | Local AI 4 You</title>
-<meta name="description" content="Más de 20 modelos de IA local caben en la Intel Arc A580 de 8 GB. El más recomendado es MiMo-V2.6-Distill-Qwen-9B (~80 tokens/s). Mira los mejores por uso, con el comando de Ollama listo.">
+<meta name="description" content="Más de 30 modelos de IA local caben en la Intel Arc A580 de 8 GB. El más recomendado es MiMo-V2.6-Distill-Qwen-9B (~80 tokens/s). Mira los mejores por uso, con el comando de Ollama listo.">
 <link rel="canonical" href="https://localai4you.com.br/es/gpu/arc-a580.html">
 <link rel="alternate" hreflang="pt-BR" href="https://localai4you.com.br/placa/arc-a580.html">
 <link rel="alternate" hreflang="en" href="https://localai4you.com.br/en/gpu/arc-a580.html">
 <link rel="alternate" hreflang="es" href="https://localai4you.com.br/es/gpu/arc-a580.html">
 <link rel="alternate" hreflang="x-default" href="https://localai4you.com.br/en/gpu/arc-a580.html">
 <meta property="og:title" content="¿Qué IA local corre en la Intel Arc A580 de 8 GB? Los mejores modelos">
-<meta property="og:description" content="Más de 20 modelos de IA local caben en la Intel Arc A580 de 8 GB. El más recomendado es MiMo-V2.6-Distill-Qwen-9B (~80 tokens/s). Mira los mejores por uso, con el comando de Ollama listo.">
+<meta property="og:description" content="Más de 30 modelos de IA local caben en la Intel Arc A580 de 8 GB. El más recomendado es MiMo-V2.6-Distill-Qwen-9B (~80 tokens/s). Mira los mejores por uso, con el comando de Ollama listo.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://localai4you.com.br/es/gpu/arc-a580.html">
 <meta property="og:image" content="https://localai4you.com.br/og-es.png">
@@ -44,7 +44,7 @@
   <section class="pg-cab">
     <span class="l-kicker-s">IA LOCAL · ESTIMADO PARA ESTE HARDWARE</span>
     <h1>¿Qué IA corre en la Intel Arc A580 de 8 GB?</h1>
-    <p class="l-lead"><b>Más de 20 modelos</b> de IA (LLM) caben en la Intel Arc A580 de 8 GB y corren en tu computadora, gratis y sin internet. El más recomendado hoy es <b>MiMo-V2.6-Distill-Qwen-9B</b> (IQ3_M, 4,8 GB), que debería generar unos <b>80 tokens por segundo</b>.</p>
+    <p class="l-lead"><b>Más de 30 modelos</b> de IA (LLM) caben en la Intel Arc A580 de 8 GB y corren en tu computadora, gratis y sin internet. El más recomendado hoy es <b>MiMo-V2.6-Distill-Qwen-9B</b> (IQ3_M, 4,8 GB), que debería generar unos <b>80 tokens por segundo</b>.</p>
     <ul class="pg-fatos"><li>8 GB de memoria de video (VRAM)</li><li>7,2 GB libres para el modelo en Windows</li><li>512 GB/s de ancho de banda de memoria</li></ul>
     <div class="l-ctas">
       <a class="btn primario l-btn-grande" href="/app.html?gpu=arc-a580#radar" data-ev="radar">Ver la lista completa para mi computadora →</a>
@@ -67,14 +67,23 @@
     <li class="pg-item pg-top">
       <span class="pg-pos">2</span>
       <div class="pg-info">
+        <h3>granite4.2 8B</h3>
+        <p class="pg-meta"><b>Q4_1</b> · 5,6 GB · ~54–86 tok/s · cabe con holgura</p>
+        <p class="pg-usos">Bueno para: conversación, extraer datos y json, razonamiento.</p>
+        <div class="cmd"><code>ollama run granite4.2:8b-q4_1</code><button class="btn mini" type="button" data-copiar="ollama run granite4.2:8b-q4_1">Copiar</button></div>
+      </div>
+    </li>
+    <li class="pg-item pg-top">
+      <span class="pg-pos">3</span>
+      <div class="pg-info">
         <h3>mimo-v2.6 9B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 6,6 GB · ~45–73 tok/s · cabe justo: usa un contexto menor</p>
         <p class="pg-usos">Bueno para: código, agentes, imágenes y documentos.</p>
         <div class="cmd"><code>ollama run mimo-v2.6:9b-q4_K_M</code><button class="btn mini" type="button" data-copiar="ollama run mimo-v2.6:9b-q4_K_M">Copiar</button></div>
       </div>
     </li>
-    <li class="pg-item pg-top">
-      <span class="pg-pos">3</span>
+    <li class="pg-item">
+      <span class="pg-pos">4</span>
       <div class="pg-info">
         <h3>ornith-1.5 9B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 6,6 GB · ~45–73 tok/s · cabe justo: usa un contexto menor</p>
@@ -83,7 +92,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">4</span>
+      <span class="pg-pos">5</span>
       <div class="pg-info">
         <h3>MiniCPM5-15B-A2.5B <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
         <p class="pg-meta"><b>Q2_K</b> · 6,0 GB · ~155–247 tok/s · cabe con holgura</p>
@@ -92,25 +101,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">5</span>
-      <div class="pg-info">
-        <h3>medgemma-2-E4B-it <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
-        <p class="pg-meta"><b>UD-Q3_K_XL</b> · 4,6 GB · ~65–104 tok/s · cabe con holgura</p>
-        <p class="pg-usos">Bueno para: conversación, extraer datos y json, imágenes y documentos.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/medgemma-2-E4B-it-GGUF:UD-Q3_K_XL</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/medgemma-2-E4B-it-GGUF:UD-Q3_K_XL">Copiar</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
       <span class="pg-pos">6</span>
-      <div class="pg-info">
-        <h3>NVIDIA-Nemotron-3.5-Bolt-E4B-BF16</h3>
-        <p class="pg-meta"><b>UD-Q4_K_XL</b> · 5,1 GB · ~59–95 tok/s · cabe con holgura</p>
-        <p class="pg-usos">Bueno para: conversación, extraer datos y json, imágenes y documentos.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF:UD-Q4_K_XL</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF:UD-Q4_K_XL">Copiar</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
-      <span class="pg-pos">7</span>
       <div class="pg-info">
         <h3>WeVisOne-VL-4B</h3>
         <p class="pg-meta"><b>Q6_K</b> · 3,6 GB · ~83–132 tok/s · cabe con holgura</p>
@@ -119,7 +110,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">8</span>
+      <span class="pg-pos">7</span>
       <div class="pg-info">
         <h3>gemma4 E4B</h3>
         <p class="pg-meta"><b>padrão</b> · 6,1 GB · ~49–79 tok/s · cabe justo: usa un contexto menor</p>
@@ -128,7 +119,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">9</span>
+      <span class="pg-pos">8</span>
       <div class="pg-info">
         <h3>Mage-VL</h3>
         <p class="pg-meta"><b>Q6_K</b> · 3,6 GB · ~83–132 tok/s · cabe con holgura</p>
@@ -137,12 +128,21 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">10</span>
+      <span class="pg-pos">9</span>
       <div class="pg-info">
         <h3>molmo3 4B <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
         <p class="pg-meta"><b>nvfp4</b> · 4,5 GB · ~67–107 tok/s · cabe con holgura</p>
         <p class="pg-usos">Bueno para: conversación, extraer datos y json, rápido y ligero, imágenes y documentos.</p>
         <div class="cmd"><code>ollama run molmo3:4b</code><button class="btn mini" type="button" data-copiar="ollama run molmo3:4b">Copiar</button></div>
+      </div>
+    </li>
+    <li class="pg-item">
+      <span class="pg-pos">10</span>
+      <div class="pg-info">
+        <h3>nemotron-3-nano 4B</h3>
+        <p class="pg-meta"><b>Q4_K_M</b> · 2,9 GB · ~103–165 tok/s · cabe con holgura</p>
+        <p class="pg-usos">Bueno para: conversación, código, agentes, extraer datos y json, razonamiento, rápido y ligero.</p>
+        <div class="cmd"><code>ollama run nemotron-3-nano:4b</code><button class="btn mini" type="button" data-copiar="ollama run nemotron-3-nano:4b">Copiar</button></div>
       </div>
     </li>
     </ol>
@@ -157,7 +157,7 @@
         <tr><td>👨‍💻 Código</td><td><b>mimo-v2.6 9B</b></td><td>Q4_K_M · 6,6 GB</td><td>~45–73 tok/s</td></tr>
         <tr><td>🛠️ Agentes</td><td><b>mimo-v2.6 9B</b></td><td>Q4_K_M · 6,6 GB</td><td>~45–73 tok/s</td></tr>
         <tr><td>📋 Extraer datos y JSON</td><td><b>MiMo-V2.6-Distill-Qwen-9B</b></td><td>IQ4_XS · 5,2 GB</td><td>~57–92 tok/s</td></tr>
-        <tr><td>🧠 Razonamiento</td><td><b>ornith-1.5 9B</b></td><td>Q4_K_M · 6,6 GB</td><td>~45–73 tok/s</td></tr>
+        <tr><td>🧠 Razonamiento</td><td><b>granite4.2 8B</b></td><td>Q3_K_L · 4,7 GB</td><td>~64–102 tok/s</td></tr>
         <tr><td>⚡ Rápido y ligero</td><td><b>molmo3 4B</b></td><td>nvfp4 · 4,5 GB</td><td>~67–107 tok/s</td></tr>
         <tr><td>👁️ Imágenes y documentos</td><td><b>MiMo-V2.6-Distill-Qwen-9B</b></td><td>IQ4_XS · 5,2 GB</td><td>~57–92 tok/s</td></tr>
         <tr><td>📚 Documentos largos</td><td><b>MiniCPM5-2B</b></td><td>Q6_K · 2,1 GB</td><td>~142–227 tok/s</td></tr>
