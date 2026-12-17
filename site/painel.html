@@ -314,6 +314,7 @@ const ST = {
   tab: 'geral',
   dados: null,
   series: { visitas: true, radar: true, comandos: true, acoes: true },
+  funil: 'engajadas',   // 'engajadas' (gente de verdade, a partir da v4) ou 'todas'
 };
 
 function toast(msg) {
@@ -349,6 +350,8 @@ function deltaBadge(sem, tipo) {
   const x = sem && sem[tipo];
   if (!x) return '<span class="delta flat">sem base</span>';
   if (!x.anterior) return x.atual ? '<span class="delta up">novo</span>' : '<span class="delta flat">0%</span>';
+  // abaixo de 20 eventos nas duas semanas a porcentagem é ruído (1 → 0 vira "▼100%"): mostra os números
+  if ((x.atual || 0) + (x.anterior || 0) < 20) return `<span class="delta flat" title="Base pequena: semana anterior → esta semana">${fmt(x.anterior)} → ${fmt(x.atual)} em 7d</span>`;
   const d = Math.round(100 * (x.atual - x.anterior) / x.anterior);
   const cls = d > 0 ? 'up' : d < 0 ? 'down' : 'flat';
   const seta = d > 0 ? '▲' : d < 0 ? '▼' : '•';
@@ -380,6 +383,14 @@ function gerarLeituras(d) {
   const rad = funil[1] ? funil[1].n : (t.sessoes_radar || 0);
   const out = [];
 
+  if (d.versao >= 4) {
+    if (!t.visitas_medidas) {
+      out.push(['info', 'Visitas engajadas: a medição começa quando o site novo (com o evento "engajou") estiver no ar.']);
+    } else {
+      const pe = t.engajadas_pct || 0;
+      out.push([pe >= 50 ? 'ok' : 'warn', `${pe}% das visitas desde ${new Date(d.meta.engajamento_desde).toLocaleDateString('pt-BR')} interagiram com o site (${fmt(t.visitas_engajadas)} de ${fmt(t.visitas_medidas)}).${pe < 50 ? ' O resto é robô ou gente que saiu sem tocar em nada: use o funil "engajadas".' : ''}${t.fuso_servidor ? ` ${fmt(t.fuso_servidor)} vieram com fuso UTC (típico de servidor).` : ''}`]);
+    }
+  }
   if (vis < 30) {
     out.push(['warn', `Amostra pequena (${fmt(vis)} visitas em ${d.dias || 30}d): use as taxas como sinal inicial, não como veredito.`]);
   }
@@ -404,15 +415,20 @@ function gerarLeituras(d) {
   }
   const orig = (d.origens || []).find(x => x.origem !== '(direto)');
   if (orig) {
-    out.push(['ok', `Principal origem externa: ${esc(orig.origem)} (${fmt(orig.visitas)} visitas, ${orig.pct_radar ?? 0}% chegaram ao Radar).`]);
+    const avanca = (orig.pct_radar || 0) > 0 || (orig.copiaram || 0) > 0;
+    out.push([avanca ? 'ok' : 'warn', `Principal origem externa: ${esc(orig.origem)} (${fmt(orig.visitas)} visitas, ${orig.pct_radar ?? 0}% chegaram ao Radar, ${fmt(orig.copiaram || 0)} copiaram um comando)${avanca ? '.' : ' — chegam, mas não avançam.'}`]);
   }
   if (d.lojas && d.lojas.length) {
     out.push(['ok', `Afiliado líder: ${esc(d.lojas[0].loja)} em "${esc(d.lojas[0].busca)}" (${fmt(d.lojas[0].cliques)} cliques).`]);
   } else if (d.versao >= 3) {
     out.push(['warn', 'Nenhum clique em lojas/afiliados neste período. Vale aproximar os links de upgrade do resultado do Radar e das páginas por placa.']);
   }
+  const m = d.meta || {};
   if (t.benchmarks) {
-    out.push(['ok', `Comunidade: ${fmt(t.benchmarks)} medições de ${fmt(t.maquinas)} máquinas (${fmt(t.benchmarks_7d)} nos últimos 7 dias).`]);
+    out.push([(t.maquinas || 0) >= 3 ? 'ok' : 'info', `Comunidade: ${fmt(t.benchmarks)} ${t.benchmarks === 1 ? 'medição' : 'medições'} de ${fmt(t.maquinas)} ${t.maquinas === 1 ? 'máquina' : 'máquinas'} (${fmt(t.benchmarks_7d)} nos últimos 7 dias)${m.benchmarks_ignorados ? `, sem contar ${fmt(m.benchmarks_ignorados)} envios das suas máquinas` : ''}.`]);
+  }
+  if (d.versao >= 4 && d.totais && d.totais.benchmarks && !m.maquinas_ignoradas) {
+    out.push(['info', 'Se algum envio da Comunidade é seu, marque a máquina como "É minha" na aba Comunidade para tirá-la das métricas.']);
   }
   return out;
 }
@@ -469,7 +485,9 @@ function renderChart(diario) {
 
   const labelStep = Math.max(1, Math.ceil(vals.length / 7));
   const xLabels = vals.map((v, i) => {
-    if (i % labelStep !== 0 && i !== vals.length - 1) return '';
+    const ultimo = i === vals.length - 1;
+    // rótulo regular só se não encostar no último (que sempre aparece): evitava "15/1216/12"
+    if (!ultimo && (i % labelStep !== 0 || vals.length - 1 - i < Math.ceil(labelStep / 2) + 1)) return '';
     const dFmt = String(v.dia).slice(5).split('-').reverse().join('/');
     return `<text x="${xOf(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="var(--mono)">${dFmt}</text>`;
   }).join('');
@@ -501,7 +519,7 @@ function bindChartEvents(diario) {
       const v = vals[Number(r.dataset.i)];
       if (!v) return;
       const dFmt = String(v.dia).split('-').reverse().join('/');
-      tip.innerHTML = `<b>${dFmt}</b><br>Visitas: ${fmt(v.visitas)} · Radar: ${fmt(v.radar)}<br>Comandos: ${fmt(v.comandos)} · Lojas: ${fmt(v.lojas || 0)} · Downloads: ${fmt(v.downloads)}`;
+      tip.innerHTML = `<b>${dFmt}</b><br>Visitas: ${fmt(v.visitas)}${v.engajadas != null ? ` (engajadas: ${fmt(v.engajadas)})` : ''} · Radar: ${fmt(v.radar)}<br>Comandos: ${fmt(v.comandos)} · Lojas: ${fmt(v.lojas || 0)} · Downloads: ${fmt(v.downloads)}`;
       tip.style.opacity = '1';
     });
     r.addEventListener('mousemove', e => {
@@ -560,7 +578,8 @@ function renderContent() {
   $('#sub-periodo').textContent = `Últimos ${dias} dias · números agregados e anônimos · atualizado às ${new Date(d.gerado).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
   $('#foot-info').textContent = `Gerado em ${new Date(d.gerado).toLocaleString('pt-BR')} · pré-visualizações, localhost e acessos do mantenedor ficam de fora.`;
 
-  $('#v3-banner').innerHTML = d.versao >= 3 ? '' :
+  $('#v3-banner').innerHTML = d.versao >= 4 ? '' : d.versao === 3 ?
+    `<div class="banner"><span><b>Atenção:</b> o banco ainda está com o painel v3. Aplique <code>supabase/migrations/20261217120000_painel_v4_engajamento.sql</code> no SQL Editor do Supabase para liberar visitas engajadas, fuso horário e o "É minha" da Comunidade.</span></div>` :
     `<div class="banner"><span><b>Atenção:</b> o banco ainda está com a função v2. Aplique a migração <code>supabase/migrations/20261119100000_painel_v3_metricas_e_filtros.sql</code> no SQL Editor do Supabase para liberar o corte retroativo de acessos seus, seletor de período e métricas de lojas/SEO.</span></div>`;
 
   // Update tab counters
@@ -585,10 +604,13 @@ function renderContent() {
   const apoioTotal = t.cliques_apoio != null ? t.cliques_apoio : 0;
 
   if (ST.tab === 'geral') {
-    const topo = Math.max(vis, 1);
-    const funilHtml = funil.map((et, i) => {
+    const temEng = d.versao >= 4 && t.visitas_medidas > 0;
+    const usaEng = temEng && ST.funil === 'engajadas';
+    const etapas = usaEng ? (d.funil_engajado || []) : funil;
+    const topo = Math.max(etapas[0] ? etapas[0].n : vis, 1);
+    const funilHtml = etapas.map((et, i) => {
       const pTopo = pct(et.n, topo);
-      const prev = i > 0 ? funil[i - 1].n : et.n;
+      const prev = i > 0 ? etapas[i - 1].n : et.n;
       const pStep = i > 0 && prev ? ` · ${pct(et.n, prev)}% da etapa ant.` : '';
       return `<div class="funil-row">
         <div class="funil-meta">
@@ -607,8 +629,8 @@ function renderContent() {
       `<button type="button" class="leg-btn" data-ser="${k}" aria-pressed="${ST.series[k]}"><span class="dot" style="background:${cor}"></span>${label}</button>`;
 
     const diarioTabela = (d.diario && d.diario.length)
-      ? `<details class="diario-det"><summary>Ver tabela diária completa (${d.diario.length} dias)</summary><div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Dia</th><th class="n">Visitas</th><th class="n">Radar</th><th class="n">Comandos</th>${d.versao >= 3 ? '<th class="n">Lojas</th>' : ''}<th class="n">Downloads</th></tr></thead><tbody>` +
-        d.diario.map(x => `<tr><td>${esc(String(x.dia).split('-').reverse().join('/'))}</td><td class="n">${fmt(x.visitas)}</td><td class="n">${fmt(x.radar)}</td><td class="n">${fmt(x.comandos)}</td>${d.versao >= 3 ? `<td class="n">${fmt(x.lojas || 0)}</td>` : ''}<td class="n">${fmt(x.downloads)}</td></tr>`).join('') +
+      ? `<details class="diario-det"><summary>Ver tabela diária completa (${d.diario.length} dias)</summary><div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Dia</th><th class="n">Visitas</th>${d.versao >= 4 ? '<th class="n">Engajadas</th>' : ''}<th class="n">Radar</th><th class="n">Comandos</th>${d.versao >= 3 ? '<th class="n">Lojas</th>' : ''}<th class="n">Downloads</th></tr></thead><tbody>` +
+        d.diario.map(x => `<tr><td>${esc(String(x.dia).split('-').reverse().join('/'))}</td><td class="n">${fmt(x.visitas)}</td>${d.versao >= 4 ? `<td class="n">${fmt(x.engajadas || 0)}</td>` : ''}<td class="n">${fmt(x.radar)}</td><td class="n">${fmt(x.comandos)}</td>${d.versao >= 3 ? `<td class="n">${fmt(x.lojas || 0)}</td>` : ''}<td class="n">${fmt(x.downloads)}</td></tr>`).join('') +
         '</tbody></table></div></details>'
       : '';
 
@@ -617,7 +639,7 @@ function renderContent() {
         <div class="kpi">
           <div class="kpi-top"><span class="kpi-label">Visitas (${dias}d)</span>${deltaBadge(sem, 'pagina')}</div>
           <div class="kpi-val">${fmt(vis)}</div>
-          <div class="kpi-sub"><span>7d: <b>${fmt(s7('pagina'))}</b></span><span>·</span><span>${t.novas_pct ?? 0}% novas</span></div>
+          <div class="kpi-sub"><span>7d: <b>${fmt(s7('pagina'))}</b></span><span>·</span><span>${t.novas_pct ?? 0}% novas</span>${t.visitas_medidas ? `<span>·</span><span>engajadas: <b>${t.engajadas_pct ?? 0}%</b></span>` : ''}</div>
         </div>
         <div class="kpi">
           <div class="kpi-top"><span class="kpi-label">Chegaram ao Radar</span>${deltaBadge(sem, 'radar')}</div>
@@ -625,9 +647,9 @@ function renderContent() {
           <div class="kpi-sub"><span><b>${fmt(rad)}</b> sessões no Radar</span></div>
         </div>
         <div class="kpi">
-          <div class="kpi-top"><span class="kpi-label">Comandos copiados</span>${deltaBadge(sem, 'copiar')}</div>
+          <div class="kpi-top"><span class="kpi-label">Cópias de comando</span>${deltaBadge(sem, 'copiar')}</div>
           <div class="kpi-val">${fmt(comandosTotal)}</div>
-          <div class="kpi-sub"><span>7d: <b>${fmt(s7('copiar'))}</b></span><span>·</span><span>Downloads: <b>${fmt(downloadsTotal)}</b></span></div>
+          <div class="kpi-sub"><span>feitas por <b>${fmt(t.sessoes_copiar || 0)}</b> visitas</span><span>·</span><span>Downloads: <b>${fmt(downloadsTotal)}</b></span></div>
         </div>
         <div class="kpi">
           <div class="kpi-top"><span class="kpi-label">Monetização (Lojas + Apoio)</span>${deltaBadge(sem, 'loja')}</div>
@@ -637,7 +659,9 @@ function renderContent() {
       </section>
 
       <section class="kpis-mini">
-        <div class="kpi compact"><span class="kpi-label">Downloads (${dias}d)</span><div class="kpi-val">${fmt(downloadsTotal)}</div><div class="kpi-sub">${deltaBadge(sem, 'download')}</div></div>
+        ${d.versao >= 4
+          ? `<div class="kpi compact"><span class="kpi-label">Visitas engajadas</span><div class="kpi-val">${t.visitas_medidas ? fmt(t.visitas_engajadas) : '—'}</div><div class="kpi-sub">${t.visitas_medidas ? `${t.engajadas_pct ?? 0}% de ${fmt(t.visitas_medidas)} medidas` : 'começa com o site novo no ar'}</div></div>`
+          : `<div class="kpi compact"><span class="kpi-label">Downloads (${dias}d)</span><div class="kpi-val">${fmt(downloadsTotal)}</div><div class="kpi-sub">${deltaBadge(sem, 'download')}</div></div>`}
         <div class="kpi compact"><span class="kpi-label">Tráfego celular</span><div class="kpi-val">${t.celular_pct ?? 0}%</div><div class="kpi-sub">${100 - (t.celular_pct || 0)}% computador</div></div>
         <div class="kpi compact"><span class="kpi-label">Abas por visita</span><div class="kpi-val">${t.abas_por_visita ?? 0}</div><div class="kpi-sub">Recorrentes: ${t.recorrentes_pct != null ? t.recorrentes_pct : Math.max(0, 100 - (t.novas_pct || 0))}%</div></div>
         <div class="kpi compact"><span class="kpi-label">Comunidade (app)</span><div class="kpi-val">${fmt(t.benchmarks)}</div><div class="kpi-sub">${fmt(t.maquinas)} máquinas · ${fmt(t.benchmarks_7d)} em 7d</div></div>
@@ -659,7 +683,8 @@ function renderContent() {
         </section>
 
         <section class="card">
-          <div class="card-head"><div><h2>Funil por visita (${dias}d)</h2><div class="hint">Quantas sessões avançam em cada passo</div></div></div>
+          <div class="card-head"><div><h2>Funil por visita (${dias}d)</h2><div class="hint">${usaEng ? `Só visitas que interagiram (desde ${new Date(d.meta.engajamento_desde).toLocaleDateString('pt-BR')})` : 'Todas as sessões, inclusive robôs que só carregam a página'}</div></div>
+            ${temEng ? `<div class="seg" role="group" aria-label="Quais visitas" id="funil-seg"><button type="button" data-f="engajadas" aria-pressed="${usaEng}">Engajadas</button><button type="button" data-f="todas" aria-pressed="${!usaEng}">Todas</button></div>` : ''}</div>
           <div class="funil">${funilHtml}</div>
         </section>
       </div>
@@ -670,6 +695,9 @@ function renderContent() {
       </section>`;
 
     bindChartEvents(d.diario);
+    out.querySelectorAll('#funil-seg button').forEach(b => {
+      b.onclick = () => { ST.funil = b.dataset.f; renderContent(); };
+    });
     out.querySelectorAll('.leg-btn').forEach(b => {
       b.onclick = () => { ST.series[b.dataset.ser] = !ST.series[b.dataset.ser]; renderContent(); };
     });
@@ -680,6 +708,7 @@ function renderContent() {
       ${tabela('De onde vêm (Origens / UTM)', d.origens, [
         ['origem', 'Origem'],
         ['visitas', 'Visitas', 'n', v => fmt(v)],
+        ...(d.versao >= 4 ? [['engajadas', 'Engajadas', 'n', v => fmt(v)]] : []),
         ['pct_radar', '% Radar', 'n', v => (v ?? 0) + '%'],
         ...(d.versao >= 3 ? [['copiaram', 'Copiaram', 'n', v => fmt(v)]] : []),
         ['baixaram', 'Baixaram', 'n', v => fmt(v)],
@@ -689,6 +718,7 @@ function renderContent() {
         ['hardware', 'Placa'],
         ['idioma', 'Idioma'],
         ['visitas', 'Visitas', 'n', v => fmt(v)],
+        ...(d.versao >= 4 ? [['engajadas', 'Engajadas', 'n', v => fmt(v)]] : []),
         ['copias', 'Cópias', 'n', v => fmt(v)],
         ['lojas', 'Lojas', 'n', v => fmt(v)],
       ], { dica: 'Tráfego direto nas páginas /placa/, /en/gpu/ e /es/gpu/.', barraCol: 'visitas', vazio: d.versao >= 3 ? 'Ainda sem visitas em páginas de placa.' : 'Disponível após aplicar a migração v3.' })}
@@ -711,6 +741,12 @@ function renderContent() {
         ['idioma', 'Idioma'],
         ['visitas', 'Visitas', 'n', v => fmt(v)],
       ], { barraCol: 'visitas' })}
+
+      ${d.versao >= 4 ? tabela('Fuso horário do navegador', d.fusos, [
+        ['fuso', 'Fuso'],
+        ['visitas', 'Visitas', 'n', v => fmt(v)],
+        ['engajadas', 'Engajadas', 'n', v => fmt(v)],
+      ], { dica: 'Mostra de onde vem o público de verdade. UTC/Etc com 0 engajadas costuma ser robô em servidor.', barraCol: 'visitas', vazio: 'Começa com o site novo no ar.' }) : ''}
     </div>`;
   }
 
@@ -772,7 +808,7 @@ function renderContent() {
   else if (ST.tab === 'comunidade') {
     out.innerHTML = `
       <section class="kpis-mini" style="margin-top:0">
-        <div class="kpi compact"><span class="kpi-label">Envios totais</span><div class="kpi-val">${fmt(t.benchmarks)}</div><div class="kpi-sub">Benchmarks compartilhados pelo app</div></div>
+        <div class="kpi compact"><span class="kpi-label">Envios totais</span><div class="kpi-val">${fmt(t.benchmarks)}</div><div class="kpi-sub">${(d.meta || {}).benchmarks_ignorados ? `sem os ${fmt(d.meta.benchmarks_ignorados)} das suas máquinas` : 'Benchmarks compartilhados pelo app'}</div></div>
         <div class="kpi compact"><span class="kpi-label">Máquinas únicas</span><div class="kpi-val">${fmt(t.maquinas)}</div><div class="kpi-sub">Perfis distintos de hardware</div></div>
         <div class="kpi compact"><span class="kpi-label">Últimos 7 dias</span><div class="kpi-val">${fmt(t.benchmarks_7d)}</div><div class="kpi-sub">Ritmo semanal de envios</div></div>
         <div class="kpi compact"><span class="kpi-label">Placas distintas</span><div class="kpi-val">${fmt((d.placas_comunidade || []).length)}</div><div class="kpi-sub">No top 20 da comunidade</div></div>
@@ -791,7 +827,24 @@ function renderContent() {
           ['nota_media', 'Nota', 'n'],
           ['tps_medio', 'tok/s', 'n'],
         ], { barraCol: 'envios' })}
+
+        ${d.versao >= 4 ? tabela('Máquinas que enviaram', d.maquinas_comunidade, [
+          ['descricao', 'Máquina'],
+          ['envios', 'Envios', 'n', v => fmt(v)],
+          ['ultimo', 'Último', 'n', v => v ? new Date(v).toLocaleDateString('pt-BR') : '—'],
+          ['id', '', '', (v, l) => `<button type="button" class="btn sm ${l.ignorada ? '' : 'ghost'}" data-maq="${esc(v)}" data-ign="${l.ignorada ? 1 : 0}">${l.ignorada ? 'Voltar a contar' : 'É minha'}</button>`],
+        ], { dica: 'Marque as suas: os envios delas saem das métricas do painel (continuam na comunidade pública, são medições reais).', barraCol: 'envios' }) : ''}
       </div>`;
+    out.querySelectorAll('[data-maq]').forEach(b => {
+      b.onclick = async () => {
+        b.disabled = true;
+        try {
+          await rpc('painel_acao', { p_senha: ST.senha, p_acao: b.dataset.ign === '1' ? 'contar_maquina' : 'ignorar_maquina', p_valor: b.dataset.maq });
+          await carregar(ST.senha, true);
+          toast(b.dataset.ign === '1' ? 'A máquina voltou a contar.' : 'Máquina marcada como sua: fora das métricas.');
+        } catch (err) { b.disabled = false; toast(err.message); }
+      };
+    });
   }
 }
 

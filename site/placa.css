@@ -15,6 +15,12 @@
 .pg-cab .l-lead { max-width: 44em; }
 .pg-fatos { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 16px 0 0; }
 .pg-fatos li { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-size: .82rem; color: var(--muted); font-weight: 600; }
+/* "Comece em 2 passos": instala o Ollama e copia o comando do primeiro modelo, sem sair da página. */
+.pg-comece { margin: 18px 0 0; padding: 14px 18px; border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); max-width: 44em; }
+.pg-comece-tit { display: block; font-size: 1rem; margin-bottom: 6px; }
+.pg-comece ol { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; line-height: 1.55; }
+.pg-comece .cmd { margin-top: 6px; }
+.pg-comece-app { margin: 10px 0 0; font-size: .86rem; color: var(--muted); }
 
 .pg-lista { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 12px; }
 .pg-item { display: flex; gap: 14px; padding: 16px 18px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); min-width: 0; }
