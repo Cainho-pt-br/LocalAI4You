@@ -67,9 +67,31 @@ function registrarEvento(tipo, dados = {}) {
   if (!window.LI_PUBLIC_MODE || _naoRastrear() || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)) return;   // testes locais e acessos próprios não contam
   const corpo = { p_tipo: tipo, p_aba: (typeof S !== 'undefined' && S.aba) || null, p_sessao: _sessao(), p_novo: _primeiraVisita(), p_origem: _origem(), p_utm: _utm(),
     p_dispositivo: window.matchMedia && window.matchMedia('(max-width: 880px)').matches ? 'celular' : 'computador',
-    p_idioma: (navigator.language || '').slice(0, 10), p_host: location.hostname, p_dados: dados };
+    p_idioma: (navigator.language || '').slice(0, 10), p_host: location.hostname, p_dados: Object.assign({ fz: _fuso() }, dados) };
   _rpc('registrar_evento', corpo).catch(() => { /* sem rede ou bloqueador: tudo bem */ });
 }
+/* Fuso horário do navegador (ex.: America/Sao_Paulo). Anônimo, e entrega robô em servidor: datacenter costuma vir em UTC. */
+function _fuso() { try { return (Intl.DateTimeFormat().resolvedOptions().timeZone || '').slice(0, 40) || null; } catch (e) { return null; } }
+/* Visita "engajada": a pessoa clicou, tocou, rolou com a roda, apertou uma tecla ou ficou 15 s com a página visível.
+   Robô que só carrega a página não faz nada disso. Um evento por aba (sessionStorage, como o número da sessão). */
+(function () {
+  let feito = false;
+  try { feito = sessionStorage.getItem('li-engajou') === '1'; } catch (e) { /* segue */ }
+  if (feito || typeof addEventListener !== 'function') return;
+  const EVS = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+  let visivel = 0, relogio = null;
+  const marcar = como => {
+    if (feito) return;
+    feito = true;
+    try { sessionStorage.setItem('li-engajou', '1'); } catch (e) { /* segue */ }
+    EVS.forEach(n => removeEventListener(n, aoInteragir, true));
+    clearInterval(relogio);
+    registrarEvento('engajou', { como, seg: visivel });
+  };
+  const aoInteragir = e => { if (e.isTrusted !== false) marcar('interacao'); };
+  EVS.forEach(n => addEventListener(n, aoInteragir, { capture: true, passive: true }));
+  relogio = setInterval(() => { if (document.visibilityState === 'visible' && ++visivel >= 15) marcar('tempo'); }, 1000);
+})();
 /* Um evento por chave por sessão (ex.: qual hardware a pessoa configurou). */
 const _jaEnviados = new Set();
 function registrarUmaVez(chave, tipo, dados) { if (_jaEnviados.has(chave)) return; _jaEnviados.add(chave); registrarEvento(tipo, dados); }
@@ -78,7 +100,7 @@ function abrirPrivacidade() {
   abrirDialogo(h('div', { class: 'dlg-in', style: 'max-width:640px' },
     h('h2', {}, 'Privacidade'),
     h('ul', { class: 'apoio-lista privacidade' },
-      h('li', {}, h('b', {}, 'Sem cookies e sem IP. '), 'No site, contamos visitas de forma anônima: a aba vista, de qual site você veio (só o domínio), se é celular ou computador e um número aleatório que some ao fechar a aba. Com “Do Not Track” ligado no navegador, nada é contado.'),
+      h('li', {}, h('b', {}, 'Sem cookies e sem IP. '), 'No site, contamos visitas de forma anônima: a aba vista, de qual site você veio (só o domínio), se é celular ou computador, o fuso horário do navegador, se você interagiu com a página e um número aleatório que some ao fechar a aba. Com “Do Not Track” ligado no navegador, nada é contado.'),
       h('li', {}, h('b', {}, 'Seu hardware fica no navegador. '), 'A configuração da calculadora é salva só no seu navegador.'),
       h('li', {}, h('b', {}, 'App local é privado. '), 'O app não manda nada sozinho. Resultados de benchmark só saem quando você clica em “Enviar para a comunidade”, depois de ver o que vai.')),
     h('div', { class: 'dlg-acoes' }, h('button', { class: 'btn', onclick: fecharDialogo }, 'Fechar'))));

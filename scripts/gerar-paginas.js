@@ -71,6 +71,9 @@ const IDIOMAS = {
       : h.tipo === 'chip' ? [`${h.mem} GB de memória unificada`, `${orc} GB livres para o modelo`, `${h.bw} GB/s de banda de memória`]
       : [`${h.mem} GB de RAM`, `${orc} GB livres para o modelo no Windows`, 'roda no processador: mais devagar que numa placa'],
     cta: 'Ver a lista completa para o meu computador →', cta_calc: 'Simular um upgrade',
+    comece: 'Comece em 2 passos', comece_1: 'Instale o <a href="https://ollama.com/download" target="_blank" rel="noopener" data-ev="ollama">Ollama</a> (grátis, para Windows, Mac e Linux).',
+    comece_2: m => `Abra o terminal, cole o comando abaixo e converse com o <b>${esc(m)}</b>:`,
+    comece_app: 'Prefere sem terminal? O <a href="https://apps.microsoft.com/detail/9MWFSJPFFMJW" target="_blank" rel="noopener" data-ev="app-store">app Local AI 4 You</a> mede e instala os modelos para você (Windows).',
     h2_top: (h, n) => `Os ${n} melhores modelos para ${IDIOMAS.pt.para(h)}`,
     sub_top: 'Do mais indicado ao menos indicado. Copie o comando e rode no terminal, com o Ollama instalado.',
     folga: 'cabe com folga', limite: 'cabe no limite: use contexto menor', lento: 'lento neste hardware', novo: 'Novo', novo_dica: 'Lançado no último mês',
@@ -114,6 +117,9 @@ const IDIOMAS = {
       : h.tipo === 'chip' ? [`${h.mem} GB of unified memory`, `${orc} GB free for the model`, `${h.bw} GB/s memory bandwidth`]
       : [`${h.mem} GB of RAM`, `${orc} GB free for the model on Windows`, 'runs on the processor: slower than on a graphics card'],
     cta: 'See the full list for my computer →', cta_calc: 'Simulate an upgrade',
+    comece: 'Start in 2 steps', comece_1: 'Install <a href="https://ollama.com/download" target="_blank" rel="noopener" data-ev="ollama">Ollama</a> (free, for Windows, Mac and Linux).',
+    comece_2: m => `Open the terminal, paste the command below and chat with <b>${esc(m)}</b>:`,
+    comece_app: 'Rather skip the terminal? The <a href="https://apps.microsoft.com/detail/9MWFSJPFFMJW" target="_blank" rel="noopener" data-ev="app-store">Local AI 4 You app</a> tests and installs the models for you (Windows).',
     h2_top: (h, n) => `The ${n} best models for ${IDIOMAS.en.para(h)}`,
     sub_top: 'From most to least recommended. Copy the command and run it in the terminal, with Ollama installed.',
     folga: 'fits comfortably', limite: 'barely fits: use a smaller context', lento: 'slow on this hardware', novo: 'New', novo_dica: 'Released in the last month',
@@ -155,6 +161,9 @@ const IDIOMAS = {
       : h.tipo === 'chip' ? [`${h.mem} GB de memoria unificada`, `${orc} GB libres para el modelo`, `${h.bw} GB/s de ancho de banda de memoria`]
       : [`${h.mem} GB de RAM`, `${orc} GB libres para el modelo en Windows`, 'corre en el procesador: más lento que en una tarjeta gráfica'],
     cta: 'Ver la lista completa para mi computadora →', cta_calc: 'Simular una mejora',
+    comece: 'Empieza en 2 pasos', comece_1: 'Instala <a href="https://ollama.com/download" target="_blank" rel="noopener" data-ev="ollama">Ollama</a> (gratis, para Windows, Mac y Linux).',
+    comece_2: m => `Abre la terminal, pega el comando de abajo y conversa con <b>${esc(m)}</b>:`,
+    comece_app: '¿Prefieres sin terminal? La <a href="https://apps.microsoft.com/detail/9MWFSJPFFMJW" target="_blank" rel="noopener" data-ev="app-store">app Local AI 4 You</a> mide e instala los modelos por ti (Windows).',
     h2_top: (h, n) => `Los ${n} mejores modelos para ${IDIOMAS.es.para(h)}`,
     sub_top: 'Del más recomendado al menos recomendado. Copia el comando y ejecútalo en la terminal, con Ollama instalado.',
     folga: 'cabe con holgura', limite: 'cabe justo: usa un contexto menor', lento: 'lento en este hardware', novo: 'Nuevo', novo_dica: 'Lanzado en el último mes',
@@ -317,6 +326,19 @@ function paginaHardware(L, D, h, av, todos) {
   const topNome = top ? nomeModelo(top.c) : '';
   const cod = (av.usos.find(u => u.p.id === 'codigo') || {}).x;
   const desc = top ? L.desc(h, L.aprox(av.n), topNome, F.tps(top.enc.tps_est)) : L.vazio(h);
+  // "Comece em 2 passos": o primeiro modelo de conversa que cabe com folga e não fica lento (o que um iniciante quer testar primeiro).
+  const inicial = av.rk.find(x => x.papeis.includes('chat_pt') && !x.lento && x.enc.encaixe && x.enc.encaixe.nivel === 'confortavel') || top;
+  const cmdInicial = inicial ? 'ollama run ' + inicial.enc.variante.pull : '';
+  const comece = inicial ? `    <div class="pg-comece">
+      <b class="pg-comece-tit">${esc(L.comece)}</b>
+      <ol>
+        <li>${L.comece_1}</li>
+        <li>${L.comece_2(nomeModelo(inicial.c))}
+          <div class="cmd"><code>${esc(cmdInicial)}</code><button class="btn mini primario" type="button" data-copiar="${esc(cmdInicial)}" data-inicial="1">${L.copiar}</button></div></li>
+      </ol>
+      <p class="pg-comece-app">${L.comece_app}</p>
+    </div>
+` : '';
 
   const item = (x, i) => {
     const v = x.enc.variante, nivel = x.enc.encaixe && x.enc.encaixe.nivel;
@@ -346,7 +368,7 @@ function paginaHardware(L, D, h, av, todos) {
     <h1>${esc(L.h1(h))}</h1>
     <p class="l-lead">${top ? L.lead(h, L.aprox(av.n), topNome, top.enc.variante.quant, F.gb(top.enc.variante.bytes), F.tps(top.enc.tps_est)) : esc(L.vazio(h))}</p>
     <ul class="pg-fatos">${L.fatos(h, orc).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-    <div class="l-ctas">
+${comece}    <div class="l-ctas">
       <a class="btn primario l-btn-grande" href="${app}#radar" data-ev="radar">${esc(L.cta)}</a>
       ${h.tipo === 'chip' ? '' : `<a class="btn l-btn-grande" href="${app}#calculadora" data-ev="upgrade">${esc(L.cta_calc)}</a>`}
     </div>
