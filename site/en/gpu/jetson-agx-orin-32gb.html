@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/web/style.css">
 <link rel="stylesheet" href="/landing.css">
 <link rel="stylesheet" href="/placa.css">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localai4you.com.br/"},{"@type":"ListItem","position":2,"name":"All graphics cards","item":"https://localai4you.com.br/en/gpu/"},{"@type":"ListItem","position":3,"name":"NVIDIA Jetson AGX Orin with 32 GB","item":"https://localai4you.com.br/en/gpu/jetson-agx-orin-32gb.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best AI model for the NVIDIA Jetson AGX Orin with 32 GB?","acceptedAnswer":{"@type":"Answer","text":"Today it is ornith-1.5 35B (Q4_K_M), which should generate about 6.8 tokens per second. For coding, the top pick is muse-glimmer 30B."}},{"@type":"Question","name":"Do I need internet or a subscription?","acceptedAnswer":{"@type":"Answer","text":"Only internet to download. After that the model runs on your computer with Ollama, a free program: no subscription, and your conversations are not sent anywhere."}},{"@type":"Question","name":"How do I install it?","acceptedAnswer":{"@type":"Answer","text":"Install Ollama, open the terminal and paste the command shown next to the model. The download starts and, when it finishes, you can start chatting."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://localai4you.com.br/"},{"@type":"ListItem","position":2,"name":"All graphics cards","item":"https://localai4you.com.br/en/gpu/"},{"@type":"ListItem","position":3,"name":"NVIDIA Jetson AGX Orin with 32 GB","item":"https://localai4you.com.br/en/gpu/jetson-agx-orin-32gb.html"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best AI model for the NVIDIA Jetson AGX Orin with 32 GB?","acceptedAnswer":{"@type":"Answer","text":"Today it is ornith-1.5 35B (Q4_K_M), which should generate about 6.8 tokens per second. For coding, the top pick is muse-glimmer-1.5 30B."}},{"@type":"Question","name":"Do I need internet or a subscription?","acceptedAnswer":{"@type":"Answer","text":"Only internet to download. After that the model runs on your computer with Ollama, a free program: no subscription, and your conversations are not sent anywhere."}},{"@type":"Question","name":"How do I install it?","acceptedAnswer":{"@type":"Answer","text":"Install Ollama, open the terminal and paste the command shown next to the model. The download starts and, when it finishes, you can start chatting."}}]}]</script>
 </head>
 <body class="landing pg-placa" data-hw="jetson-agx-orin-32gb" data-idioma="en" data-copiado="Copied ✓">
 <header class="l-topo">
@@ -76,14 +76,23 @@
     <li class="pg-item pg-top">
       <span class="pg-pos">2</span>
       <div class="pg-info">
+        <h3>muse-glimmer-1.5 30B <span class="pg-novo" title="Released in the last month">New</span></h3>
+        <p class="pg-meta"><b>Q4_K_S</b> · 19.0 GB · ~6.3–10 tok/s · fits comfortably</p>
+        <p class="pg-usos">Good for: chat, coding, agents, data extraction and json, reasoning, images and documents.</p>
+        <div class="cmd"><code>ollama run muse-glimmer-1.5:30b</code><button class="btn mini" type="button" data-copiar="ollama run muse-glimmer-1.5:30b">Copy</button></div>
+      </div>
+    </li>
+    <li class="pg-item pg-top">
+      <span class="pg-pos">3</span>
+      <div class="pg-info">
         <h3>muse-glimmer 30B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 20.0 GB · ~6.0–9.6 tok/s · fits comfortably</p>
         <p class="pg-usos">Good for: chat, coding, agents, data extraction and json, reasoning, images and documents.</p>
         <div class="cmd"><code>ollama run muse-glimmer:30b-q4_K_M-dflash</code><button class="btn mini" type="button" data-copiar="ollama run muse-glimmer:30b-q4_K_M-dflash">Copy</button></div>
       </div>
     </li>
-    <li class="pg-item pg-top">
-      <span class="pg-pos">3</span>
+    <li class="pg-item">
+      <span class="pg-pos">4</span>
       <div class="pg-info">
         <h3>qwen3.8 27B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 19.0 GB · ~6.3–10 tok/s · fits comfortably</p>
@@ -92,7 +101,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">4</span>
+      <span class="pg-pos">5</span>
       <div class="pg-info">
         <h3>qwen3.6 27B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 19.0 GB · ~6.3–10 tok/s · fits comfortably</p>
@@ -101,7 +110,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">5</span>
+      <span class="pg-pos">6</span>
       <div class="pg-info">
         <h3>granite4.2 30B</h3>
         <p class="pg-meta"><b>Q5_1</b> · 22.0 GB · ~5.5–8.7 tok/s · fits comfortably</p>
@@ -110,7 +119,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">6</span>
+      <span class="pg-pos">7</span>
       <div class="pg-info">
         <h3>inkling-2-mini 26B-A5B <span class="pg-novo" title="Released in the last month">New</span></h3>
         <p class="pg-meta"><b>IQ4_NL</b> · 20.0 GB · ~17–27 tok/s · fits comfortably</p>
@@ -119,7 +128,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">7</span>
+      <span class="pg-pos">8</span>
       <div class="pg-info">
         <h3>North-Mini-Code-1.0</h3>
         <p class="pg-meta"><b>UD-Q5_K_XL</b> · 23.0 GB · ~16–25 tok/s · fits comfortably</p>
@@ -128,7 +137,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">8</span>
+      <span class="pg-pos">9</span>
       <div class="pg-info">
         <h3>MiniCPM-V-4.7-35B-A3B</h3>
         <p class="pg-meta"><b>Q4_1</b> · 21.8 GB · ~28–45 tok/s · fits comfortably</p>
@@ -137,21 +146,12 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">9</span>
+      <span class="pg-pos">10</span>
       <div class="pg-info">
         <h3>qwen3.6 35B-A3B</h3>
         <p class="pg-meta"><b>padrão</b> · 24.0 GB · ~26–41 tok/s · fits comfortably</p>
         <p class="pg-usos">Good for: chat, coding, agents, data extraction and json, reasoning, images and documents, long documents.</p>
         <div class="cmd"><code>ollama run qwen3.6:35b-a3b-coding</code><button class="btn mini" type="button" data-copiar="ollama run qwen3.6:35b-a3b-coding">Copy</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
-      <span class="pg-pos">10</span>
-      <div class="pg-info">
-        <h3>diffusiongemma-26B-A4B-it</h3>
-        <p class="pg-meta"><b>Q5_K_M</b> · 19.1 GB · ~21–33 tok/s · fits comfortably</p>
-        <p class="pg-usos">Good for: chat, data extraction and json, long documents.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/diffusiongemma-26B-A4B-it-GGUF:Q5_K_M</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/diffusiongemma-26B-A4B-it-GGUF:Q5_K_M">Copy</button></div>
       </div>
     </li>
     </ol>
@@ -162,11 +162,11 @@
     <div class="tabela-wrap"><table class="pg-tabela">
       <thead><tr><th>Use</th><th>Model</th><th>Version</th><th>Speed</th></tr></thead>
       <tbody>
-        <tr><td>💬 Chat</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 20.0 GB</td><td>~6.0–9.6 tok/s</td></tr>
-        <tr><td>👨‍💻 Coding</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 20.0 GB</td><td>~6.0–9.6 tok/s</td></tr>
-        <tr><td>🛠️ Agents</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 20.0 GB</td><td>~6.0–9.6 tok/s</td></tr>
+        <tr><td>💬 Chat</td><td><b>muse-glimmer-1.5 30B</b></td><td>Q4_K_S · 19.0 GB</td><td>~6.3–10 tok/s</td></tr>
+        <tr><td>👨‍💻 Coding</td><td><b>muse-glimmer-1.5 30B</b></td><td>Q4_K_S · 19.0 GB</td><td>~6.3–10 tok/s</td></tr>
+        <tr><td>🛠️ Agents</td><td><b>muse-glimmer-1.5 30B</b></td><td>Q4_K_S · 19.0 GB</td><td>~6.3–10 tok/s</td></tr>
         <tr><td>📋 Data extraction and JSON</td><td><b>ornith-1.5 35B</b></td><td>Q4_K_M · 23.0 GB</td><td>~5.2–8.3 tok/s</td></tr>
-        <tr><td>🧠 Reasoning</td><td><b>muse-glimmer 30B</b></td><td>Q4_K_M · 20.0 GB</td><td>~6.0–9.6 tok/s</td></tr>
+        <tr><td>🧠 Reasoning</td><td><b>muse-glimmer-1.5 30B</b></td><td>Q4_K_S · 19.0 GB</td><td>~6.3–10 tok/s</td></tr>
         <tr><td>⚡ Fast and light</td><td><b>molmo3 4B</b></td><td>nvfp4 · 4.5 GB</td><td>~27–43 tok/s</td></tr>
         <tr><td>👁️ Images and documents</td><td><b>ornith-1.5 35B</b></td><td>Q4_K_M · 23.0 GB</td><td>~5.2–8.3 tok/s</td></tr>
         <tr><td>📚 Long documents</td><td><b>qwen3.8 27B</b></td><td>Q4_K_M · 19.0 GB</td><td>~6.3–10 tok/s</td></tr>
@@ -180,7 +180,7 @@
       <li><b>nemotron3 33B</b> — needs ~30.4 GB (Q4_K_M)</li>
       <li><b>qwen4 35B-A3B</b> — needs ~37.5 GB (Q4_K_M)</li>
       <li><b>ripple-preview 65B</b> — needs ~42.5 GB (Q4_K_M)</li>
-      <li><b>NemoChonk-Nano-95B-A7B-Preview</b> — needs ~67.8 GB (MXFP4)</li>
+      <li><b>NemoChonk-Nano-95B-A7B-Preview</b> — needs ~46.2 GB (UD-Q2_K_XL)</li>
       <li><b>NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16</b> — needs ~74.0 GB (Q4_0)</li>
     </ul>
   </section>
@@ -196,7 +196,7 @@
   </section>
   <section class="l-faq pg-faq">
     <h2>Common questions</h2>
-    <details open><summary>What is the best AI model for the NVIDIA Jetson AGX Orin with 32 GB?</summary><p>Today it is ornith-1.5 35B (Q4_K_M), which should generate about 6.8 tokens per second. For coding, the top pick is muse-glimmer 30B.</p></details>
+    <details open><summary>What is the best AI model for the NVIDIA Jetson AGX Orin with 32 GB?</summary><p>Today it is ornith-1.5 35B (Q4_K_M), which should generate about 6.8 tokens per second. For coding, the top pick is muse-glimmer-1.5 30B.</p></details>
     <details open><summary>Do I need internet or a subscription?</summary><p>Only internet to download. After that the model runs on your computer with Ollama, a free program: no subscription, and your conversations are not sent anywhere.</p></details>
     <details open><summary>How do I install it?</summary><p>Install Ollama, open the terminal and paste the command shown next to the model. The download starts and, when it finishes, you can start chatting.</p></details>
   </section>
