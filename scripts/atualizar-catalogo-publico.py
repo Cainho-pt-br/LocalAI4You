@@ -44,6 +44,9 @@ def main() -> None:
         return
     inicial = scout.gravar_catalogo_inicial(snap)
     print(f"Catálogo inicial do app: {inicial.relative_to(ROOT)} ({inicial.stat().st_size // 1024} KB)")
+    # A mesma cópia no site: a "varredura rápida" do app baixa este arquivo em vez de varrer tudo de novo no PC da pessoa.
+    site = scout.gravar_catalogo_inicial(snap, ROOT / "site" / "radar.json.gz")
+    print(f"Catálogo para a varredura rápida: {site.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

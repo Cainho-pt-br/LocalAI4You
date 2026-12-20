@@ -136,8 +136,7 @@ function pDecidir() {
           h('p', { class: 'sub' }, 'Qual modelo usar em cada tarefa, o que pode ser apagado e o que vale testar.')),
         h('div', { class: 'linha', style: 'gap:6px' },
           oculto && acoesVisiveis.length ? h('button', { class: 'btn mini fantasma', onclick: () => definirMancheteOculta(m, false) }, `Avisos (${acoesVisiveis.length})`) : null,
-          h('button', { class: 'btn mini', title: 'Busca atualizações para os modelos instalados', onclick: () => atualizarModelosInstalados() }, '↻ Atualizar'),
-          h('button', { class: 'btn mini', title: 'Varre Ollama e Hugging Face por novos modelos', onclick: () => varrer(true) }, 'Varrer Radar')))),
+          h('button', { class: 'btn mini', title: 'Traz a lista de modelos do dia (o projeto varre Ollama e Hugging Face todo dia). Leva segundos.', onclick: () => varrer(true) }, '↻ Atualizar radar')))),
     comandoBar,
     barraAvisos,
     pend.length ? [titulo('Vereditos concluídos aguardando decisão', 'Compare os números medidos antes de promover ou descartar.'), h('div', { class: 'grade g2' }, pend.map(cartaoVeredito))] : null,
@@ -306,8 +305,8 @@ function cartaoFronteira() {
 
 async function atualizarModelosInstalados(modelos) {
   try {
-    await api('/api/atualizar', { modelos: modelos || [] });
-    toast('↻ Verificação e atualização dos modelos iniciada. Acompanhe na barra inferior.');
+    const r = await api('/api/atualizar', { modelos: modelos || [] });
+    if (!r.na_fila) toast('↻ Verificação e atualização dos modelos iniciada. Acompanhe na barra inferior.');
     await carregarJobs();
   } catch (e) { toast(e.message, 8000); }
 }
@@ -731,10 +730,17 @@ function seletorNivel(pesos) {
   return { sel, aviso };
 }
 async function iniciarBench(modelos, nivel, modo = 'base', suites, forcado, refazer) {
-  try { await api('/api/bench', { modelos, nivel, modo, suites, nivel_forcado: forcado || undefined, refazer: refazer || undefined }); toast('Benchmark iniciado: acompanhe na barra de baixo.'); await carregarJobs(); } catch (e) { toast(e.message, 8000); }
+  try { const r = await api('/api/bench', { modelos, nivel, modo, suites, nivel_forcado: forcado || undefined, refazer: refazer || undefined }); if (!r.na_fila) toast('Benchmark iniciado: acompanhe na barra de baixo.'); await carregarJobs(); } catch (e) { toast(e.message, 8000); }
 }
-async function varrer(forcar) {
-  try { await api('/api/radar/varrer', { forcar }); toast('Varredura iniciada.'); await carregarJobs(); } catch (e) { toast(e.message, 8000); }
+/* Padrão: varredura rápida (baixa o catálogo que o projeto varre todo dia, em segundos). A completa refaz tudo nesta máquina
+   (10 a 30 min) e só vale para quem quer o minuto exato; versões antigas do app ignoram "rapida" e fazem a completa. */
+const temVarreduraRapida = () => (S.saude?.recursos || []).includes('varredura_rapida');
+async function varrer(forcar, completa) {
+  try {
+    await api('/api/radar/varrer', { forcar, rapida: !completa });
+    toast(completa || !temVarreduraRapida() ? 'Varredura completa iniciada: leva de 10 a 30 min. Dá para usar o painel enquanto isso.' : 'Atualizando o radar com o catálogo do dia: leva alguns segundos.');
+    await carregarJobs();
+  } catch (e) { toast(e.message, 8000); }
 }
 
 // ---------------------------------------------------------------- testar desafiante (com a quantização que a pessoa escolher)
@@ -747,7 +753,7 @@ async function abrirTeste(candId, papel, pull, maquinaId) {
   const ok = h('input', { type: 'checkbox', id: 'ck-ok' });
   const ir = h('button', { class: 'btn primario', disabled: true, onclick: async () => {
     try {
-      await api('/api/desafio', {
+      const r = await api('/api/desafio', {
         candidato: candId,
         papel: pl.papel,
         nivel: nivel.value,
@@ -756,7 +762,7 @@ async function abrirTeste(candId, papel, pull, maquinaId) {
         pull: pull || undefined
       });
       fecharDialogo();
-      toast(`Teste iniciado em ${nomeAlvo()}: acompanhe na barra de tarefas.`);
+      if (!r.na_fila) toast(`Teste iniciado em ${nomeAlvo()}: acompanhe na barra de tarefas.`);
       await carregarJobs();
     } catch (e) { toast(e.message, 9000); }
   } }, 'Baixar e testar');
@@ -785,8 +791,8 @@ async function abrirInstalar(candId, papel, pull) {
   const ok = h('input', { type: 'checkbox' });
   const ir = h('button', { class: 'btn primario', disabled: true, onclick: async () => {
     try {
-      await api('/api/baixar', { pull: pl.pull, confirmo_download: true, bytes_esperados: pl.bytes });
-      fecharDialogo(); toast(`Download iniciado em ${nomeAlvo()}: acompanhe na barra de tarefas. Depois, use “Medir” para dar nota.`, 8000); await carregarJobs();
+      const r = await api('/api/baixar', { pull: pl.pull, confirmo_download: true, bytes_esperados: pl.bytes });
+      fecharDialogo(); if (!r.na_fila) toast(`Download iniciado em ${nomeAlvo()}: acompanhe na barra de tarefas. Depois, use “Medir” para dar nota.`, 8000); await carregarJobs();
     } catch (e) { toast(e.message, 9000); }
   } }, 'Baixar');
   ok.addEventListener('change', () => { ir.disabled = !ok.checked || !pl.cabe_no_disco || pl.ja_instalado; });
@@ -1154,7 +1160,7 @@ function painelSweetSpot(m, papeisNota) {
         h('td', {},
           h('div', { class: 'linha', style: 'justify-content:flex-end;gap:4px;flex-wrap:nowrap' },
             h('button', { class: 'btn mini', title: `Sondar na prática na GPU com KV ${E.kv} até 512k / 1M`, onclick: async () => {
-              try { await api('/api/sonda', { modelos: [x.id], ate_ctx: 1048576, kv_cache: E.kv }); toast(`Sonda (${E.kv}) até 1M iniciada para ${nomeAmigavelModelo(x.id)}.`); await carregarJobs(); } catch (e) { toast(e.message, 8000); }
+              try { const r = await api('/api/sonda', { modelos: [x.id], ate_ctx: 1048576, kv_cache: E.kv }); if (!r.na_fila) toast(`Sonda (${E.kv}) até 1M iniciada para ${nomeAmigavelModelo(x.id)}.`); await carregarJobs(); } catch (e) { toast(e.message, 8000); }
             } }, item.ctxMaxSonda >= 65536 ? `Ressondar` : `Sondar`),
             h('button', { class: 'btn mini', onclick: () => fixarContextoDialogo(x.id, item.ctxBar) }, `Fixar`))));
     });
@@ -1203,8 +1209,8 @@ function painelSweetSpot(m, papeisNota) {
 
 async function iniciarDueloRapido(va, vb, papel = 'chat_pt', nivel = 'padrao') {
   try {
-    await api('/api/duelo', { a: va, b: vb, papel, nivel, confirmo_download: true });
-    toast(`⚔ Duelo iniciado: ${va} × ${vb}. Acompanhe na barra inferior.`);
+    const r = await api('/api/duelo', { a: va, b: vb, papel, nivel, confirmo_download: true });
+    if (!r.na_fila) toast(`⚔ Duelo iniciado: ${va} × ${vb}. Acompanhe na barra inferior.`);
     await carregarJobs();
   } catch (e) { toast(e.message, 9000); }
 }
@@ -1289,7 +1295,7 @@ async function pModelos() {
       h('td', {}, h('div', { class: 'linha', style: 'justify-content:flex-end;gap:4px;flex-wrap:nowrap' },
         h('button', { class: 'btn mini', title: 'Ver detalhes e medições completas', onclick: () => detalheModelo(x.id) }, 'Detalhes'),
         h('button', { class: 'btn mini', title: 'Executar ollama pull para verificar e baixar versão mais nova desta tag', onclick: () => atualizarModelosInstalados([x.id]) }, '↻'),
-        h('button', { class: 'btn mini', title: 'Sondar VRAM e contexto até 1M', onclick: async () => { try { await api('/api/sonda', { modelos: [x.id], ate_ctx: 1048576, kv_cache: S.sweetSpot?.kv || 'q8_0' }); toast('Sonda iniciada até 1M.'); await carregarJobs(); } catch (e) { toast(e.message, 8000); } } }, 'Sonda'),
+        h('button', { class: 'btn mini', title: 'Sondar VRAM e contexto até 1M', onclick: async () => { try { const r = await api('/api/sonda', { modelos: [x.id], ate_ctx: 1048576, kv_cache: S.sweetSpot?.kv || 'q8_0' }); if (!r.na_fila) toast('Sonda iniciada até 1M.'); await carregarJobs(); } catch (e) { toast(e.message, 8000); } } }, 'Sonda'),
         h('button', { class: 'btn mini', title: 'Fixar contexto no Ollama', onclick: () => fixarContextoDialogo(x.id, x.sonda?.ctx_max_gpu || ctxQ8 || 16384) }, 'Fixar'),
         h('button', { class: 'btn mini perigo', title: 'Aposentar e apagar do disco', onclick: () => confirmarAposentar({ modelo: x.id, bytes: x.bytes, liberaria: fmtGB(x.bytes), herdeiros: disp?.herdeiros || {}, motivo: disp?.motivo || 'escolha manual' }) }, '✕')))));
   }
@@ -1309,7 +1315,7 @@ async function pModelos() {
   const mediasValidas = (m.instalados || []).map(x => mediaGeralModelo(x, papeisNota)).filter(v => v != null);
   const mediaEsquadra = mediasValidas.length ? (mediasValidas.reduce((a, b) => a + b, 0) / mediasValidas.length) : null;
   const maiorTps = (m.instalados || []).reduce((max, x) => Math.max(max, x.medido?.tps_mediana || 0), 0);
-  const listaAposentados = m.aposentados || [];
+  const listaAposentados = (m.aposentados || []).filter(a => !aposOcultos().includes(chaveApos(a)));
 
   const heroStats = h('div', { class: 'meus-stats-grid' },
     h('div', { class: 'meus-stat-card' },
@@ -1389,7 +1395,7 @@ async function pModelos() {
         listaAposentados.length ? chip('Notas salvas', 'neutro') : null),
       h('span', { class: 'colapsavel-dica' }, 'Clique para recolher/expandir')),
     h('div', { class: 'painel-conteudo' },
-      h('p', { class: 'sub', style: 'margin:4px 0 14px' }, 'Modelos removidos do disco. As notas continuam salvas no histórico.'),
+      h('p', { class: 'sub', style: 'margin:4px 0 14px' }, 'Modelos apagados do disco (pelo painel ou por fora) e modelos cujo arquivo foi atualizado. As notas ficam salvas; para voltar a usar, é um clique.'),
       cartoesAposentados(m)));
 
   raiz.replaceChildren(
@@ -1405,20 +1411,43 @@ async function pModelos() {
     h('div', { id: 'hist-v1' }));
   carregarHistoricoV1();
 }
+const chaveApos = a => a.modelo + '@' + (a.digest || '');
+function aposOcultos() { try { return JSON.parse(localStorage.getItem('li-apos-ocultos') || '[]'); } catch (e) { return []; } }
+function gravarAposOcultos(l) { try { localStorage.setItem('li-apos-ocultos', JSON.stringify(l)); } catch (e) { /* ok */ } desenhar(); }
+async function baixarDeNovo(a) {
+  try {
+    const r = await api('/api/baixar', { pull: a.modelo, confirmo_download: true, bytes_esperados: a.bytes || 0 });
+    if (!r.na_fila) toast(`↩ Baixando ${a.modelo} de novo${a.bytes ? ` (~${fmtGB(a.bytes)})` : ''}: acompanhe na barra de baixo. Se o arquivo for o mesmo de antes, as notas voltam sozinhas.`, 9000);
+    await carregarJobs();
+  } catch (e) { toast(e.message, 9000); }
+}
 function cartoesAposentados(m) {
-  const lista = m.aposentados || [];
-  if (!lista.length) return h('div', { class: 'vazio' }, 'Nenhum modelo aposentado ainda. Quando você apagar um modelo pelo painel, ele aparece aqui com as notas que tinha.');
-  return h('div', { class: 'grade g2' }, lista.map(a => {
+  const ocultos = aposOcultos();
+  const todos = m.aposentados || [], lista = todos.filter(a => !ocultos.includes(chaveApos(a)));
+  const nOcultos = todos.length - lista.length;
+  const reexibir = nOcultos ? h('p', { class: 'sub', style: 'margin:10px 0 0' }, `${nOcultos} tirado(s) da lista. `,
+    h('button', { class: 'btn-link', onclick: () => gravarAposOcultos([]) }, 'Mostrar de novo')) : null;
+  if (!lista.length) return h('div', {}, h('div', { class: 'vazio' }, 'Nenhum modelo aposentado. Quando você apagar um modelo, ele aparece aqui com as notas que tinha, e dá para baixar de novo com um clique.'), reexibir);
+  return h('div', {}, h('div', { class: 'grade g2' }, lista.map(a => {
     const notas = Object.entries(a.papeis || {}).map(([pid, v]) => h('span', { class: 'chip neutro', title: `${papelPorId(pid)?.rotulo || pid}: ${fmtN(v.nota, 1)}` + (v.ic ? ` (IC ${v.ic[0]}–${v.ic[1]})` : '') }, `${papelPorId(pid)?.icone || ''} ${fmtN(v.nota, 0)}`));
     const herd = Object.entries(a.herdeiros || {});
+    // três situações: arquivo trocado (continua instalado), apagado pelo painel, apagado por fora (terminal, LM Studio…)
+    const situacao = a.versao_antiga ? 'Continua instalado, mas o arquivo foi atualizado: esta nota era da versão anterior.'
+      : a.quando ? `Apagado pelo painel em ${fmtData(a.quando)}` + (a.bytes ? ` · liberou ${fmtGB(a.bytes)}` : '')
+      : 'Apagado fora do painel (pelo terminal ou outro programa).';
+    const principal = a.versao_antiga
+      ? h('button', { class: 'btn mini primario', title: 'Roda o benchmark no arquivo novo para ele ganhar nota própria.', onclick: () => iniciarBench([a.modelo]) }, '📏 Medir a versão nova')
+      : h('button', { class: 'btn mini primario', title: 'Baixa de novo com ollama pull. Se quem publicou não mudou o arquivo, as notas antigas voltam a valer.', onclick: () => baixarDeNovo(a) }, '↩ Baixar de novo' + (a.bytes ? ` (${fmtGB(a.bytes)})` : ''));
     return h('div', { class: 'cartao' },
-      h('div', { class: 'linha topo' }, h('div', { class: 'quebra' }, h('h3', {}, a.modelo), h('div', { class: 'sub' }, a.quando ? `Aposentado em ${fmtData(a.quando)}` : 'Removido fora do painel (data não registrada)', a.bytes ? ` · liberou ${fmtGB(a.bytes)}` : '')),
-        a.versao_antiga ? chip('versão antiga do arquivo', 'warn', 'O arquivo desta tag mudou desde a medição') : null),
+      h('div', { class: 'linha topo' }, h('div', { class: 'quebra' }, h('h3', {}, nomeAmigavelModelo(a.modelo)), h('div', { class: 'sub' }, situacao)),
+        a.versao_antiga ? chip('versão antiga', 'warn', 'O arquivo desta tag mudou desde a medição') : null),
       a.motivo ? h('p', { class: 'sub', style: 'margin:8px 0 0' }, a.motivo) : null,
       notas.length ? h('div', { style: 'margin-top:12px' }, h('div', { class: 'sub', style: 'margin-bottom:5px' }, CHIP_MEDIDO(), ` nota por função (${a.n_itens} itens${a.tps ? ' · ' + fmtN(a.tps, 0) + ' tok/s' : ''})`), h('div', { class: 'chips' }, notas)) : h('div', { class: 'sub', style: 'margin-top:10px' }, 'Nunca foi medido neste protocolo.'),
       herd.length ? h('div', { class: 'sub', style: 'margin-top:10px' }, 'Funções que passaram a: ' + herd.map(([pid, mid]) => `${papelPorId(pid)?.rotulo} → ${mid}`).join('; ')) : null,
-      h('div', { style: 'margin-top:12px' }, h('div', { class: 'sub', style: 'margin-bottom:4px' }, 'Para trazer de volta (precisa de internet):'), cmd('ollama pull ' + a.modelo)));
-  }));
+      h('div', { class: 'linha', style: 'margin-top:12px;gap:8px;justify-content:flex-start' }, principal,
+        h('button', { class: 'btn mini', title: 'Esconde este cartão (só neste navegador). As notas continuam no histórico.', onclick: () => gravarAposOcultos([...ocultos, chaveApos(a)]) }, 'Tirar da lista')),
+      h('details', { class: 'dica-clean', style: 'margin-top:8px' }, h('summary', {}, 'Comando para o terminal'), cmd('ollama pull ' + a.modelo)));
+  })), reexibir);
 }
 function comparador(m, papeisNota) {
   const instIds = (m.instalados || []).map(x => x.id);
@@ -1561,8 +1590,8 @@ function comparador(m, papeisNota) {
     const va = selA.valor(), vb = selB.valor();
     if (!va || !vb || va === vb) { saida.replaceChildren(h('div', { class: 'aviso-caixa' }, 'Escolha dois modelos ou quantizações diferentes para a batalha.')); return; }
     try {
-      await api('/api/duelo', { a: va, b: vb, papel: p.value, nivel: nv.value, nivel_forcado: true, confirmo_download: true });
-      saida.replaceChildren(h('div', { class: 'info-caixa' }, h('b', {}, `⚔ Batalha iniciada: ${nomeAmigavelModelo(va)} × ${nomeAmigavelModelo(vb)}`), ' — se algum ainda não estiver instalado, o painel baixa automaticamente, mede os dois nos mesmos itens e abre o placar A × B ao terminar.'));
+      const r = await api('/api/duelo', { a: va, b: vb, papel: p.value, nivel: nv.value, nivel_forcado: true, confirmo_download: true });
+      saida.replaceChildren(h('div', { class: 'info-caixa' }, h('b', {}, `⚔ Batalha ${r.na_fila ? 'na fila' : 'iniciada'}: ${nomeAmigavelModelo(va)} × ${nomeAmigavelModelo(vb)}`), ' — se algum ainda não estiver instalado, o painel baixa automaticamente, mede os dois nos mesmos itens e abre o placar A × B ao terminar.'));
       await carregarJobs();
     } catch (e) { saida.replaceChildren(h('div', { class: 'aviso-caixa' }, e.message)); }
   } }, '⚔ Rodar Batalha no Hardware (Baixar & Medir)');

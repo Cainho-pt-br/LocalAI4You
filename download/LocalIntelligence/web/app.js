@@ -53,6 +53,46 @@ async function sincronizarRadar() {
   } catch (e) { toast(e.message, 9000); }
 }
 
+// ---------------------------------------------------------------- fila de tarefas pesadas
+/* O servidor roda uma tarefa pesada por vez (download, benchmark, sonda…) e recusa a segunda. Em vez de erro, o painel guarda o
+   pedido numa fila (neste navegador) e o inicia sozinho quando a atual terminar. A barra de baixo mostra o que está na fila. */
+const ROTAS_PESADAS = { '/api/baixar': c => `Baixar ${c.pull}`, '/api/bench': c => `Medir ${(c.modelos || []).map(nomeCurtoFila).join(', ') || 'modelos'}`,
+  '/api/sonda': c => `Teste de memória de ${(c.modelos || []).map(nomeCurtoFila).join(', ')}`, '/api/atualizar': () => 'Procurar versões corrigidas',
+  '/api/desafio': c => `Testar ${c.candidato}`, '/api/duelo': c => `Duelo ${nomeCurtoFila(c.a)} × ${nomeCurtoFila(c.b)}`,
+  '/api/offline/exportar': () => 'Exportar kit offline', '/api/offline/verificar': c => `Verificar ${c.modelo}` };
+function nomeCurtoFila(id) { return typeof nomeAmigavelModelo === 'function' ? nomeAmigavelModelo(id) : String(id || ''); }
+const chaveFila = () => 'li-fila:' + (LI.alvo || 'local');
+function lerFila() { try { return JSON.parse(localStorage.getItem(chaveFila()) || '[]'); } catch (e) { return []; } }
+function gravarFila(f) { try { localStorage.setItem(chaveFila(), JSON.stringify(f)); } catch (e) { /* sem armazenamento: a fila vale só nesta aba */ } S.filaMem = f; }
+const filaAtual = () => { const f = lerFila(); return f.length || !S.filaMem ? f : S.filaMem; };
+const _apiDireto = api;
+// eslint-disable-next-line no-global-assign
+api = async function (caminho, corpo) {
+  try { return await _apiDireto(caminho, corpo); }
+  catch (e) {
+    if (!(caminho in ROTAS_PESADAS) || corpo === undefined || !/tarefa pesada em andamento/i.test(e.message)) throw e;
+    const f = filaAtual(), igual = x => x.rota === caminho && JSON.stringify(x.corpo) === JSON.stringify(corpo);
+    let pos = f.findIndex(igual) + 1;
+    if (!pos) { f.push({ rota: caminho, corpo, titulo: ROTAS_PESADAS[caminho](corpo), em: Date.now() }); gravarFila(f); pos = f.length; }
+    toast(`⏳ Na fila (${pos}º): ${f[pos - 1].titulo}. Começa sozinho quando a tarefa atual terminar. Deixe o painel aberto.`, 9000);
+    carregarJobs();
+    return { na_fila: pos };
+  }
+};
+async function andarFila(pesadaRodando) {
+  if (pesadaRodando || S.filaIniciando) return;
+  const f = filaAtual();
+  if (!f.length) return;
+  S.filaIniciando = true;
+  const item = f.shift(); gravarFila(f);
+  try { await _apiDireto(item.rota, item.corpo); toast(`▶ Começou: ${item.titulo}.`, 5000); }
+  catch (e) {
+    if (/tarefa pesada em andamento/i.test(e.message)) { f.unshift(item); gravarFila(f); }   // outra tarefa entrou antes: tenta de novo depois
+    else toast(`❌ Não deu para começar “${item.titulo}”: ${e.message}`, 10000);
+  } finally { S.filaIniciando = false; }
+}
+function tirarDaFila(i) { const f = filaAtual(); f.splice(i, 1); gravarFila(f); carregarJobs(); }
+
 // ---------------------------------------------------------------- dados
 async function carregarSaude() {
   try { S.saude = await api('/api/saude'); } catch (e) { S.saude = null; }
@@ -91,8 +131,14 @@ async function carregarJobs() {
     const pct = ext.total ? Math.round(100 * (ext.feitos || 0) / ext.total) : null;
     faixas.unshift(faixa(ext.titulo, ext.msg, pct, ext.eta_s));
   }
+  const pesadaRodando = rodando.some(j => PESADAS.includes(j.tipo)) || S.jobs.some(j => j.estado === 'rodando' && PESADAS.includes(j.tipo)) || !!ext;
+  const fila = filaAtual();
+  fila.forEach((it, i) => faixas.push(h('div', { class: 'tarefa fila' }, h('div', { class: 'tarefa-txt' },
+    h('span', {}, `⏳ Na fila (${i + 1}º): ${it.titulo}. Começa quando a anterior terminar.`),
+    h('button', { class: 'btn mini', onclick: () => tirarDaFila(i) }, 'Tirar da fila')))));
   barra.className = faixas.length ? 'on' : '';
   barra.replaceChildren(...faixas);
+  await andarFila(pesadaRodando);
   for (const j of S.jobs) {
     const antes = S.jobsVistos[j.id];
     S.jobsVistos[j.id] = j.estado;
@@ -101,10 +147,15 @@ async function carregarJobs() {
 }
 async function aoTerminarJob(j) {
   if (j.estado === 'concluido') {
-    if (j.tipo === 'baixar') {
+    if (j.tipo === 'download') {
       toast('✅ Modelo instalado! Pronto para conversar ou testar no seu PC.', 12000, [
         { texto: '💬 Como conversar', onclick: () => { S.guiasSub = 'usar'; irPara('guias'); } },
         { texto: 'Testar agora', onclick: () => irPara('medir') }
+      ]);
+    } else if (j.tipo === 'atualizar' && (j.resultado?.atualizados || []).length) {
+      const ms = j.resultado.atualizados;
+      toast(`↻ ${ms.length} modelo(s) ganharam arquivo novo: ${ms.map(nomeCurtoFila).join(', ')}. A nota antiga era do arquivo anterior e foi para “aposentados”. Meça de novo para ter a nota da versão nova.`, 20000, [
+        { texto: 'Medir de novo', onclick: () => api('/api/bench', { modelos: ms }).then(r => { if (!r.na_fila) toast('Medição iniciada: acompanhe na barra de baixo.'); carregarJobs(); }).catch(e => toast(e.message, 8000)) }
       ]);
     } else {
       const detalhe = j.msg && /Nada novo|Nenhum item|itens medidos/i.test(j.msg) ? j.msg : 'concluído';
@@ -248,7 +299,7 @@ function pAjuda() {
     h('h3', {}, 'Calculadora de hardware'),
     h('p', {}, 'Escolha placa de vídeo (ou Mac, ou só processador), memória e uso: a calculadora mostra, para cada atividade, o modelo mais capaz que cabe, o de melhor equilíbrio e o leve/rápido, além de opções com muito contexto. É a mesma conta do painel, e dá para exportá-la como um arquivo HTML único para qualquer pessoa usar offline.'),
     h('h3', {}, 'Quando sair um modelo novo daqui a 2 meses'),
-    h('ol', {}, h('li', {}, 'A vigia semanal (ou o botão “Varrer de novo” no Radar) detecta lançamentos dos laboratórios que você acompanha e mostra “NOVO” com a data.'),
+    h('ol', {}, h('li', {}, 'A vigia semanal (ou o botão “Atualizar radar”) detecta lançamentos dos laboratórios que você acompanha e mostra “NOVO” com a data.'),
       h('li', {}, 'O painel diz em quais máquinas ele cabe e em qual quantização — e você pode escolher outra no explorador de quantizações.'),
       h('li', {}, 'Clique em “Testar contra o modelo atual”: o mesmo protocolo mede o novato — e a comparação com o modelo atual é imediata, sem refazer nada.'),
       h('li', {}, 'Promova só nas funções em que ele ganhou e aposente quem sobrou sem função. O histórico de trocas fica registrado.')),

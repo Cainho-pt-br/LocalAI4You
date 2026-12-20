@@ -1200,3 +1200,5 @@ nav.abas .grupo { color: color-mix(in srgb, var(--muted) 85%, transparent); }
 #tarefa-barra .tarefa + .tarefa { margin-top: 8px; }
 #tarefa-barra .tarefa.cancelando { opacity: .85; padding: 8px 14px; }
 #tarefa-barra .tarefa.cancelando .barra { display: none; }
+.btn-link { background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; font: inherit; }
+#tarefa-barra .tarefa.fila { opacity: .8; padding: 8px 14px; }

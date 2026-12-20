@@ -93,7 +93,7 @@ async function pMedir() {
 function cartaoPasso(p) {
   const rodar = async () => {
     try {
-      if (p.tipo === 'sonda') { await api('/api/sonda', { modelos: p.modelos, ate_ctx: 1048576 }); toast('Teste de memória (sonda) iniciado: acompanhe na barra de baixo.'); await carregarJobs(); }
+      if (p.tipo === 'sonda') { const r = await api('/api/sonda', { modelos: p.modelos, ate_ctx: 1048576 }); if (!r.na_fila) toast('Teste de memória (sonda) iniciado: acompanhe na barra de baixo.'); await carregarJobs(); }
       else await iniciarBench(p.modelos, p.nivel, p.modo, p.suites);
     } catch (e) { toast(e.message, 8000); }
   };
@@ -144,7 +144,7 @@ function tabelaModelos(pl) {
       h('td', { class: 'num', title: m.lat_estimada ? 'estimado pela média' : 'média medida' }, `${fmtN(m.lat_s, 1)} s`),
       h('td', {}, h('div', { class: 'linha', style: 'flex-wrap:nowrap;justify-content:flex-end;gap:4px' },
         h('button', { class: 'btn mini', onclick: () => iniciarBench([m.id], 'padrao', 'base', undefined, true, !!m.n_itens) }, m.n_itens ? 'Remedir' : 'Medir'),
-        h('button', { class: 'btn mini', title: 'Sondar limite real de memória (VRAM) e contexto na GPU', onclick: async () => { try { await api('/api/sonda', { modelos: [m.id], ate_ctx: 1048576 }); toast('Teste de memória (sonda) iniciado.'); await carregarJobs(); } catch (e) { toast(e.message, 8000); } } }, 'Testar memória'))));
+        h('button', { class: 'btn mini', title: 'Sondar limite real de memória (VRAM) e contexto na GPU', onclick: async () => { try { const r = await api('/api/sonda', { modelos: [m.id], ate_ctx: 1048576 }); if (!r.na_fila) toast('Teste de memória (sonda) iniciado.'); await carregarJobs(); } catch (e) { toast(e.message, 8000); } } }, 'Testar memória'))));
   });
   return h('div', { class: 'tabela-wrap' }, h('table', { class: 'tabela-compacta' }, h('thead', {}, h('tr', {}, ['Modelo', 'Nível medido', 'Última', 'Contexto GPU', 'Thinking', 'tok/s', 'Tempo/item', ''].map((t, i) => h('th', { class: i === 5 || i === 6 ? 'num' : '' }, t)))), h('tbody', {}, linhas)));
 }

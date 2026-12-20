@@ -74,7 +74,8 @@ def r_saude(q):
             "tarefa_pesada": GERENTE.bloqueio(),
             "avisos_internos": ERROS_PARALELO[-3:],
             "pasta_app": str(config.RAIZ), "instancia": _SERVIDOR.get("instancia"), "antigas": _antigas(),
-            "catalogo_hardware": _estado_hardware()}
+            "catalogo_hardware": _estado_hardware(),
+            "recursos": ["varredura_rapida"]}   # o painel (que vem do site) usa isto para saber o que este app já sabe fazer
 
 
 def _estado_hardware() -> dict:
@@ -317,14 +318,20 @@ def _iniciar(tipo, titulo, fn):
 
 def p_varrer(b):
     forcar = bool(b.get("forcar"))
+    # "rapida": baixa o catálogo que o projeto varre todo dia (segundos). Sem ela, ou se o catálogo não vier, faz a completa.
+    rapida = bool(b.get("rapida"))
 
     def tarefa(ctx):
-        snap = scout.varrer(forcar=forcar, ao_progredir=lambda s: ctx.prog({"msg": s}), cancelar=ctx.cancelar)
+        snap = scout.baixar_catalogo(lambda s: ctx.prog({"msg": s})) if rapida else None
+        if snap is None:
+            if rapida:
+                ctx.prog({"msg": "Catálogo do dia indisponível: fazendo a varredura completa (leva de 10 a 30 min)"})
+            snap = scout.varrer(forcar=forcar, ao_progredir=lambda s: ctx.prog({"msg": s}), cancelar=ctx.cancelar)
         _invalidar()
         n = scout.novidades(snap)
         ctx.prog({"msg": f"{snap['total']} candidatos · {len(n['apareceram'])} novos desde a última varredura"})
-        return {"total": snap["total"], "novos": len(n["apareceram"])}
-    return _iniciar("varredura", "Varrendo Ollama e Hugging Face", tarefa)
+        return {"total": snap["total"], "novos": len(n["apareceram"]), "rapida": snap.get("origem_catalogo") == "online"}
+    return _iniciar("varredura", "Atualizando o radar (catálogo do dia)" if rapida else "Varrendo Ollama e Hugging Face (completa)", tarefa)
 
 
 def p_bench(b):
