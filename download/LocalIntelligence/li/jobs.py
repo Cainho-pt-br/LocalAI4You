@@ -15,7 +15,7 @@ from typing import Any, Callable, Dict, List, Optional
 from . import config
 from .util import Progresso, agora_iso, ler_json, parse_iso
 
-PESADAS = {"bench", "sonda", "desafio", "duelo", "atualizar", "download", "exportar", "verificar"}  # duelo e atualizar também baixam/medem: não podem correr junto
+PESADAS = {"bench", "sonda", "desafio", "duelo", "atualizar", "download", "exportar", "verificar", "importar"}  # duelo e atualizar também baixam/medem: não podem correr junto
 _FIM = (None, "concluido", "cancelado", "erro")
 
 

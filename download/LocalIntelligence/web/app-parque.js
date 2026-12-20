@@ -266,8 +266,8 @@ async function pOffline() {
         h('button', { class: 'btn primario', onclick: async () => {
           const ms = checks.map(l => l.firstChild).filter(c => c.checked).map(c => c.value);
           try {
-            await api('/api/offline/exportar', { destino: dest.value, modelos: ms });
-            toast('Exportação iniciada.');
+            const r = await api('/api/offline/exportar', { destino: dest.value, modelos: ms });
+            if (!r.na_fila) toast('Exportação iniciada.');
             await carregarJobs();
           } catch (e) {
             toast(e.message, 9000);
@@ -281,8 +281,8 @@ async function pOffline() {
           h('span', {}, d.integridade?.[x.id]?.ok ? 'arquivos presentes com o tamanho certo' : (d.integridade?.[x.id]?.motivo || ''))),
         h('button', { class: 'btn mini', onclick: async () => {
           try {
-            await api('/api/offline/verificar', { modelo: x.id });
-            toast('Verificação iniciada.');
+            const r = await api('/api/offline/verificar', { modelo: x.id });
+            if (!r.na_fila) toast('Verificação iniciada.');
             await carregarJobs();
           } catch (e) {
             toast(e.message, 8000);

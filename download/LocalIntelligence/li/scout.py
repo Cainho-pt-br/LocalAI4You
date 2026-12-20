@@ -14,7 +14,7 @@ from . import config, fit
 from .fontes import hf, ollama_lib
 import threading
 
-from .util import agora_iso, dias_desde, gravar_json, ler_json, mapa_paralelo as _mapa_paralelo
+from .util import ErroHTTP, agora_iso, dias_desde, gravar_json, http_bytes, ler_json, mapa_paralelo as _mapa_paralelo
 
 _TAG_TAMANHO = re.compile(r"^(e?\d+(?:\.\d+)?[bm](?:-a\d+(?:\.\d+)?b)?)(?:-|$)")   # "e2b"/"e4b" = parâmetros efetivos (Gemma 3n/4)
 DIAS_FAMILIA_RECENTE = 120   # família do Ollama atualizada há até isto: sempre lida, qualquer que seja o número de downloads
@@ -588,12 +588,61 @@ def catalogo_inicial() -> Optional[dict]:
     if not snap or not snap.get("candidatos"):
         return None
     snap["embutido"] = True
+    _recalcular_idades(snap)
+    return snap
+
+
+def _recalcular_idades(snap: dict) -> None:
     dias_novo = config.carregar().get("radar_dias_novo", 45)
     for c in snap["candidatos"]:
         if c.get("lancamento"):
             c["dias"] = round(dias_desde(c["lancamento"]) or 0, 1)
             c["novo"] = c["dias"] <= dias_novo and not c.get("data_aproximada")
+
+
+# ------------------------------------------------------------------ varredura rápida: o catálogo do dia, pronto
+# A varredura completa (centenas de páginas do Ollama e do Hugging Face) leva de 10 a 30 min. O projeto já faz essa mesma
+# varredura todo dia no GitHub e publica o resultado no site: baixar esse arquivo (~200 KB) leva segundos. O encaixe no
+# hardware é calculado aqui, como sempre; só a lista de modelos vem pronta.
+URLS_CATALOGO = ("https://localai4you.com.br/radar.json.gz", "https://localai4you.vercel.app/radar.json.gz",
+                 "https://raw.githubusercontent.com/Cainho-pt-br/LocalAI4You/main/download/LocalIntelligence/data/radar-inicial.json.gz")
+LIMITE_CATALOGO = 40_000_000   # descompactado; o de hoje tem ~2 MB
+
+
+def _ler_catalogo(bruto: bytes) -> dict:
+    import gzip
+    import io
+    import json
+    if bruto[:2] == b"\x1f\x8b":
+        with gzip.GzipFile(fileobj=io.BytesIO(bruto)) as f:
+            bruto = f.read(LIMITE_CATALOGO + 1)
+    if len(bruto) > LIMITE_CATALOGO:
+        raise ValueError("catálogo grande demais")
+    snap = json.loads(bruto.decode("utf-8"))
+    cands = snap.get("candidatos") if isinstance(snap, dict) else None
+    if not isinstance(cands, list) or len(cands) < 20 or not isinstance(snap.get("criado"), str):
+        raise ValueError("catálogo sem candidatos")
+    if not all(isinstance(c, dict) and isinstance(c.get("id"), str) and isinstance(c.get("variantes"), list) for c in cands):
+        raise ValueError("catálogo com formato inesperado")
     return snap
+
+
+def baixar_catalogo(ao_progredir: Optional[Callable[[str], None]] = None) -> Optional[dict]:
+    """Baixa o catálogo do dia e grava como a varredura desta máquina. None se nenhuma fonte respondeu (aí vale a completa)."""
+    avisar = ao_progredir or (lambda s: None)
+    for url in URLS_CATALOGO:
+        avisar("Baixando o catálogo do dia (varredura rápida)…")
+        try:
+            snap = _ler_catalogo(http_bytes(url, timeout=20, tentativas=2))
+        except (ErroHTTP, ValueError, OSError, EOFError):
+            continue   # próxima fonte; se nenhuma responder, quem chamou faz a varredura completa
+        snap.pop("embutido", None)
+        snap["origem_catalogo"] = "online"
+        snap["total"] = len(snap["candidatos"])
+        _recalcular_idades(snap)
+        salvar_snapshot(snap)
+        return snap
+    return None
 
 
 def gravar_catalogo_inicial(snap: dict, destino: Optional[Path] = None) -> Path:

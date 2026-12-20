@@ -29,13 +29,13 @@ jobs:
       - name: Salvar catálogo novo
         id: commit
         run: |
-          if git diff --quiet -- site/dados.js download/LocalIntelligence/data/radar-inicial.json.gz; then
+          if git diff --quiet -- site/dados.js site/radar.json.gz download/LocalIntelligence/data/radar-inicial.json.gz; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/dados.js download/LocalIntelligence/data/radar-inicial.json.gz
+          git add site/dados.js site/radar.json.gz download/LocalIntelligence/data/radar-inicial.json.gz
           git add -A site/placa site/en site/es site/sitemap.xml
           git commit -m "Atualiza catálogo público de modelos"
           # A varredura leva ~10 min; se a main andou nesse tempo (merge de PR), traz as novidades por baixo do commit
