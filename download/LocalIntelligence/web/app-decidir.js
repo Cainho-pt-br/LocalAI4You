@@ -91,7 +91,7 @@ function pDecidir() {
       h('div', { class: 'kpi-top' }, h('span', { class: 'kpi-tag' }, 'Melhor modelo'), campeao?.indice_pratico ? chip(`Índice ${fmtN(campeao.indice_pratico.total, 1)}`, 'ok') : null),
       h('div', { class: 'kpi-main' }, campeao ? nomeAmigavelModelo(campeao.id) : '—'),
       h('div', { class: 'kpi-sub' }, campeao ? `${campeao.medido?.tps_mediana ? fmtN(campeao.medido.tps_mediana, 0) + ' tok/s · ' : ''}${fmtGB(campeao.bytes)} · ${fmtCtx(campeao.sonda?.ctx_max_gpu || campeao.ctx_por_kv?.q8_0?.ctx_max)} GPU` : 'Nenhum modelo medido')),
-    h('div', { class: 'decidir-kpi-card kpi-liberar', onclick: () => {
+    h('div', { class: 'decidir-kpi-card kpi-liberar', id: 'kpi-liberar', onclick: () => {
       const el = document.getElementById('sec-substituir');
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, style: dispAtivos.length ? 'cursor:pointer' : '' },
@@ -103,6 +103,16 @@ function pDecidir() {
       h('div', { class: 'kpi-main' }, topDesaf ? nomeAmigavelModelo(topDesaf.nome) : 'Explorar Radar'),
       h('div', { class: 'kpi-sub' }, topDesaf ? `${topDesaf.encaixe?.variante?.quant || ''} · ${fmtGB(topDesaf.encaixe?.variante?.bytes || 0)} · Testar contra o atual ▸` : 'Ver lançamentos recentes ▸')));
 
+  if (!dispAtivos.length) carregarInventario().then(inv => {   // sem modelo substituível: o espaço a liberar pode estar fora do Ollama
+    const lib = inv && !inv.erro ? (inv.duplicado_bytes || 0) + (inv.sobra_bytes || 0) : 0;
+    const el = document.getElementById('kpi-liberar');
+    if (!lib || !el) return;
+    el.style.cursor = 'pointer';
+    el.onclick = () => { try { localStorage.setItem('li-disco-aberto', '1'); } catch (e) { /* ok */ } irPara('modelos'); };
+    el.replaceChildren(h('div', { class: 'kpi-top' }, h('span', { class: 'kpi-tag' }, 'Espaço no disco'), chip('cópias repetidas', 'warn')),
+      h('div', { class: 'kpi-main' }, `Liberar ${fmtGB(lib)}`),
+      h('div', { class: 'kpi-sub' }, 'Modelos repetidos ou sobras em outros programas ▸'));
+  });
   const acoesVisiveis = (m.acoes || []).filter(a => !(a.tipo === 'limpar' && !dispAtivos.length));
   const temAcoes = !oculto && acoesVisiveis.length > 0;
   const temAlerta = !!(m.alerta && m.alerta.destaques?.length && !alertaOculto(m.alerta));
@@ -141,14 +151,13 @@ function pDecidir() {
     barraAvisos,
     pend.length ? [titulo('Vereditos concluídos aguardando decisão', 'Compare os números medidos antes de promover ou descartar.'), h('div', { class: 'grade g2' }, pend.map(cartaoVeredito))] : null,
     titulo('1. O melhor modelo para cada uso', 'Clique em um uso para ver as notas do modelo atual ou testar um modelo novo contra ele.',
-      h('button', { class: 'btn mini', onclick: () => { irPara('modelos'); setTimeout(() => document.getElementById('sec-arena')?.scrollIntoView({ behavior: 'smooth' }), 80); } }, '⚔ Fazer um duelo (A × B)')),
+      h('button', { class: 'btn mini', onclick: () => { irPara('modelos'); setTimeout(() => { const d = document.getElementById('sec-arena'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth' }); } }, 80); } }, '⚔ Fazer um duelo (A × B)')),
     h('div', { class: 'grade g3' }, m.papeis.map(p => cartaoPapel(p, m))),
     dispAtivos.length ? [
        h('div', { id: 'sec-substituir' }, titulo('2. Sugestões de Aposentadoria e Substituição', 'Modelos que empatam ou perdem em nota para outro já instalado, mas são mais lentos ou ocupam mais VRAM/disco.')),
       h('div', { class: 'grade g2' }, dispAtivos.map(d => cartaoSubstituicao(d, m, papeisNota)))
     ] : null,
-    h('div', { id: 'sec-fronteira' }, titulo('Compare com outras IAs', 'Veja onde a IA do seu PC fica perto das IAs famosas da internet (ChatGPT, Claude, Gemini) e de outras que rodam no PC.')),
-    cartaoFronteira(),
+    secaoRecolhivel('li-fronteira-aberto', 'Compare com outras IAs', 'Onde a IA do seu PC fica perto das IAs famosas da internet (ChatGPT, Claude, Gemini) e de outras que rodam no PC.', cartaoFronteira(), { id: 'sec-fronteira', aberto: false }),
     dispMantidos.length ? h('details', { class: 'dica-clean', style: 'margin-top:14px' },
       h('summary', {}, `✓ Você escolheu manter ${dispMantidos.length} modelo(s) que você quis guardar (${dispMantidos.map(d => nomeAmigavelModelo(d.modelo)).join(', ')})`),
       h('div', { class: 'linha', style: 'justify-content:flex-start;gap:8px;margin-top:8px;flex-wrap:wrap' },
@@ -284,7 +293,7 @@ function cartaoFronteira() {
       }
       if (c.dica_local) corpo.push(h('div', { class: 'info-caixa', style: 'margin-top:10px' },
         h('b', {}, 'As duas estão no seu PC? '), 'O duelo daqui é a comparação mais justa entre elas: mesmas perguntas, rodando do jeito que rodam no seu computador. ',
-        h('button', { class: 'btn mini', onclick: () => { irPara('modelos'); setTimeout(() => document.getElementById('sec-arena')?.scrollIntoView({ behavior: 'smooth' }), 80); } }, '⚔ Fazer um duelo')));
+        h('button', { class: 'btn mini', onclick: () => { irPara('modelos'); setTimeout(() => { const d = document.getElementById('sec-arena'); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth' }); } }, 80); } }, '⚔ Fazer um duelo')));
     }
     const regua = (r.regua || []).slice().sort((x, y) => y.eci - x.eci);
     const detalhes = regua.length ? h('details', { class: 'dica-clean', style: 'margin-top:12px' },
@@ -1317,30 +1326,12 @@ async function pModelos() {
   const maiorTps = (m.instalados || []).reduce((max, x) => Math.max(max, x.medido?.tps_mediana || 0), 0);
   const listaAposentados = (m.aposentados || []).filter(a => !aposOcultos().includes(chaveApos(a)));
 
-  const heroStats = h('div', { class: 'meus-stats-grid' },
-    h('div', { class: 'meus-stat-card' },
-      h('small', {}, 'Modelos instalados'),
-      h('b', {}, `${m.instalados.length} instalados`)),
-    h('div', { class: 'meus-stat-card' },
-      h('small', {}, 'Espaço Ocupado'),
-      h('b', {}, fmtGB(totalDisco))),
-    h('div', { class: 'meus-stat-card' },
-      h('small', {}, 'Velocidade Máxima'),
-      h('b', {}, maiorTps ? `${fmtN(maiorTps, 0)} tok/s` : '—')),
-    h('div', { class: 'meus-stat-card' },
-      h('small', {}, 'Média geral dos seus modelos'),
-      h('b', {}, mediaEsquadra ? `${fmtN(mediaEsquadra, 1)} pts` : '—')),
-    h('div', {
-      class: 'meus-stat-card',
-      style: 'cursor:pointer',
-      title: 'Clique para ver o histórico e notas dos modelos que já foram testados e apagados',
-      onclick: () => {
-        const d = document.querySelector('#p-modelos details:last-of-type');
-        if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      }
-    },
-      h('small', {}, 'Histórico & Aposentados'),
-      h('b', { style: 'color:var(--muted)' }, `${listaAposentados.length} modelos ▾`)));
+  // uma linha de números no lugar de cinco cartões: o detalhe está nas seções logo abaixo
+  const resumoTopo = h('p', { class: 'resumo-linha' },
+    h('b', {}, `${m.instalados.length} modelo(s) no Ollama`), ` · ${fmtGB(totalDisco)} no disco`,
+    maiorTps ? ` · mais rápido: ${fmtN(maiorTps, 0)} tok/s` : '',
+    mediaEsquadra ? ` · média das notas: ${fmtN(mediaEsquadra, 1)}` : '',
+    h('span', { id: 'resumo-disco' }));
 
   /* Modelos instalados e Mapa de Equilíbrio são a mesma lista vista de dois jeitos: um seletor troca entre
      as notas (tabela) e a memória/contexto (sonda), sem repetir os modelos em duas seções. */
@@ -1402,15 +1393,97 @@ async function pModelos() {
     h('div', { class: 'pagina-topo' },
       h('div', { class: 'eyebrow-tech' }, 'LOCAL AI 4 YOU · PLACAR E DUELOS'),
       h('h1', {}, 'Meus modelos'),
-      h('p', { class: 'sub' }, 'Placar dos modelos instalados (notas ou memória e contexto) e duelo entre dois modelos (A × B).')),
-    heroStats,
+      h('p', { class: 'sub' }, 'Tudo o que está baixado no seu PC, num lugar só: as notas de cada modelo, o que está repetido ou esquecido em outros programas e o duelo entre dois.')),
+    resumoTopo,
     blocoInstalados,
-    h('div', { id: 'sec-arena', class: 'secao-separada' }, titulo('Duelo: compare dois modelos (A × B)', 'Compare dois modelos escolhidos lado a lado — sem misturar com os modelos de outros usos.')),
-    comparador(m, papeisNota),
+    blocoDisco(),
+    secaoRecolhivel('li-duelo-aberto', 'Duelo: compare dois modelos (A × B)', 'Os dois rodam os mesmos testes, aqui, e o placar diz quem ganha ou se empatam.', comparador(m, papeisNota), { id: 'sec-arena', aberto: false }),
     blocoAposentados,
     h('div', { id: 'hist-v1' }));
   carregarHistoricoV1();
 }
+/* Seção que abre e fecha e lembra o estado (neste navegador). */
+function secaoRecolhivel(chave, tituloTxt, subTxt, conteudo, { id, aberto = true, extra } = {}) {
+  let ab = aberto;
+  try { const v = localStorage.getItem(chave); if (v === '1') ab = true; else if (v === '0') ab = false; } catch (e) { /* ok */ }
+  return h('details', { class: 'painel-colapsavel', id, open: ab, ontoggle: e => { try { localStorage.setItem(chave, e.target.open ? '1' : '0'); } catch (x) { } } },
+    h('summary', {}, h('div', { class: 'linha', style: 'gap:10px' }, h('h2', {}, tituloTxt), extra || null), h('span', { class: 'colapsavel-dica' }, 'Clique para recolher/expandir')),
+    h('div', { class: 'painel-conteudo' }, subTxt ? h('p', { class: 'sub', style: 'margin:4px 0 14px' }, subTxt) : null, conteudo));
+}
+
+// ---------------------------------------------------------------- modelos espalhados pelo PC (LM Studio, cache do HF, Downloads…)
+const temInventario = () => (S.saude?.recursos || []).includes('inventario');
+async function carregarInventario(forcar) {
+  if (!temInventario()) return null;
+  if (!forcar && S.inv && Date.now() - S.invT < 60000) return S.inv;
+  try { S.inv = await api('/api/inventario' + (forcar ? '?forcar=1' : '')); S.invT = Date.now(); } catch (e) { S.inv = { erro: e.message }; }
+  return S.inv;
+}
+function blocoDisco() {
+  if (!temInventario()) return null;
+  const caixa = h('div', {}, h('div', { class: 'sub' }, 'Procurando modelos no LM Studio, no cache do Hugging Face, no GPT4All e em Downloads…'));
+  const extra = h('span');
+  const sec = secaoRecolhivel('li-disco-aberto', 'Modelos no seu PC (todos os programas)', null, caixa, { aberto: false, extra });
+  carregarInventario().then(inv => desenharInventario(inv, caixa, extra, sec));
+  return sec;
+}
+function desenharInventario(inv, caixa, extra, sec) {
+  if (!inv || inv.erro) { caixa.replaceChildren(h('div', { class: 'aviso-caixa' }, 'Não consegui olhar as pastas: ' + (inv?.erro || 'sem resposta'))); return; }
+  const its = inv.itens || [];
+  const liberavel = inv.duplicado_bytes + inv.sobra_bytes;
+  const resumo = $('#resumo-disco');
+  if (resumo && (inv.fora_bytes || liberavel)) resumo.replaceChildren(' · ', h('a', { href: '#', onclick: ev => { ev.preventDefault(); sec.open = true; sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+    liberavel ? `${fmtGB(liberavel)} repetidos ou sobrando` : `${fmtGB(inv.fora_bytes)} em outros programas`));
+  extra.replaceChildren(liberavel ? chip(`${fmtGB(liberavel)} dá para liberar`, 'warn') : its.length ? chip(`${its.length} fora do Ollama`, 'neutro') : chip('tudo no Ollama', 'ok'));
+  if (liberavel && !sec.dataset.auto) { sec.dataset.auto = '1'; try { if (localStorage.getItem('li-disco-aberto') === null) sec.open = true; } catch (e) { /* ok */ } }
+  const card = (rot, val, cls, dica) => h('div', { class: 'disco-card ' + (cls || ''), title: dica || '' }, h('small', {}, rot), h('b', {}, val));
+  const cards = h('div', { class: 'disco-cards' },
+    card('No Ollama (o app usa estes)', `${inv.ollama.modelos} · ${fmtGB(inv.ollama.bytes)}`, 'ok', inv.ollama.pasta),
+    card('Cópias repetidas', fmtGB(inv.duplicado_bytes), inv.duplicado_bytes ? 'warn' : '', 'O mesmo arquivo de um modelo que já está no Ollama, guardado de novo por outro programa.'),
+    card('Só em outros programas', fmtGB(inv.fora_bytes), '', 'Modelos que o app não enxerga. Dá para trazer para o Ollama sem baixar de novo.'),
+    card('Sobras', fmtGB(inv.sobra_bytes), inv.sobra_bytes ? 'warn' : '', 'Pedaços de downloads interrompidos ou uma pasta antiga do Ollama.'));
+  const motivoNao = it => it.formato === 'safetensors' ? 'formato de treino (safetensors): não roda no Ollama direto'
+    : it.dividido ? 'arquivo dividido em partes: baixe pelo Radar para usar no Ollama'
+      : it.visao ? 'modelo com visão (arquivo mmproj ao lado): baixe pelo Radar para a visão funcionar' : '';
+  const situ = it => it.situacao === 'sobra' ? chip('sobra', 'warn')
+    : it.situacao === 'duplicado' ? chip(`repetido: já está no Ollama como ${it.no_ollama}`, 'warn')
+      : chip('só aqui', 'neutro');
+  const linhas = its.map(it => h('div', { class: 'disco-item' },
+    h('div', { class: 'quebra' }, h('b', {}, it.nome), ' ', it.quant ? chip(it.quant, 'neutro') : null, ' ', situ(it),
+      h('div', { class: 'sub', title: it.caminho }, `${it.onde} · ${fmtGB(it.bytes)} · `, h('code', { class: 'caminho' }, it.caminho)),
+      !it.importavel && it.situacao === 'fora' && motivoNao(it) ? h('div', { class: 'sub' }, motivoNao(it)) : null),
+    h('div', { class: 'linha', style: 'gap:6px;flex-wrap:nowrap' },
+      it.importavel ? h('button', { class: 'btn mini primario', title: 'Copia o arquivo para o Ollama (sem baixar da internet). Depois dá para apagar a cópia daqui.', onclick: () => importarInventario(it) }, '→ Trazer para o Ollama') : null,
+      h('button', { class: 'btn mini' + (it.situacao === 'fora' ? '' : ' perigo'), onclick: () => apagarInventario(it) },
+        it.situacao === 'sobra' ? `Limpar (${fmtGB(it.bytes)})` : it.situacao === 'duplicado' ? `Apagar cópia (${fmtGB(it.bytes)})` : 'Apagar'))));
+  caixa.replaceChildren(
+    h('p', { class: 'sub', style: 'margin:4px 0 12px' }, 'O app usa só o Ollama. Aqui aparece o que outros programas guardaram no seu PC, para você juntar tudo num lugar e liberar espaço. Nada é apagado sem você confirmar.'),
+    cards,
+    its.length ? h('div', { class: 'disco-lista' }, linhas) : h('div', { class: 'vazio' }, 'Nenhum modelo fora do Ollama nas pastas conhecidas. 👍'),
+    h('div', { class: 'linha', style: 'margin-top:10px;justify-content:space-between' },
+      h('details', { class: 'dica-clean' }, h('summary', {}, 'Pastas procuradas'), h('ul', {}, (inv.pastas || []).map(p => h('li', {}, `${p.onde}: `, h('code', {}, p.pasta))),
+        h('li', {}, 'Ollama: ', h('code', {}, inv.ollama.pasta)))),
+      h('button', { class: 'btn mini', onclick: async () => { await carregarInventario(true); desenhar(); } }, '↻ Procurar de novo')));
+}
+async function apagarInventario(it) {
+  const aviso = it.situacao === 'sobra' ? `Limpar ${fmtGB(it.bytes)} de sobras do Ollama? Nenhum modelo instalado usa esses arquivos.`
+    : it.situacao === 'duplicado' ? `Apagar a cópia de ${it.nome} em ${it.onde} (${fmtGB(it.bytes)})?\n\nO modelo continua no Ollama como ${it.no_ollama}. Se você ainda usa o ${it.onde}, ele deixa de ter este modelo.`
+      : `Apagar ${it.nome} de ${it.onde} (${fmtGB(it.bytes)})?\n\nVai de vez, não para a lixeira. Para ter de novo, só baixando.`;
+  if (!confirm(aviso)) return;
+  try {
+    const r = await api('/api/inventario/apagar', { id: it.id, confirmo: true });
+    toast(`🧹 Liberados ${fmtGB(r.liberado || it.bytes)}.`, 7000);
+    await carregarInventario(true); desenhar();
+  } catch (e) { toast(e.message, 9000); }
+}
+async function importarInventario(it) {
+  try {
+    const r = await api('/api/inventario/importar', { id: it.id });
+    if (!r.na_fila) toast(`→ Copiando ${it.nome} para o Ollama (${fmtGB(it.bytes)}, sem internet): acompanhe na barra de baixo.`, 8000);
+    await carregarJobs();
+  } catch (e) { toast(e.message, 9000); }
+}
+
 const chaveApos = a => a.modelo + '@' + (a.digest || '');
 function aposOcultos() { try { return JSON.parse(localStorage.getItem('li-apos-ocultos') || '[]'); } catch (e) { return []; } }
 function gravarAposOcultos(l) { try { localStorage.setItem('li-apos-ocultos', JSON.stringify(l)); } catch (e) { /* ok */ } desenhar(); }

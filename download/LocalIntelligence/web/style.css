@@ -1202,3 +1202,15 @@ nav.abas .grupo { color: color-mix(in srgb, var(--muted) 85%, transparent); }
 #tarefa-barra .tarefa.cancelando .barra { display: none; }
 .btn-link { background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; font: inherit; }
 #tarefa-barra .tarefa.fila { opacity: .8; padding: 8px 14px; }
+.resumo-linha { margin: -4px 0 18px; color: var(--muted); }
+.resumo-linha b { color: var(--text); }
+.disco-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.disco-card { border: 1px solid var(--line); border-radius: var(--radius-sm, 10px); padding: 10px 12px; background: var(--surface); }
+.disco-card small { display: block; color: var(--muted); font-size: .78rem; }
+.disco-card b { font-size: 1.05rem; }
+.disco-card.warn { border-color: var(--warn); background: var(--warn-soft); }
+.disco-card.ok b { color: var(--ok); }
+.disco-lista { display: flex; flex-direction: column; gap: 8px; }
+.disco-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.disco-item code.caminho { font-size: .74rem; word-break: break-all; }
+@media (max-width: 700px) { .disco-item { flex-direction: column; align-items: flex-start; } }

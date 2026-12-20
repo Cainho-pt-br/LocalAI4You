@@ -59,7 +59,7 @@ async function sincronizarRadar() {
 const ROTAS_PESADAS = { '/api/baixar': c => `Baixar ${c.pull}`, '/api/bench': c => `Medir ${(c.modelos || []).map(nomeCurtoFila).join(', ') || 'modelos'}`,
   '/api/sonda': c => `Teste de memória de ${(c.modelos || []).map(nomeCurtoFila).join(', ')}`, '/api/atualizar': () => 'Procurar versões corrigidas',
   '/api/desafio': c => `Testar ${c.candidato}`, '/api/duelo': c => `Duelo ${nomeCurtoFila(c.a)} × ${nomeCurtoFila(c.b)}`,
-  '/api/offline/exportar': () => 'Exportar kit offline', '/api/offline/verificar': c => `Verificar ${c.modelo}` };
+  '/api/offline/exportar': () => 'Exportar kit offline', '/api/inventario/importar': () => 'Trazer modelo para o Ollama', '/api/offline/verificar': c => `Verificar ${c.modelo}` };
 function nomeCurtoFila(id) { return typeof nomeAmigavelModelo === 'function' ? nomeAmigavelModelo(id) : String(id || ''); }
 const chaveFila = () => 'li-fila:' + (LI.alvo || 'local');
 function lerFila() { try { return JSON.parse(localStorage.getItem(chaveFila()) || '[]'); } catch (e) { return []; } }
@@ -106,7 +106,7 @@ async function carregarJobs() {
   let ext = null;
   try { const d = await api('/api/jobs'); S.jobs = d.jobs; ext = d.externa; } catch (e) { return; }
   // todas as tarefas rodando, a pesada (benchmark, download…) em cima: a varredura não pode esconder o progresso do benchmark
-  const PESADAS = ['bench', 'sonda', 'desafio', 'duelo', 'atualizar', 'baixar', 'download', 'exportar', 'verificar'];
+  const PESADAS = ['bench', 'sonda', 'desafio', 'duelo', 'atualizar', 'baixar', 'download', 'exportar', 'verificar', 'importar'];
   S.jobsOcultos = S.jobsOcultos || new Set();
   S.jobsCancelados = S.jobsCancelados || new Set();
   const rodando = S.jobs.filter(j => j.estado === 'rodando' && !S.jobsOcultos.has(j.id))
@@ -152,6 +152,12 @@ async function aoTerminarJob(j) {
         { texto: '💬 Como conversar', onclick: () => { S.guiasSub = 'usar'; irPara('guias'); } },
         { texto: 'Testar agora', onclick: () => irPara('medir') }
       ]);
+    } else if (j.tipo === 'importar' && j.resultado?.modelo) {
+      const idInv = j.resultado.id_inventario;
+      toast(`✅ Agora é ${j.resultado.modelo} no Ollama. A cópia original continua onde estava: apague para liberar o espaço repetido.`, 20000, [
+        { texto: 'Apagar a cópia original', onclick: async () => { const inv = await carregarInventario(true); const it = (inv?.itens || []).find(x => x.id === idInv); if (it) apagarInventario(it); else toast('A cópia original não está mais lá.'); } },
+        { texto: 'Medir agora', onclick: () => iniciarBench([j.resultado.modelo]) }
+      ]);
     } else if (j.tipo === 'atualizar' && (j.resultado?.atualizados || []).length) {
       const ms = j.resultado.atualizados;
       toast(`↻ ${ms.length} modelo(s) ganharam arquivo novo: ${ms.map(nomeCurtoFila).join(', ')}. A nota antiga era do arquivo anterior e foi para “aposentados”. Meça de novo para ter a nota da versão nova.`, 20000, [
@@ -173,6 +179,7 @@ async function aoTerminarJob(j) {
   else if (j.estado !== 'concluido') toast(`${j.titulo}: ${j.estado}`);
   await carregarMesa(); await carregarSaude();
   S.calcT = 0;  // catálogo da calculadora muda com varredura e medição
+  S.inv = null; // download, importação e remoção mudam o que está no disco
   if (j.tipo === 'varredura') S.radarInfo = null;
   if ((j.tipo === 'desafio' || j.tipo === 'duelo') && j.estado === 'concluido' && j.resultado?.veredito) {
     const v = (S.mesa?.vereditos || []).find(x => x.id === j.resultado.veredito);

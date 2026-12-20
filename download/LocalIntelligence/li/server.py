@@ -19,7 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable, Dict, Optional
 from urllib.parse import parse_qs, urlparse
 
-from . import PROTOCOLO, __version__, aposentados, calc, config, decide, desafio, lab, offline, papeis, parque, quants, remoto, report, resultados, scout
+from . import PROTOCOLO, __version__, aposentados, calc, config, decide, desafio, inventario, lab, offline, papeis, parque, quants, remoto, report, resultados, scout
 from .bench import amostras, custo, runner, sonda, stats
 from .jobs import Gerente
 from .ollama import ErroOllama, Ollama, instalado as ollama_instalado, pasta_modelos
@@ -75,7 +75,7 @@ def r_saude(q):
             "avisos_internos": ERROS_PARALELO[-3:],
             "pasta_app": str(config.RAIZ), "instancia": _SERVIDOR.get("instancia"), "antigas": _antigas(),
             "catalogo_hardware": _estado_hardware(),
-            "recursos": ["varredura_rapida"]}   # o painel (que vem do site) usa isto para saber o que este app já sabe fazer
+            "recursos": ["varredura_rapida", "inventario"]}   # o painel (que vem do site) usa isto para saber o que este app já sabe fazer
 
 
 def _estado_hardware() -> dict:
@@ -255,6 +255,21 @@ def r_aposentados(q):
     return {"aposentados": aposentados.listar(decide._instalados(_oll()))}
 
 
+def _modelos_ollama() -> list:
+    """Só id e tamanho (sem /api/show por modelo): basta para cruzar com os arquivos de outros programas."""
+    o = _oll()
+    try:
+        if not o.no_ar():
+            return []
+        return [{"id": m.get("name") or m.get("model"), "bytes": int(m.get("size", 0))} for m in o.tags()]
+    except ErroOllama:
+        return []
+
+
+def r_inventario(q):
+    return inventario.listar(_modelos_ollama(), forcar=q.get("forcar", [""])[0] == "1")
+
+
 def r_lab_plano(q):
     o = _oll()
     mesa = r_mesa(q) if o.no_ar() else None
@@ -293,7 +308,7 @@ def r_historico(q):
 GET_ROTAS = {"/api/historico": r_historico, "/api/saude": r_saude, "/api/mesa": r_mesa, "/api/radar": r_radar, "/api/radar/info": r_radar_info, "/api/parque": r_parque,
              "/api/jobs": r_jobs, "/api/comparar": r_comparar, "/api/offline": r_offline, "/api/relatorio": r_relatorio,
              "/api/config": r_config, "/api/plano": r_plano, "/api/amostras": r_amostras, "/api/quants": r_quants,
-             "/api/calc/dados": r_calc_dados, "/api/aposentados": r_aposentados, "/api/lab/plano": r_lab_plano, "/api/publico": r_publico}
+             "/api/calc/dados": r_calc_dados, "/api/inventario": r_inventario, "/api/aposentados": r_aposentados, "/api/lab/plano": r_lab_plano, "/api/publico": r_publico}
 
 
 # ------------------------------------------------------------------ rotas POST
@@ -549,6 +564,42 @@ def p_remover(b):
     return r
 
 
+def _item_inventario(b) -> dict:
+    try:
+        return inventario.achar(str(b.get("id") or ""), _modelos_ollama())
+    except KeyError as e:
+        raise Erro(str(e.args[0]), 404)
+
+
+def p_inventario_apagar(b):
+    if not b.get("confirmo"):
+        raise Erro("Apagar remove o arquivo do disco de vez: confirme.")
+    it = _item_inventario(b)
+    if it["situacao"] == "sobra" and GERENTE.bloqueio():
+        raise Erro("Espere a tarefa pesada terminar: um download em andamento usa esses arquivos.", 409)
+    try:
+        livres = inventario.apagar(it)
+    except (PermissionError, OSError) as e:
+        raise Erro(f"Não consegui apagar: {e}", 400)
+    inventario.esquecer_cache()
+    _invalidar()
+    return {"ok": True, "liberado": livres}
+
+
+def p_inventario_importar(b):
+    it = _item_inventario(b)
+    if not it.get("importavel"):
+        raise Erro("Esse arquivo não pode ser trazido para o Ollama (já está lá, é dividido em partes, tem visão ou não é .gguf).")
+    _exige_ollama()
+
+    def tarefa(ctx):
+        nome = inventario.importar(it, lambda s: ctx.prog({"msg": s}), ctx.cancelar)
+        _invalidar()
+        ctx.prog({"msg": f"Pronto: agora é {nome} no Ollama", "pct": 100.0})
+        return {"modelo": nome, "id_inventario": it["id"]}
+    return _iniciar("importar", f"Trazendo {it['nome']} para o Ollama", tarefa)
+
+
 def p_exportar(b):
     destino = (b.get("destino") or config.carregar().get("backup_modelos_dir") or "").strip()
     if not destino:
@@ -657,7 +708,7 @@ def p_ollama_iniciar(corpo):
 POST_ROTAS = {"/api/encerrar": p_encerrar, "/api/instalacao-antiga/remover": p_remover_antiga, "/api/ollama/iniciar": p_ollama_iniciar, "/api/aposentar": p_remover, "/api/radar/varrer": p_varrer, "/api/bench": p_bench, "/api/sonda": p_sonda,
               "/api/desafio": p_desafio, "/api/duelo": p_duelo, "/api/fixar-ctx": p_fixar_ctx,
               "/api/baixar": p_baixar, "/api/atualizar": p_atualizar, "/api/promover": p_promover, "/api/veredito": p_veredito, "/api/remover": p_remover,
-              "/api/offline/exportar": p_exportar, "/api/offline/verificar": p_verificar, "/api/cancelar": p_cancelar,
+              "/api/offline/exportar": p_exportar, "/api/inventario/apagar": p_inventario_apagar, "/api/inventario/importar": p_inventario_importar, "/api/offline/verificar": p_verificar, "/api/cancelar": p_cancelar,
               "/api/config": p_config, "/api/relatorio/gerar": p_relatorio, "/api/radar/importar": p_radar_importar,
               "/api/maquinas/registrar": p_maq_registrar, "/api/maquinas/remover": p_maq_remover, "/api/maquinas/sincronizar-radar": p_maq_sincronizar}
 
