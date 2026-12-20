@@ -50,8 +50,8 @@
       <b class="pg-comece-tit">Empieza en 2 pasos</b>
       <ol>
         <li>Instala <a href="https://ollama.com/download" target="_blank" rel="noopener" data-ev="ollama">Ollama</a> (gratis, para Windows, Mac y Linux).</li>
-        <li>Abre la terminal, pega el comando de abajo y conversa con <b>muse-glimmer 30B</b>:
-          <div class="cmd"><code>ollama run muse-glimmer:30b</code><button class="btn mini primario" type="button" data-copiar="ollama run muse-glimmer:30b" data-inicial="1">Copiar</button></div></li>
+        <li>Abre la terminal, pega el comando de abajo y conversa con <b>muse-glimmer-1.5 30B</b>:
+          <div class="cmd"><code>ollama run muse-glimmer-1.5:30b</code><button class="btn mini primario" type="button" data-copiar="ollama run muse-glimmer-1.5:30b" data-inicial="1">Copiar</button></div></li>
       </ol>
       <p class="pg-comece-app">¿Prefieres sin terminal? La <a href="https://apps.microsoft.com/detail/9MWFSJPFFMJW" target="_blank" rel="noopener" data-ev="app-store">app Local AI 4 You</a> mide e instala los modelos por ti (Windows).</p>
     </div>
@@ -76,14 +76,23 @@
     <li class="pg-item pg-top">
       <span class="pg-pos">2</span>
       <div class="pg-info">
+        <h3>muse-glimmer-1.5 30B <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
+        <p class="pg-meta"><b>Q4_K_S</b> · 19,0 GB · ~17–27 tok/s · cabe con holgura</p>
+        <p class="pg-usos">Bueno para: conversación, código, agentes, extraer datos y json, razonamiento, imágenes y documentos.</p>
+        <div class="cmd"><code>ollama run muse-glimmer-1.5:30b</code><button class="btn mini" type="button" data-copiar="ollama run muse-glimmer-1.5:30b">Copiar</button></div>
+      </div>
+    </li>
+    <li class="pg-item pg-top">
+      <span class="pg-pos">3</span>
+      <div class="pg-info">
         <h3>muse-glimmer 30B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 18,0 GB · ~18–28 tok/s · cabe con holgura</p>
         <p class="pg-usos">Bueno para: conversación, código, agentes, extraer datos y json, razonamiento, imágenes y documentos.</p>
         <div class="cmd"><code>ollama run muse-glimmer:30b</code><button class="btn mini" type="button" data-copiar="ollama run muse-glimmer:30b">Copiar</button></div>
       </div>
     </li>
-    <li class="pg-item pg-top">
-      <span class="pg-pos">3</span>
+    <li class="pg-item">
+      <span class="pg-pos">4</span>
       <div class="pg-info">
         <h3>granite4.2 30B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 18,0 GB · ~18–28 tok/s · cabe con holgura</p>
@@ -92,7 +101,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">4</span>
+      <span class="pg-pos">5</span>
       <div class="pg-info">
         <h3>qwen3.8 27B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 19,0 GB · ~17–27 tok/s · cabe con holgura</p>
@@ -101,7 +110,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">5</span>
+      <span class="pg-pos">6</span>
       <div class="pg-info">
         <h3>qwen3.6 27B</h3>
         <p class="pg-meta"><b>Q4_K_M</b> · 19,0 GB · ~17–27 tok/s · cabe con holgura</p>
@@ -110,7 +119,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">6</span>
+      <span class="pg-pos">7</span>
       <div class="pg-info">
         <h3>inkling-2-mini 26B-A5B <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
         <p class="pg-meta"><b>IQ4_NL</b> · 19,0 GB · ~47–75 tok/s · cabe con holgura</p>
@@ -119,7 +128,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">7</span>
+      <span class="pg-pos">8</span>
       <div class="pg-info">
         <h3>North-Mini-Code-1.0</h3>
         <p class="pg-meta"><b>UD-Q4_K_XL</b> · 19,3 GB · ~50–80 tok/s · cabe con holgura</p>
@@ -128,7 +137,7 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">8</span>
+      <span class="pg-pos">9</span>
       <div class="pg-info">
         <h3>MiniCPM-V-4.7-35B-A3B</h3>
         <p class="pg-meta"><b>Q4_K_S</b> · 19,9 GB · ~82–132 tok/s · cabe con holgura</p>
@@ -137,21 +146,12 @@
       </div>
     </li>
     <li class="pg-item">
-      <span class="pg-pos">9</span>
-      <div class="pg-info">
-        <h3>diffusiongemma-26B-A4B-it</h3>
-        <p class="pg-meta"><b>Q5_K_M</b> · 19,1 GB · ~55–88 tok/s · cabe con holgura</p>
-        <p class="pg-usos">Bueno para: conversación, extraer datos y json, documentos largos.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/diffusiongemma-26B-A4B-it-GGUF:Q5_K_M</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/diffusiongemma-26B-A4B-it-GGUF:Q5_K_M">Copiar</button></div>
-      </div>
-    </li>
-    <li class="pg-item">
       <span class="pg-pos">10</span>
       <div class="pg-info">
-        <h3>qwen3.6 35B-A3B</h3>
-        <p class="pg-meta"><b>UD-IQ4_NL</b> · 18,5 GB · ~89–142 tok/s · cabe con holgura</p>
-        <p class="pg-usos">Bueno para: conversación, código, agentes, extraer datos y json, razonamiento, imágenes y documentos, documentos largos.</p>
-        <div class="cmd"><code>ollama run hf.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ4_NL</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-IQ4_NL">Copiar</button></div>
+        <h3>Nemotron-Labs-Cascade-3-30B-A3B <span class="pg-novo" title="Lanzado en el último mes">Nuevo</span></h3>
+        <p class="pg-meta"><b>Q3_K_L</b> · 20,7 GB · ~73–117 tok/s · cabe con holgura</p>
+        <p class="pg-usos">Bueno para: conversación, extraer datos y json.</p>
+        <div class="cmd"><code>ollama run hf.co/mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF:Q3_K_L</code><button class="btn mini" type="button" data-copiar="ollama run hf.co/mradermacher/Nemotron-Labs-Cascade-3-30B-A3B-GGUF:Q3_K_L">Copiar</button></div>
       </div>
     </li>
     </ol>
