@@ -8,72 +8,72 @@
 <link rel="icon" href="web/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
   try { const t = localStorage.getItem('li-tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <style>
 :root {
-  --bg: #f4f6f8;
+  --bg: #f3f7ef;
   --bg-elev: #ffffff;
-  --bg-soft: #eef2f5;
-  --ink: #0f172a;
-  --muted: #526072;
-  --line: #dfe5ec;
-  --line-strong: #cbd5e1;
-  --acc: #0f766e;
-  --acc-soft: rgba(15, 118, 110, 0.10);
-  --acc-2: #0284c7;
-  --acc-2-soft: rgba(2, 132, 199, 0.10);
+  --bg-soft: #e7efe1;
+  --ink: #0c110f;
+  --muted: #4b5d52;
+  --line: #d4dfd0;
+  --line-strong: #bacbb3;
+  --acc: #3f6212;
+  --acc-soft: rgba(184, 243, 74, 0.24);
+  --acc-2: #b45309;
+  --acc-2-soft: rgba(255, 176, 32, 0.16);
   --amber: #b45309;
-  --amber-soft: rgba(180, 83, 9, 0.11);
-  --up: #15803d;
-  --up-soft: rgba(21, 128, 61, 0.11);
-  --down: #b91c1c;
-  --down-soft: rgba(185, 28, 28, 0.10);
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
-  --radius: 14px;
+  --amber-soft: rgba(255, 176, 32, 0.16);
+  --up: #3f6212;
+  --up-soft: rgba(184, 243, 74, 0.26);
+  --down: #be123c;
+  --down-soft: rgba(190, 18, 60, 0.10);
+  --shadow: 0 1px 2px rgba(12, 17, 15, 0.05), 0 8px 24px -16px rgba(12, 17, 15, 0.12);
+  --radius: 6px;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+  --sans: 'Space Grotesk', system-ui, -apple-system, Segoe UI, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0b0f14;
-    --bg-elev: #121821;
-    --bg-soft: #18212d;
-    --ink: #ecf1f7;
-    --muted: #8b9bb0;
-    --line: #212c3b;
-    --line-strong: #2e3d52;
-    --acc: #2dd4bf;
-    --acc-soft: rgba(45, 212, 191, 0.13);
-    --acc-2: #38bdf8;
-    --acc-2-soft: rgba(56, 189, 248, 0.13);
-    --amber: #fbbf24;
-    --amber-soft: rgba(251, 191, 36, 0.13);
-    --up: #4ade80;
-    --up-soft: rgba(74, 222, 128, 0.12);
+    --bg: #0c110f;
+    --bg-elev: #1a231d;
+    --bg-soft: #222e26;
+    --ink: #eef5ec;
+    --muted: #8fa096;
+    --line: rgba(184, 243, 74, 0.14);
+    --line-strong: rgba(184, 243, 74, 0.28);
+    --acc: #b8f34a;
+    --acc-soft: rgba(184, 243, 74, 0.14);
+    --acc-2: #ffb020;
+    --acc-2-soft: rgba(255, 176, 32, 0.15);
+    --amber: #ffb020;
+    --amber-soft: rgba(255, 176, 32, 0.15);
+    --up: #b8f34a;
+    --up-soft: rgba(184, 243, 74, 0.14);
     --down: #f87171;
     --down-soft: rgba(248, 113, 113, 0.12);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -18px rgba(0, 0, 0, 0.6);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0b0f14;
-  --bg-elev: #121821;
-  --bg-soft: #18212d;
-  --ink: #ecf1f7;
-  --muted: #8b9bb0;
-  --line: #212c3b;
-  --line-strong: #2e3d52;
-  --acc: #2dd4bf;
-  --acc-soft: rgba(45, 212, 191, 0.13);
-  --acc-2: #38bdf8;
-  --acc-2-soft: rgba(56, 189, 248, 0.13);
-  --amber: #fbbf24;
-  --amber-soft: rgba(251, 191, 36, 0.13);
-  --up: #4ade80;
-  --up-soft: rgba(74, 222, 128, 0.12);
+  --bg: #0c110f;
+  --bg-elev: #1a231d;
+  --bg-soft: #222e26;
+  --ink: #eef5ec;
+  --muted: #8fa096;
+  --line: rgba(184, 243, 74, 0.14);
+  --line-strong: rgba(184, 243, 74, 0.28);
+  --acc: #b8f34a;
+  --acc-soft: rgba(184, 243, 74, 0.14);
+  --acc-2: #ffb020;
+  --acc-2-soft: rgba(255, 176, 32, 0.15);
+  --amber: #ffb020;
+  --amber-soft: rgba(255, 176, 32, 0.15);
+  --up: #b8f34a;
+  --up-soft: rgba(184, 243, 74, 0.14);
   --down: #f87171;
   --down-soft: rgba(248, 113, 113, 0.12);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -18px rgba(0, 0, 0, 0.6);
@@ -87,9 +87,9 @@ code { font-family: var(--mono); font-size: .85em; background: var(--bg-soft); p
 
 /* Login */
 .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-.login-card { width: 100%; max-width: 400px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 18px; padding: 28px; box-shadow: var(--shadow); }
+.login-card { width: 100%; max-width: 400px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 6px; padding: 28px; box-shadow: var(--shadow); }
 .login-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; margin-bottom: 18px; }
-.login-brand img { width: 28px; height: 28px; border-radius: 7px; }
+.login-brand img { width: 28px; height: 28px; border-radius: 6px; }
 .login-card h1 { font-size: 1.35rem; margin: 0 0 6px; letter-spacing: -0.02em; }
 .login-card p { margin: 0 0 20px; color: var(--muted); font-size: .9rem; }
 .login-form { display: flex; flex-direction: column; gap: 10px; }
@@ -98,9 +98,9 @@ code { font-family: var(--mono); font-size: .85em; background: var(--bg-soft); p
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: inherit; font-weight: 500; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg-elev); color: var(--ink); cursor: pointer; transition: background .15s, border-color .15s, transform .08s; white-space: nowrap; }
 .btn:hover { background: var(--bg-soft); }
 .btn:active { transform: translateY(1px); }
-.btn.pri { background: var(--acc); border-color: transparent; color: #052e2b; font-weight: 600; }
-:root:not([data-theme="dark"]) .btn.pri { color: #ffffff; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.pri { color: #042f2e; } }
+.btn.pri { background: var(--acc); border-color: transparent; color: #0c110f; font-weight: 700; }
+:root:not([data-theme="dark"]) .btn.pri { color: #f3f7ef; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.pri { color: #0c110f; } }
 .btn.pri:hover { filter: brightness(1.06); }
 .btn.sm { padding: 6px 10px; font-size: .82rem; border-radius: 8px; }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
