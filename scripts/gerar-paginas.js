@@ -276,6 +276,9 @@ ${alternativas(slug)}
 <meta property="og:site_name" content="Local AI 4 You">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/web/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>
   window.LI_PUBLIC_MODE = true;
   try { const t = localStorage.getItem('li-tema'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}

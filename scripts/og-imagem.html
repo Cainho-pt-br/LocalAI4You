@@ -5,29 +5,32 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; color: #0b1120;
-    background: radial-gradient(60% 70% at 12% 20%, rgba(26,115,232,.26), transparent 70%), radial-gradient(50% 60% at 92% 12%, rgba(124,58,237,.24), transparent 70%), radial-gradient(45% 55% at 70% 100%, rgba(16,185,129,.16), transparent 70%), #f5f7fc; }
+  body { width: 1200px; height: 630px; overflow: hidden; font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif; color: #eef5ec;
+    background: linear-gradient(rgba(184,243,74,.055) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgba(184,243,74,.055) 1px, transparent 1px) 0 0 / 40px 40px, radial-gradient(60% 70% at 12% 20%, rgba(184,243,74,.14), transparent 70%), radial-gradient(50% 60% at 92% 85%, rgba(255,176,32,.11), transparent 70%), #0c110f; }
   .tela { display: grid; grid-template-columns: 1.08fr 1fr; gap: 48px; align-items: center; height: 100%; padding: 56px 64px; }
-  .marca { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 750; letter-spacing: -.01em; }
-  .marca img { width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 14px 30px -10px rgba(124,58,237,.6); }
-  h1 { font-size: 68px; line-height: 1.04; letter-spacing: -.035em; font-weight: 800; margin: 34px 0 22px; }
-  h1 span { background: linear-gradient(100deg, #1a73e8, #7c3aed 60%, #ec4899); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  p { font-size: 27px; line-height: 1.4; color: #4b5b73; max-width: 15.5em; }
-  .cartao { background: #fff; border-radius: 26px; border: 1px solid rgba(26,115,232,.28); box-shadow: 0 40px 90px -30px rgba(26,115,232,.45); overflow: hidden; }
-  .topo { display: flex; align-items: center; gap: 8px; padding: 16px 22px; background: #f1f4fa; border-bottom: 1px solid #e3e8f2; font-size: 17px; font-weight: 650; color: #5b6b82; }
-  .topo i { width: 12px; height: 12px; border-radius: 50%; display: block; } .topo i:nth-child(1) { background: #f87171; } .topo i:nth-child(2) { background: #fbbf24; } .topo i:nth-child(3) { background: #34d399; margin-right: 8px; }
+  .marca { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+  .marca img { width: 60px; height: 60px; border-radius: 6px; border: 1px solid rgba(184,243,74,.35); }
+  h1 { font-size: 68px; line-height: 1.04; letter-spacing: -.03em; font-weight: 700; margin: 34px 0 22px; }
+  h1 span { color: #b8f34a; }
+  p { font-size: 26px; line-height: 1.4; color: #8fa096; max-width: 15.5em; }
+  .cartao { background: #1a231d; border-radius: 6px; border: 1px solid rgba(184,243,74,.32); box-shadow: 0 36px 80px -24px rgba(0,0,0,.7); overflow: hidden; }
+  .topo { display: flex; align-items: center; gap: 8px; padding: 16px 22px; background: #121a15; border-bottom: 1px solid rgba(184,243,74,.18); font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 500; color: #8fa096; }
+  .topo i { width: 10px; height: 10px; border-radius: 2px; display: block; background: #3a463c; } .topo i:nth-child(1) { background: #ffb020; } .topo i:nth-child(2) { background: #b8f34a; } .topo i:nth-child(3) { background: #8fa096; margin-right: 8px; }
   .corpo { padding: 22px; display: grid; gap: 14px; }
   .chips { display: flex; gap: 8px; margin-bottom: 4px; }
-  .chips span { padding: 8px 15px; border-radius: 99px; border: 1px solid #d4dbe8; font-size: 17px; font-weight: 650; white-space: nowrap; }
-  .chips .on { background: #1a73e8; border-color: #1a73e8; color: #fff; }
-  .linha { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 16px; border: 1px solid #e3e8f2; background: #f8fafd; }
-  .linha.um { border-color: #f5b041; background: #fff8ec; }
-  .m { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 19px; flex: none; }
-  .um .m { background: #f59e0b; } .dois .m { background: #94a3b8; } .tres .m { background: #c2703d; }
-  .linha b { display: block; font-size: 21px; } .linha small { font-size: 16px; color: #5b6b82; }
-  .nota { margin-left: auto; font-size: 30px; font-weight: 800; }
+  .chips span { padding: 7px 14px; border-radius: 6px; border: 1px solid rgba(184,243,74,.22); font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 500; white-space: nowrap; color: #eef5ec; }
+  .chips .on { background: #b8f34a; border-color: #b8f34a; color: #0c110f; font-weight: 700; }
+  .linha { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 6px; border: 1px solid rgba(184,243,74,.14); background: #121a15; }
+  .linha.um { border-color: #b8f34a; background: rgba(184,243,74,.08); }
+  .m { width: 42px; height: 42px; border-radius: 6px; display: grid; place-items: center; font-family: "JetBrains Mono", monospace; font-weight: 700; color: #0c110f; font-size: 19px; flex: none; }
+  .um .m { background: #b8f34a; } .dois .m { background: #ffb020; } .tres .m { background: #8fa096; }
+  .linha b { display: block; font-size: 21px; color: #eef5ec; } .linha small { font-family: "JetBrains Mono", monospace; font-size: 15px; color: #8fa096; }
+  .nota { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; color: #b8f34a; }
 </style>
 </head>
 <body>
