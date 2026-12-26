@@ -1,6 +1,6 @@
 /* Páginas "o que roda em cada placa" (geradas por scripts/gerar-paginas.js). Usa os tokens de web/style.css e o topo
    e o rodapé de landing.css; aqui fica só o que é próprio destas páginas. */
-.pg-logo { border-radius: 9px; display: block; }
+.pg-logo { border-radius: 6px; display: block; }
 .pg-idiomas { font-size: .82rem; color: var(--muted); gap: 4px; }
 .pg-idiomas b { color: var(--text); }
 .pg-main { max-width: 920px; padding-bottom: 40px; }
@@ -26,7 +26,7 @@
 .pg-item { display: flex; gap: 14px; padding: 16px 18px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); min-width: 0; }
 .pg-item.pg-top { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
 .pg-pos { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: var(--surface-2); color: var(--muted); }
-.pg-top .pg-pos { background: linear-gradient(135deg, var(--ink), var(--prio)); color: #fff; }
+.pg-top .pg-pos { background: var(--ink); color: var(--on-ink); }
 .pg-info { min-width: 0; flex: 1; }
 .pg-info h3 { font-size: 1.06rem; overflow-wrap: anywhere; }
 .pg-novo { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 6px; font-size: .72rem; font-weight: 700; vertical-align: middle; background: var(--info-soft, rgba(37, 99, 235, .12)); color: var(--info, #2563eb); }

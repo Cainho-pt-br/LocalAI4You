@@ -19,23 +19,23 @@
     timer: null
   };
 
-  // Paleta fiel ao Google Antigravity (Google Blue, Indigo, Violet, Cyan, Coral/Amber)
+  // Paleta LocalAI4You (Lima #b8f34a, Âmbar #ffb020, Aço #8fa096, Papel #eef5ec)
   const PALETTES = {
     dark: [
-      { r: 66,  g: 133, b: 244 }, // Google Blue
-      { r: 138, g: 180, b: 248 }, // Ice Blue
-      { r: 161, g: 66,  b: 244 }, // Deepmind Violet
-      { r: 36,  g: 193, b: 224 }, // Quantum Cyan
-      { r: 234, g: 67,  b: 53  }, // Coral Red accent
-      { r: 251, g: 188, b: 4   }  // Solar Amber accent
+      { r: 184, g: 243, b: 74  }, // Lima
+      { r: 143, g: 160, b: 150 }, // Aço
+      { r: 255, g: 176, b: 32  }, // Âmbar
+      { r: 238, g: 245, b: 236 }, // Papel
+      { r: 184, g: 243, b: 74  }, // Lima
+      { r: 255, g: 176, b: 32  }  // Âmbar
     ],
     light: [
-      { r: 26,  g: 115, b: 232 }, // Google Blue
-      { r: 66,  g: 133, b: 244 }, // Sky Blue
-      { r: 147, g: 52,  b: 230 }, // Vivid Purple
-      { r: 18,  g: 181, b: 203 }, // Teal Cyan
-      { r: 234, g: 67,  b: 53  }, // Google Red
-      { r: 249, g: 171, b: 0   }  // Google Yellow
+      { r: 63,  g: 98,  b: 18  }, // Lima escuro
+      { r: 75,  g: 93,  b: 82  }, // Aço escuro
+      { r: 180, g: 83,  b: 9   }, // Âmbar escuro
+      { r: 26,  g: 35,  b: 29  }, // Bancada
+      { r: 63,  g: 98,  b: 18  }, // Lima escuro
+      { r: 180, g: 83,  b: 9   }  // Âmbar escuro
     ]
   };
 
@@ -150,12 +150,12 @@
       const auraR = 320;
       const gAura = ctx.createRadialGradient(pointer.x, pointer.y, 10, pointer.x, pointer.y, auraR);
       if (isDark) {
-        gAura.addColorStop(0, 'rgba(66, 133, 244, 0.09)');
-        gAura.addColorStop(0.5, 'rgba(161, 66, 244, 0.04)');
+        gAura.addColorStop(0, 'rgba(184, 243, 74, 0.08)');
+        gAura.addColorStop(0.5, 'rgba(255, 176, 32, 0.03)');
         gAura.addColorStop(1, 'rgba(0, 0, 0, 0)');
       } else {
-        gAura.addColorStop(0, 'rgba(26, 115, 232, 0.06)');
-        gAura.addColorStop(0.5, 'rgba(147, 52, 230, 0.025)');
+        gAura.addColorStop(0, 'rgba(63, 98, 18, 0.06)');
+        gAura.addColorStop(0.5, 'rgba(180, 83, 9, 0.025)');
         gAura.addColorStop(1, 'rgba(255, 255, 255, 0)');
       }
       ctx.fillStyle = gAura;
